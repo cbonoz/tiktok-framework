@@ -1,0 +1,13 @@
+{
+  "name": "piano-falling-keys",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "audio": "node scripts/build_audio.mjs",
+    "render": "node scripts/render.mjs --full"
+  },
+  "dependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}

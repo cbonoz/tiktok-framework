@@ -1,0 +1,22 @@
+.DS_Store
+node_modules/
+
+# rendered frame dumps / working previews
+frames/
+piano/frames/
+guitar/frames/
+piano/preview/
+guitar/preview/
+piano/preview_*.png
+guitar/preview_*.png
+piano/sheet*.png
+guitar/sheet*.png
+piano/.tmp-*
+guitar/.tmp-*
+
+# generated audio (rebuild with scripts/build_audio*.mjs)
+audio.wav
+audio-*.wav
+piano/audio.wav
+piano/audio-*.wav
+guitar/audio.wav

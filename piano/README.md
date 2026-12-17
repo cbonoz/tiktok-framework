@@ -1,0 +1,110 @@
+# Falling-keys piano visualizer
+
+1080×1920, 60fps "falling keys" piano videos in the style of @keys.falling.
+The framework is song-agnostic: a chart module describes the notes, a renderer
+draws falling/burning note bars, a glowing keyboard and animated hands, and an
+audio builder turns the same chart into piano audio.
+
+## Outputs
+
+| File | Song | Length | Audio |
+|---|---|---|---|
+| `merry-go-round-of-life.mp4` | Merry-Go-Round of Life — Joe Hisaishi | 63.4s | Sampled grand piano (FluidSynth) |
+| `clair-de-lune.mp4` | Clair de Lune — Claude Debussy | 66.2s | Sampled grand piano (FluidSynth) |
+| `merry-go-round-of-life-bottom-up.mp4` | Merry-Go-Round of Life (archived earlier render: bars emerged upward) | 63.4s | Additive synth |
+
+## Rebuild
+
+```bash
+npm install
+brew install fluid-synth            # for the sampled piano renderer
+
+# Clair de Lune (MIDI-derived chart, sampled piano)
+SONG=clair-de-lune node scripts/build_audio_sf.mjs
+SONG=clair-de-lune node scripts/render.mjs --full
+
+# Merry-Go-Round of Life (default chart, sampled piano)
+node scripts/build_audio_sf.mjs
+node scripts/render.mjs --full
+```
+
+Preview helpers (add `SONG=<name>` for a non-default song):
+
+```bash
+node scripts/render.mjs --preview 27     # single still -> preview_27.png
+node scripts/render.mjs --sheet          # 9-up contact sheet -> sheet.png
+QRY="hands=0" node scripts/render.mjs --preview 27   # keyboard-only variant
+```
+
+## Project layout
+
+- `chart.mjs` — default chart: Merry-Go-Round of Life (G minor, 3/4 waltz,
+  rubato intro, tempo map 86→74→126→132→136→132→82→72 BPM, chord voicings,
+  left-hand waltz/arpeggio/roll patterns, right-hand melody, keyboard C2–C6).
+- `songs/clair-de-lune.mjs` — generated chart module for Clair de Lune
+  (157 notes, 66.2s excerpt, keyboard C2–C6, `OUTPUT: "clair-de-lune.mp4"`).
+- `songs/clair-de-lune.mid` — source MIDI from the Mutopia Project.
+- `scripts/import_midi.mjs` — converts any MIDI file into a `songs/<name>.mjs`
+  chart (upper/lower staff → R/L hands, duration caps, excerpt trimming).
+- `scripts/build_audio_sf.mjs` — chart → MIDI → FluidSynth + GeneralUser GS
+  SoundFont → loudness-normalized `audio.wav` / `audio-<song>.wav`
+  (−15 LUFS target, −1.2 dBTP, gentle reverb, 1.6s fade-out).
+- `scripts/build_audio.mjs` — original pure-JS additive synth (soft felt-piano
+  tone, no external deps). Used for the archived bottom-up render; can still be
+  used for any song via `SONG=<name>`.
+- `index.html` + `src/scene.js` — Canvas 2D renderer with deterministic
+  `renderAt(t)`:
+  - **Top-down falling bars** labelled with note names, coloured by hand
+    (purple = left, green = right), with a soft pre-impact glow on the key.
+  - **Burn-out**: on impact the bar's bottom pins to the keyboard and the bar
+    shrinks into the key over the note's length with a white-hot burning front
+    and rising embers; the key stays lit for the whole note then fades through
+    a ~0.7s smouldering afterglow with release embers.
+  - **Smooth hands**: hand anchor tracks are precomputed offline over the full
+    timeline (zero-phase / look-ahead smoothing, zone separation so the hands
+    don't collide) and drawn procedurally with per-finger press articulation,
+    chord-span tilt, press bounce and soft shadow. A subtle additive glow is
+    drawn over the hands so active keys stay visible.
+  - **Scene polish**: drifting parallax star field, twinkling stars, cross
+    sparkles, occasional shooting stars, nebula drift, vertical lane guides
+    with C-octave labels, impact burst + ripple ring + sparks, title card with
+    fade/slide-in and a thin progress line beneath the subtitle.
+- `scripts/render.mjs` — static server + playwright-core (system Chrome),
+  frame-by-frame JPEG capture, FFmpeg H.264/AAC encode.
+- `assets/GeneralUser-GS.sf2` — GeneralUser GS SoundFont by S. Christian
+  Collins (sampled acoustic grand piano, program 0).
+
+## Adding/changing songs
+
+Any `songs/<name>.mjs` module exporting the chart API works:
+`TITLE`, `ARTIST`, `SUBTITLE`, `OUTPUT`, `WIDTH`, `HEIGHT`, `FPS`, `LOW`,
+`HIGH`, `DURATION`, `NOTES` (`{t, dur, ring, midi, hand, vel}`), `noteName`,
+`isBlack`; optional `FALL_SPEED`, `HAND_ALPHA`. Run with `SONG=<name>`.
+`dur` is the visual/key/burn time, `ring` is the audio release time.
+
+Regenerate the Clair de Lune chart from its MIDI:
+
+```bash
+node scripts/import_midi.mjs --in songs/clair-de-lune.mid \
+  --out songs/clair-de-lune.mjs --title "Clair de Lune" \
+  --artist "Claude Debussy" --subtitle "Suite bergamasque" \
+  --max 62 --shift 0.8 --maxvis 1.8 --tail 2.4 --output clair-de-lune.mp4
+```
+
+`--max` cuts the excerpt (seconds, original MIDI time), `--shift` adds lead-in,
+`--maxvis` caps how long a held note's falling bar/key stays visible (audio
+still rings for the full MIDI duration via `ring`).
+
+## Arrangement (Merry-Go-Round of Life)
+
+| Section | Bars | Tempo | Left hand | Notes |
+|---|---|---|---|---|
+| Intro | 4 | 86 → 74 | broken-chord arpeggios | music-box motif, ritardando |
+| A1 | 8 | 126 | bass + waltz chords | main theme |
+| A2 | 8 | 132 | sweeping 8th-note arpeggios | main theme, expanded cadence |
+| B | 8 | 136 | full waltz (octave bass + chords) | soaring lift to G5 |
+| A3 | 8 | 132 | sweeping arpeggios | full return |
+| Outro | 2 | 82 → 72 | arpeggio, then rolled chord | slows to a held Gm chord |
+
+All audio is generated from the charts — no recordings or copyrighted audio /
+footage are bundled.

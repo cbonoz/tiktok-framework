@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Seven Nation Army — note by note</title>
+<style>
+  :root {
+    --yellow: #ffdc45;
+    --ink: #f4f5fb;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden;
+    background:
+      radial-gradient(120% 85% at 50% 40%, #232f55 0%, #17213e 38%, #0d1428 72%, #070b16 100%);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(95% 70% at 50% 46%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.42) 100%);
+  }
+  #stage { position: absolute; inset: 0; }
+  canvas { display: block; }
+
+  #overlay { position: absolute; inset: 0; pointer-events: none; }
+
+  #tab {
+    position: absolute; left: 70px; top: 84px; width: 940px; height: 250px;
+  }
+  .tab-line {
+    position: absolute; left: 52px; right: 0; height: 2px;
+    background: rgba(255,255,255,0.17);
+  }
+  .tab-label {
+    position: absolute; left: 8px; width: 34px; text-align: right;
+    font-size: 19px; font-weight: 500; color: rgba(255,255,255,0.42);
+    letter-spacing: 1px;
+  }
+  #tab-notes { position: absolute; inset: 0; }
+  .tnote {
+    position: absolute; transform: translate(-50%, -50%);
+    font-size: 33px; font-weight: 500; color: rgba(255,255,255,0.72);
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+    will-change: left, opacity, transform;
+  }
+  #playhead {
+    position: absolute; top: 6px; width: 4px; height: 232px;
+    background: linear-gradient(to bottom, rgba(255,220,69,0.95) 0%, rgba(255,220,69,0.55) 55%, rgba(255,220,69,0) 100%);
+    border-radius: 2px;
+  }
+  #playhead::before {
+    content: ""; position: absolute; top: -14px; left: -5px; width: 14px; height: 22px;
+    background: var(--yellow); border-radius: 3px;
+    box-shadow: 0 0 18px rgba(255,220,69,0.75);
+  }
+
+  #title {
+    position: absolute; left: 60px; top: 1110px; color: var(--ink);
+  }
+  #title .artist {
+    font-size: 25px; font-weight: 400; letter-spacing: 0.4px;
+    color: rgba(244,245,251,0.78); margin-bottom: 16px;
+  }
+  #title .song {
+    font-size: 62px; font-weight: 500; line-height: 1.14; letter-spacing: 0.3px;
+    text-shadow: 0 3px 24px rgba(0,0,0,0.45);
+  }
+  #title .tag {
+    margin-top: 22px; font-size: 22px; font-weight: 500; letter-spacing: 3.5px;
+    color: var(--yellow); opacity: 0.0; text-transform: uppercase;
+  }
+  #title .tag.show { opacity: 0.92; }
+</style>
+</head>
+<body>
+  <div id="stage"></div>
+  <div id="vignette"></div>
+  <div id="overlay">
+    <div id="tab">
+      <div id="tab-lines"></div>
+      <div id="tab-notes"></div>
+      <div id="playhead"></div>
+    </div>
+    <div id="title">
+      <div class="artist">The White Stripes</div>
+      <div class="song">Seven Nation<br>Army</div>
+    </div>
+  </div>
+  <script type="module" src="/src/scene.js"></script>
+</body>
+</html>
