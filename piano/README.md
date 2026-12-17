@@ -13,6 +13,7 @@ audio builder turns the same chart into piano audio.
 | `clair-de-lune.mp4` | Clair de Lune — Claude Debussy | 66.2s | Sampled grand piano (FluidSynth) |
 | `nocturne-op9-no2.mp4` | Nocturne Op. 9 No. 2 — Frédéric Chopin | 85.5s | Sampled grand piano (FluidSynth) |
 | `town-with-an-ocean-view.mp4` | A Town With an Ocean View — Joe Hisaishi (Kiki's Delivery Service) | 86.0s | Sampled grand piano (FluidSynth) |
+| `jurassic-park-theme.mp4` | Theme from Jurassic Park — John Williams | 40.6s | Sampled grand piano (FluidSynth) |
 | `merry-go-round-of-life-bottom-up.mp4` | Merry-Go-Round of Life (archived earlier render: bars emerged upward) | 63.4s | Additive synth |
 
 ## Rebuild
@@ -36,6 +37,10 @@ SONG=nocturne-op9-no2 node scripts/render.mjs --full
 # A Town With an Ocean View (Hisaishi / Kiki's Delivery Service, anime)
 SONG=town-with-an-ocean-view node scripts/build_audio_sf.mjs
 SONG=town-with-an-ocean-view node scripts/render.mjs --full
+
+# Theme from Jurassic Park (John Williams, easy piano arrangement)
+SONG=jurassic-park-theme node scripts/build_audio_sf.mjs
+SONG=jurassic-park-theme node scripts/render.mjs --full
 ```
 
 Preview helpers (add `SONG=<name>` for a non-default song):
@@ -60,6 +65,10 @@ QRY="hands=0" node scripts/render.mjs --preview 27   # keyboard-only variant
   Hisaishi's A Town With an Ocean View (399 notes, 0–83.6s excerpt,
   keyboard C2–E6, 31 white keys; single-track MIDI split at C4).
 - `songs/town-with-an-ocean-view.mid` — source MIDI.
+- `songs/jurassic-park-theme.mjs` — generated chart module for the Jurassic
+  Park theme (150 notes, 40.6s, keyboard E2–C6, 27 white keys; single-track
+  MIDI split at C4, held notes up to 2.2s).
+- `songs/jurassic-park-theme.mid` — source MIDI.
 - `songs/clair-de-lune.mid` — source MIDI from the Mutopia Project.
 - `scripts/import_midi.mjs` — converts any MIDI file into a `songs/<name>.mjs`
   chart (upper/lower staff → R/L hands, duration caps, excerpt trimming).
