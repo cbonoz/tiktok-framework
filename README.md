@@ -13,6 +13,7 @@ Music visualizer videos rendered from code (no stock footage, no editor).
 | `piano/` | Falling-keys piano visualizer (Canvas 2D, 60fps) | Nocturne Op. 9 No. 2 — Frédéric Chopin | [`piano/nocturne-op9-no2.mp4`](piano/nocturne-op9-no2.mp4) |
 | `piano/` | Falling-keys piano visualizer (Canvas 2D, 60fps) | A Town With an Ocean View — Joe Hisaishi (Kiki's Delivery Service) | [`piano/town-with-an-ocean-view.mp4`](piano/town-with-an-ocean-view.mp4) |
 | `piano/` | Falling-keys piano visualizer (Canvas 2D, 60fps) | Theme from Jurassic Park — John Williams | [`piano/jurassic-park-theme.mp4`](piano/jurassic-park-theme.mp4) |
+| `piano/` | Falling-keys piano visualizer (Canvas 2D, 60fps) | Super Mario Bros. Theme — Koji Kondo | [`piano/super-mario-bros-theme.mp4`](piano/super-mario-bros-theme.mp4) |
 | `piano/` | Archived earlier render (bars rose upward) | Merry-Go-Round of Life | [`piano/merry-go-round-of-life-bottom-up.mp4`](piano/merry-go-round-of-life-bottom-up.mp4) |
 | `guitar/` | 3D note-by-note bass guitar breakdown (Three.js, 30fps) | Seven Nation Army — The White Stripes | [`guitar/seven-nation-army.mp4`](guitar/seven-nation-army.mp4) |
 
@@ -45,6 +46,9 @@ SONG=town-with-an-ocean-view node scripts/render.mjs --full
 
 SONG=jurassic-park-theme node scripts/build_audio_sf.mjs
 SONG=jurassic-park-theme node scripts/render.mjs --full
+
+SONG=super-mario-bros-theme node scripts/build_audio_sf.mjs
+SONG=super-mario-bros-theme node scripts/render.mjs --full
 ```
 
 Requirements: Node 20+, FFmpeg, Google Chrome, FluidSynth (piano SFX only).
@@ -56,5 +60,5 @@ preview clip; the full videos are the MP4 files listed above.
 ## Credits / licenses
 
 - Piano SoundFont: GeneralUser GS by S. Christian Collins (`piano/assets/GeneralUser-GS.sf2`).
-- MIDI sources: Mutopia Project — Clair de Lune (Debussy, L75) and Nocturne Op. 9 No. 2 (Chopin, Op. 9 No. 2); A Town With an Ocean View MIDI arrangement by Kenzie Smith Piano (kenziesmithpiano.com). Jurassic Park theme MIDI from the Simplified Piano tutorials tutorial (free practice MIDI). Compositions by Claude Debussy, Frédéric Chopin, Joe Hisaishi and John Williams.
+- MIDI sources: Mutopia Project — Clair de Lune (Debussy, L75) and Nocturne Op. 9 No. 2 (Chopin, Op. 9 No. 2); A Town With an Ocean View MIDI arrangement by Kenzie Smith Piano (kenziesmithpiano.com). Jurassic Park theme MIDI from the Simplified Piano tutorials tutorial; Super Mario Bros. Theme piano MIDI from a free YouTube piano-cover tutorial. Compositions by Claude Debussy, Frédéric Chopin, Joe Hisaishi, John Williams and Koji Kondo.
 - All rendered audio is synthesized/rendered locally; no recordings are bundled.
