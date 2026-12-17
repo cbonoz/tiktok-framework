@@ -11,6 +11,7 @@ Music visualizer videos rendered from code (no stock footage, no editor).
 | `piano/` | Falling-keys piano visualizer (Canvas 2D, 60fps) | Merry-Go-Round of Life — Joe Hisaishi | [`piano/merry-go-round-of-life.mp4`](piano/merry-go-round-of-life.mp4) |
 | `piano/` | Falling-keys piano visualizer (Canvas 2D, 60fps) | Clair de Lune — Claude Debussy | [`piano/clair-de-lune.mp4`](piano/clair-de-lune.mp4) |
 | `piano/` | Falling-keys piano visualizer (Canvas 2D, 60fps) | Nocturne Op. 9 No. 2 — Frédéric Chopin | [`piano/nocturne-op9-no2.mp4`](piano/nocturne-op9-no2.mp4) |
+| `piano/` | Falling-keys piano visualizer (Canvas 2D, 60fps) | A Town With an Ocean View — Joe Hisaishi (Kiki's Delivery Service) | [`piano/town-with-an-ocean-view.mp4`](piano/town-with-an-ocean-view.mp4) |
 | `piano/` | Archived earlier render (bars rose upward) | Merry-Go-Round of Life | [`piano/merry-go-round-of-life-bottom-up.mp4`](piano/merry-go-round-of-life-bottom-up.mp4) |
 | `guitar/` | 3D note-by-note bass guitar breakdown (Three.js, 30fps) | Seven Nation Army — The White Stripes | [`guitar/seven-nation-army.mp4`](guitar/seven-nation-army.mp4) |
 
@@ -37,6 +38,9 @@ SONG=clair-de-lune node scripts/render.mjs --full
 
 SONG=nocturne-op9-no2 node scripts/build_audio_sf.mjs
 SONG=nocturne-op9-no2 node scripts/render.mjs --full
+
+SONG=town-with-an-ocean-view node scripts/build_audio_sf.mjs
+SONG=town-with-an-ocean-view node scripts/render.mjs --full
 ```
 
 Requirements: Node 20+, FFmpeg, Google Chrome, FluidSynth (piano SFX only).
@@ -48,5 +52,5 @@ preview clip; the full videos are the MP4 files listed above.
 ## Credits / licenses
 
 - Piano SoundFont: GeneralUser GS by S. Christian Collins (`piano/assets/GeneralUser-GS.sf2`).
-- MIDI sources: Mutopia Project — Clair de Lune (Debussy, L75) and Nocturne Op. 9 No. 2 (Chopin, Op. 9 No. 2); compositions public domain.
+- MIDI sources: Mutopia Project — Clair de Lune (Debussy, L75) and Nocturne Op. 9 No. 2 (Chopin, Op. 9 No. 2); A Town With an Ocean View MIDI arrangement by Kenzie Smith Piano (kenziesmithpiano.com). Compositions by Claude Debussy, Frédéric Chopin and Joe Hisaishi.
 - All rendered audio is synthesized/rendered locally; no recordings are bundled.
