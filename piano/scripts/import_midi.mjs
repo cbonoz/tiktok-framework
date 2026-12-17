@@ -123,8 +123,11 @@ if (!events.length) throw new Error('no notes in range');
 
 const MIDI_MIN = Math.min(...events.map((e) => e.midi));
 const MIDI_MAX = Math.max(...events.map((e) => e.midi));
-const low = Math.max(21, Math.min(48, MIDI_MIN - 1));   // comfortable keyboard window
-const high = Math.min(108, Math.max(84, MIDI_MAX + 1));
+let low = Math.max(21, Math.min(48, MIDI_MIN - 1));     // comfortable keyboard window
+let high = Math.min(108, Math.max(84, MIDI_MAX + 1));
+const isBlackKey = (m) => [1, 3, 6, 8, 10].includes(((m % 12) + 12) % 12);
+while (low > 21 && isBlackKey(low)) low--;
+while (high < 108 && isBlackKey(high)) high++;
 
 const outNotes = events.map((e) => ({
   t: +e.t.toFixed(3),

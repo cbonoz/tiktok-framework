@@ -13,7 +13,8 @@ const ctx = canvas.getContext('2d');
 const Y_K = 1175;            // top of white keys (hit line)
 const WHITE_H = 178;
 const BLACK_H = 114;
-const WHITE_COUNT = 29;
+let WHITE_COUNT = 0;
+for (let m = LOW; m <= HIGH; m++) if (!isBlack(m)) WHITE_COUNT++;
 const whiteW = W / WHITE_COUNT;
 const blackW = whiteW * 0.62;
 const FALL_SPEED = CHART.FALL_SPEED || 430; // px / second
@@ -171,7 +172,8 @@ function drawBackground(t) {
   ctx.font = '600 15px "Helvetica Neue", Helvetica, Arial, sans-serif';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
-  for (let m = LOW; m <= HIGH; m += 12) {
+  const firstC = LOW + ((12 - (LOW % 12)) % 12);
+  for (let m = firstC; m <= HIGH; m += 12) {
     const k = KEY.get(m);
     if (!k || k.black) continue;
     const lx = (k.idx) * whiteW;

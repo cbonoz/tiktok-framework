@@ -11,6 +11,7 @@ audio builder turns the same chart into piano audio.
 |---|---|---|---|
 | `merry-go-round-of-life.mp4` | Merry-Go-Round of Life — Joe Hisaishi | 63.4s | Sampled grand piano (FluidSynth) |
 | `clair-de-lune.mp4` | Clair de Lune — Claude Debussy | 66.2s | Sampled grand piano (FluidSynth) |
+| `nocturne-op9-no2.mp4` | Nocturne Op. 9 No. 2 — Frédéric Chopin | 85.5s | Sampled grand piano (FluidSynth) |
 | `merry-go-round-of-life-bottom-up.mp4` | Merry-Go-Round of Life (archived earlier render: bars emerged upward) | 63.4s | Additive synth |
 
 ## Rebuild
@@ -26,6 +27,10 @@ SONG=clair-de-lune node scripts/render.mjs --full
 # Merry-Go-Round of Life (default chart, sampled piano)
 node scripts/build_audio_sf.mjs
 node scripts/render.mjs --full
+
+# Nocturne Op. 9 No. 2 (Chopin, MIDI-derived chart, sampled piano)
+SONG=nocturne-op9-no2 node scripts/build_audio_sf.mjs
+SONG=nocturne-op9-no2 node scripts/render.mjs --full
 ```
 
 Preview helpers (add `SONG=<name>` for a non-default song):
@@ -43,6 +48,9 @@ QRY="hands=0" node scripts/render.mjs --preview 27   # keyboard-only variant
   left-hand waltz/arpeggio/roll patterns, right-hand melody, keyboard C2–C6).
 - `songs/clair-de-lune.mjs` — generated chart module for Clair de Lune
   (157 notes, 66.2s excerpt, keyboard C2–C6, `OUTPUT: "clair-de-lune.mp4"`).
+- `songs/nocturne-op9-no2.mjs` — generated chart module for Chopin's Nocturne
+  Op. 9 No. 2 (515 notes, 0–81s excerpt, keyboard G1–E6, 34 white keys).
+- `songs/nocturne-op9-no2.mid` — source MIDI.
 - `songs/clair-de-lune.mid` — source MIDI from the Mutopia Project.
 - `scripts/import_midi.mjs` — converts any MIDI file into a `songs/<name>.mjs`
   chart (upper/lower staff → R/L hands, duration caps, excerpt trimming).
@@ -89,6 +97,19 @@ node scripts/import_midi.mjs --in songs/clair-de-lune.mid \
   --out songs/clair-de-lune.mjs --title "Clair de Lune" \
   --artist "Claude Debussy" --subtitle "Suite bergamasque" \
   --max 62 --shift 0.8 --maxvis 1.8 --tail 2.4 --output clair-de-lune.mp4
+```
+
+The keyboard width adapts automatically: `LOW`/`HIGH` are snapped to white keys
+and `WHITE_COUNT` is derived from the chart range (29 keys for
+Merry-Go-Round / Clair de Lune, 34 for the Nocturne).
+
+Nocturne chart command:
+
+```bash
+node scripts/import_midi.mjs --in songs/nocturne-op9-no2.mid \
+  --out songs/nocturne-op9-no2.mjs --title "Nocturne Op. 9 No. 2" \
+  --artist "Frédéric Chopin" --subtitle "Nocturne in E-flat major" \
+  --max 81 --shift 0.8 --maxvis 1.8 --tail 2.4 --output nocturne-op9-no2.mp4
 ```
 
 `--max` cuts the excerpt (seconds, original MIDI time), `--shift` adds lead-in,
