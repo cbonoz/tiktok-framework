@@ -27,6 +27,18 @@ const q = new URLSearchParams(location.search);
 const QF = (k, d) => q.has(k) ? parseFloat(q.get(k)) : d;
 const HANDS = q.get('hands') !== '0';
 
+// explainer overlay params (used by the "Sound, explained" learning cuts)
+const HOOK = q.get('hook') || '';
+const HOOK_DUR = QF('hookdur', 3.4);
+const FOCUS = (q.get('focus') || '').toUpperCase();       // 'L' or 'R' -> dim the other hand
+const CALLOUTS = (q.get('callouts') || '')
+  .split('|').map((s) => s.trim()).filter(Boolean)
+  .map((s) => {
+    const m = s.match(/^([\d.]+)\s*-\s*([\d.]+)\s*:\s*(.+)$/);
+    return m ? { start: parseFloat(m[1]), end: parseFloat(m[2]), text: m[3] } : null;
+  })
+  .filter(Boolean);
+
 // key geometry lookup
 const whiteIdx = new Map();
 {
@@ -51,6 +63,12 @@ const COLORS = {
   L: { main: '#c05af2', light: '#e9a9ff', deep: '#8a2fd0', keyTop: '#e6b4ff', keyBot: '#b44bf0', rgb: [198, 96, 248] },
   R: { main: '#3ee06a', light: '#b1ffc4', deep: '#1f9c48', keyTop: '#bcffce', keyBot: '#33d664', rgb: [78, 232, 122] },
 };
+
+// focus mode: desaturate the non-focused hand so learners can follow one hand at a time
+if (FOCUS === 'L' || FOCUS === 'R') {
+  const other = FOCUS === 'L' ? 'R' : 'L';
+  COLORS[other] = { main: '#5b6273', light: '#8a92a3', deep: '#3b4150', keyTop: '#8d94a4', keyBot: '#6a7182', rgb: [120, 128, 145] };
+}
 
 // deterministic rng
 function mulberry32(a) {
@@ -1038,6 +1056,64 @@ function drawTitle(t) {
   ctx.restore();
 }
 
+// --------------------------------------------------------- explainer overlays
+function roundRectPath(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function drawOverlayText(text, alpha, y, size) {
+  if (alpha <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `600 ${size}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+  const maxW = 880;
+  const words = String(text).split(/\s+/);
+  const lines = [];
+  let line = '';
+  for (const w of words) {
+    const test = line ? line + ' ' + w : w;
+    if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; } else line = test;
+  }
+  if (line) lines.push(line);
+  if (!lines.length) { ctx.restore(); return; }
+  const lh = size * 1.24;
+  const totalH = lines.length * lh;
+  const wmax = Math.max(...lines.map((l) => ctx.measureText(l).width));
+  const padX = 38, padY = 22;
+  const boxX = W / 2 - wmax / 2 - padX, boxY = y - totalH / 2 - padY;
+  ctx.fillStyle = 'rgba(6, 10, 24, 0.74)';
+  roundRectPath(boxX, boxY, wmax + padX * 2, totalH + padY * 2, 26);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,220,120,0.5)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = '#fff6dc';
+  ctx.shadowColor = 'rgba(0,0,0,0.65)';
+  ctx.shadowBlur = 10;
+  lines.forEach((l, i) => ctx.fillText(l, W / 2, boxY + padY + lh * (i + 0.5)));
+  ctx.restore();
+}
+
+function drawExplainer(t) {
+  if (HOOK && t >= 0.1 && t <= HOOK_DUR) {
+    const a = Math.min(1, (t - 0.1) / 0.35) * Math.min(1, Math.max(0, (HOOK_DUR - t) / 0.45));
+    drawOverlayText(HOOK, a, 340, 56);
+  }
+  for (const c of CALLOUTS) {
+    if (t < c.start || t > c.end) continue;
+    const a = Math.min(1, (t - c.start) / 0.35) * Math.min(1, Math.max(0, (c.end - t) / 0.45));
+    drawOverlayText(c.text, a, 340, 52);
+  }
+}
+
 // --------------------------------------------------------------- main frame
 function renderAt(t) {
   drawBackground(t);
@@ -1054,6 +1130,8 @@ function renderAt(t) {
   vg.addColorStop(1, 'rgba(0,0,0,0.38)');
   ctx.fillStyle = vg;
   ctx.fillRect(0, 0, W, H);
+
+  drawExplainer(t);
 }
 
 window.renderAt = (t) => { renderAt(t); };

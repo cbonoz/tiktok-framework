@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check whether a song/slug is already posted on @notesandwaves. Exit 1 if used."""
+"""Check whether a song/slug is already posted or scheduled. Exit 1 if used."""
 import json, os, sys
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 data = json.load(open(os.path.join(here, "posts.json")))

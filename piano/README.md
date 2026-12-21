@@ -59,6 +59,24 @@ node scripts/render.mjs --sheet          # 9-up contact sheet -> sheet.png
 QRY="hands=0" node scripts/render.mjs --preview 27   # keyboard-only variant
 ```
 
+## Explainer overlays
+
+Env knobs (also query params on `index.html`, encoded by `render.mjs`):
+
+| Env | Effect |
+|---|---|
+| `HOOK="Watch the left hand"` | Bold text pill near the top for the first seconds |
+| `HOOKDUR=3.4` | Seconds the hook stays on screen |
+| `CALLOUTS="8-14: The left hand keeps the pulse \| 14-20: Melody enters"` | Timed captions, fade in/out |
+| `FOCUS=L` / `FOCUS=R` | Desaturates the other hand's bars and keys so one hand reads clearly |
+
+```bash
+SONG=clair-de-lune HOOK="Watch the left hand carry the melody" FOCUS=L \
+  node scripts/render.mjs --preview 1.4
+```
+
+Use the same env vars with `--full` to bake the overlays into the MP4.
+
 ## Project layout
 
 - `chart.mjs` — default chart: Merry-Go-Round of Life (G minor, 3/4 waltz,

@@ -35,7 +35,7 @@ flowchart LR
   C --> D
   D --> E[FFmpeg<br/>H.264 + AAC → 1080x1920 MP4]
   E --> F[POSTS.md / posts.json<br/>posting ledger]
-  F --> G[Buffer → TikTok<br/>@notesandwaves]
+  F --> G[Buffer → TikTok]
 ```
 
 - **One source of truth** — the chart. Audio is rendered from the same notes
@@ -131,6 +131,32 @@ The guitar scene is hand-authored per riff: copy `guitar/chart.mjs`, change
 `ORDER` and `DRUM_START_LOOP`. The audio synth and the 3D renderer both read
 from it. See [`guitar/README.md`](guitar/README.md).
 
+## Explainer overlays ("Sound, explained" mode)
+
+The piano scene can burn in a hook line, timed callouts, and a one-hand focus so
+the same render doubles as a short explainer clip:
+
+```bash
+cd piano
+# hook text for the first seconds + dim the right hand
+HOOK="Watch the left hand carry the melody" FOCUS=L \
+  SONG=clair-de-lune node scripts/render.mjs --preview 1.4
+
+# timed callouts (start-end: text, pipe separated)
+CALLOUTS="8-14: The left hand keeps the pulse | 14-20: Melody enters up top" FOCUS=L \
+  SONG=clair-de-lune node scripts/render.mjs --preview 9
+```
+
+| Env | Query param | Effect |
+|---|---|---|
+| `HOOK` | `hook` | Bold pill text, top-centre, shown from 0.1s for `HOOKDUR` seconds |
+| `HOOKDUR` | `hookdur` | Hook duration in seconds (default 3.4) |
+| `CALLOUTS` | `callouts` | `start-end: text` entries separated by `|`, fade in/out |
+| `FOCUS` | `focus` | `L` or `R` — desaturates the other hand's bars/keys |
+| `QRY` | — | Raw extra query string (e.g. `hands=0` for keyboard-only) |
+
+Drop the same env vars on a `--full` render to bake them into the MP4.
+
 ## Posting ledger
 
 The repo carries a static ledger of what's been published so the same song is
@@ -146,8 +172,7 @@ never posted twice.
 
 How posts happen: a scheduler picks the next unused render (real renders before
 short excerpts, rotation across categories so consecutive posts differ), picks
-a caption, and schedules it through Buffer to
-[@notesandwaves](https://www.tiktok.com/@notesandwaves). After each post the
+a caption, and schedules it through Buffer to TikTok. After each post the
 ledger is regenerated and committed here. The scheduler/automation scripts live
 outside this repo.
 
@@ -158,19 +183,24 @@ outside this repo.
 - **Guitar needs a hand-written chart per riff** (no MIDI importer yet).
 - **Rendering is CPU/Chrome-bound** — a 60s 60fps render takes several minutes;
   previews (`--preview`, `--sheet`) are much faster for checking a scene.
-- **No burned-in captions/titles** — the title card is drawn by the scene; there
-  is no hook-text/annotation overlay layer yet.
+- **No burned-in captions beyond the explainer overlays** — hook text and timed
+  callouts are drawn by the piano scene; the guitar scene has no overlay layer.
 - **Only vertical 9:16** is rendered.
 
 ## Ideas / next use cases
 
-- **Music-theory explainers** — reuse the falling-keys scene with an overlay
-  layer: hook text on the first second, note names / intervals / chord labels
-  ("watch the left hand", "this is what rubato looks like"). Same engine, a
-  second content pillar ("Sound, explained").
+- **Music-theory explainers** — the falling-keys scene now has a hook text /
+  timed callout / one-hand focus layer (see "Explainer overlays"). Next step:
+  auto-generate callouts from the chart (chord/interval labels) so explainer
+  cuts need no manual timing.
 - **More auto-imported songs** — a batch `import_midi` job over public-domain
   MIDI (Mutopia) gives an endless supply of new renders with no manual chart
   writing.
+- **Optional ElevenLabs audio layer** — local synthesis is the default (zero
+  API cost). ElevenLabs could add a short narration or SFX layer to explainer
+  cuts, but credits are consumed per character / per sound, and free-tier output
+  is not commercially licensed — gate it behind an env flag and a credit check
+  so the default pipeline never calls a paid API.
 - **Guitar MIDI/tab importer** — turn ASCII tab or MIDI into the `PATTERNS`
   format so the 3D neck works for any riff, not just Seven Nation Army.
 - **Other instrument scenes** — drums (step sequencer grid), synth/pad (chord

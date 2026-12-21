@@ -6,6 +6,12 @@
 // Env:
 //   SONG=clair-de-lune selects songs/clair-de-lune.mjs + audio-clair-de-lune.wav
 //   (omit SONG for the default Merry-Go-Round of Life chart / audio.wav)
+//   HOOK="Watch the left hand"        big overlay text for the first seconds
+//   HOOKDUR=3.4                       how long the hook stays up (seconds)
+//   FOCUS=L|R                         dim the other hand (explainer mode)
+//   CALLOUTS="4-8: Left hand waltz | 8-12: Melody enters"
+//                                     timed captions (start-end: text, pipe-separated)
+//   QRY="hands=0"                     raw extra query params (as before)
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -60,7 +66,13 @@ async function openPage(browser, port) {
   const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: 1 });
   page.on('console', (m) => { if (m.type() === 'error') console.error('[page]', m.text()); });
   page.on('pageerror', (e) => console.error('[pageerror]', e.message));
-  const extra = process.env.QRY ? '&' + process.env.QRY : '';
+  const xp = new URLSearchParams();
+  if (process.env.HOOK) xp.set('hook', process.env.HOOK);
+  if (process.env.HOOKDUR) xp.set('hookdur', process.env.HOOKDUR);
+  if (process.env.FOCUS) xp.set('focus', process.env.FOCUS);
+  if (process.env.CALLOUTS) xp.set('callouts', process.env.CALLOUTS);
+  let extra = process.env.QRY ? '&' + process.env.QRY : '';
+  if (xp.toString()) extra += '&' + xp.toString();
   await page.goto(`http://127.0.0.1:${port}/index.html?t=0${extra}`, { waitUntil: 'load' });
   await page.waitForFunction('window.__READY__ === true', null, { timeout: 30000 });
   return page;
