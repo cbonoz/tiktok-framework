@@ -196,11 +196,13 @@ outside this repo.
 - **More auto-imported songs** — a batch `import_midi` job over public-domain
   MIDI (Mutopia) gives an endless supply of new renders with no manual chart
   writing.
-- **Optional ElevenLabs audio layer** — local synthesis is the default (zero
-  API cost). ElevenLabs could add a short narration or SFX layer to explainer
-  cuts, but credits are consumed per character / per sound, and free-tier output
-  is not commercially licensed — gate it behind an env flag and a credit check
-  so the default pipeline never calls a paid API.
+- **Optional ElevenLabs audio layer** — local synthesis stays the default (zero
+  API cost). On the **Creator** plan ElevenLabs output is commercially licensed
+  and TTS, SFX and Music are available via API, so a short narration, sonic
+  logo or SFX accents could be added to explainer cuts. Credits are the budget:
+  1 credit ≈ 1 character of TTS (~130k credits/month on Creator). Gate any call
+  behind an env flag plus a credit check so the default pipeline never spends
+  credits. (API image/video need Pro; Creator has those in the UI only.)
 - **Guitar MIDI/tab importer** — turn ASCII tab or MIDI into the `PATTERNS`
   format so the 3D neck works for any riff, not just Seven Nation Army.
 - **Other instrument scenes** — drums (step sequencer grid), synth/pad (chord
