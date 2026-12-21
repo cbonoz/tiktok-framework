@@ -31,6 +31,7 @@ const HANDS = q.get('hands') !== '0';
 const HOOK = q.get('hook') || '';
 const HOOK_DUR = QF('hookdur', 3.4);
 const FOCUS = (q.get('focus') || '').toUpperCase();       // 'L' or 'R' -> dim the other hand
+const REVEAL = q.has('reveal') ? parseFloat(q.get('reveal')) : null; // quiz: hide title until this second
 const CALLOUTS = (q.get('callouts') || '')
   .split('|').map((s) => s.trim()).filter(Boolean)
   .map((s) => {
@@ -995,7 +996,23 @@ function drawGlowOverHands(t, states) {
 
 // ------------------------------------------------------------------- title
 function drawTitle(t) {
-  const a = Math.min(1, Math.max(0, (t - 0.12) / 0.75));
+  if (REVEAL !== null && t < REVEAL) {
+    // quiz mode: hide the answer behind a neutral mark until REVEAL seconds in
+    const a = Math.min(1, Math.max(0, (t - 0.12) / 0.6));
+    if (a > 0) {
+      ctx.save();
+      ctx.globalAlpha = a * 0.85;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(255,220,120,0.9)';
+      ctx.font = '600 110px Georgia, "Times New Roman", serif';
+      ctx.fillText('?', W / 2, TITLE_Y);
+      ctx.restore();
+    }
+    return;
+  }
+  const t0 = REVEAL !== null ? REVEAL : 0.12;
+  const a = Math.min(1, Math.max(0, (t - t0) / (REVEAL !== null ? 0.45 : 0.75)));
   if (a <= 0) return;
   const ease = 1 - Math.pow(1 - a, 3);
   const dy = (1 - ease) * 14;

@@ -69,6 +69,7 @@ Env knobs (also query params on `index.html`, encoded by `render.mjs`):
 | `HOOKDUR=3.4` | Seconds the hook stays on screen |
 | `CALLOUTS="8-14: The left hand keeps the pulse \| 14-20: Melody enters"` | Timed captions, fade in/out |
 | `FOCUS=L` / `FOCUS=R` | Desaturates the other hand's bars and keys so one hand reads clearly |
+| `REVEAL=14.0` | Quiz mode: hides the title card behind a `?` until this second, then fades the title in |
 
 ```bash
 SONG=clair-de-lune HOOK="Watch the left hand carry the melody" FOCUS=L \

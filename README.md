@@ -131,6 +131,24 @@ The guitar scene is hand-authored per riff: copy `guitar/chart.mjs`, change
 `ORDER` and `DRUM_START_LOOP`. The audio synth and the 3D renderer both read
 from it. See [`guitar/README.md`](guitar/README.md).
 
+## Original studies (composed from code)
+
+`piano/scripts/compose_study.mjs` writes a brand-new short piano study as a
+chart module — no MIDI, no sourced melody. A seeded generator picks a key and
+mode, a 4-chord progression (`i–VI–III–VII` or `I–V–vi–IV`), a waltz left hand
+and a diatonic right-hand melody that resolves on the tonic.
+
+```bash
+cd piano
+node scripts/compose_study.mjs --seed 1 --out songs/original-study-1.mjs --title "Study No. 1"
+SONG=original-study-1 node scripts/build_audio_sf.mjs
+SONG=original-study-1 node scripts/render.mjs --full
+```
+
+The result follows the same chart contract, so `SONG=original-study-1` works
+with all preview/render helpers. Output is deterministic per `--seed`; pick a
+new seed for a new piece.
+
 ## Explainer overlays ("Sound, explained" mode)
 
 The piano scene can burn in a hook line, timed callouts, and a one-hand focus so
@@ -153,9 +171,25 @@ CALLOUTS="8-14: The left hand keeps the pulse | 14-20: Melody enters up top" FOC
 | `HOOKDUR` | `hookdur` | Hook duration in seconds (default 3.4) |
 | `CALLOUTS` | `callouts` | `start-end: text` entries separated by `|`, fade in/out |
 | `FOCUS` | `focus` | `L` or `R` — desaturates the other hand's bars/keys |
+| `REVEAL` | `reveal` | Quiz mode: hide the title card behind a `?` until this second, then fade the answer in |
 | `QRY` | — | Raw extra query string (e.g. `hands=0` for keyboard-only) |
 
 Drop the same env vars on a `--full` render to bake them into the MP4.
+
+## Content formats (variety rotation)
+
+Mix **formats**, not just songs, so consecutive posts don't look alike:
+
+| Format | Built with | Purpose |
+|---|---|---|
+| Visualizer | full render as-is | satisfying, recognisable |
+| Explainer | `HOOK` + `CALLOUTS` + `FOCUS` | learning — saves and shares |
+| Quiz | `REVEAL` + `HOOK="Name this piece"` | comment guesses |
+| Excerpt | 22–38s cut in `variants/` (`make_excerpt`) | fast filler, daily cadence |
+| Original study | `compose_study.mjs` | unique, zero copyright risk |
+
+The scheduler can rotate formats day by day while the song/category/artist
+variety rules pick the piece.
 
 ## Posting ledger
 

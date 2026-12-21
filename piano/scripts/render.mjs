@@ -11,6 +11,7 @@
 //   FOCUS=L|R                         dim the other hand (explainer mode)
 //   CALLOUTS="4-8: Left hand waltz | 8-12: Melody enters"
 //                                     timed captions (start-end: text, pipe-separated)
+//   REVEAL=14.0                       quiz mode: hide the title card until this second
 //   QRY="hands=0"                     raw extra query params (as before)
 import http from 'node:http';
 import fs from 'node:fs';
@@ -71,6 +72,7 @@ async function openPage(browser, port) {
   if (process.env.HOOKDUR) xp.set('hookdur', process.env.HOOKDUR);
   if (process.env.FOCUS) xp.set('focus', process.env.FOCUS);
   if (process.env.CALLOUTS) xp.set('callouts', process.env.CALLOUTS);
+  if (process.env.REVEAL) xp.set('reveal', process.env.REVEAL);
   let extra = process.env.QRY ? '&' + process.env.QRY : '';
   if (xp.toString()) extra += '&' + xp.toString();
   await page.goto(`http://127.0.0.1:${port}/index.html?t=0${extra}`, { waitUntil: 'load' });
