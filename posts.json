@@ -1,7 +1,7 @@
 {
  "channel": "@notesandwaves",
  "buffer_channel_id": "6b290ec701be4a856c9a48c7",
- "updated_at": "2026-12-21T11:40:49+00:00",
+ "updated_at": "2026-12-21T11:47:16+00:00",
  "posts": [
   {
    "slug": "clair-de-lune",
@@ -28,6 +28,26 @@
    "sha256": "92119b8f919a9602be546fecbe8ed502f88962c93fdd267483f53b791e76c67f"
   },
   {
+   "slug": "merry-go-round-of-life-bottom-up",
+   "song": "Merry-Go-Round of Life (bottom-up render)",
+   "artist": "Joe Hisaishi",
+   "duration_s": 63.4,
+   "rights": "copyrighted",
+   "status": "retired",
+   "video_path": "piano/merry-go-round-of-life-bottom-up.mp4",
+   "sha256": "429423a708a673df5c8e4b9169b19b3fdda576e1f7f57b815a68067db9167ebb"
+  },
+  {
+   "slug": "clair-de-lune-excerpt-24",
+   "song": "Clair de Lune (excerpt)",
+   "artist": "Claude Debussy",
+   "duration_s": 30.0,
+   "rights": "public_domain",
+   "status": "unused",
+   "video_path": "variants/clair-de-lune-excerpt-24.mp4",
+   "sha256": "74456eea3e04084551db64f06d2b4125e8eca4aa019c9b4844f90dc3ae516181"
+  },
+  {
    "slug": "jurassic-park-theme",
    "song": "Theme from Jurassic Park",
    "artist": "John Williams",
@@ -46,16 +66,6 @@
    "status": "unused",
    "video_path": "piano/merry-go-round-of-life.mp4",
    "sha256": "a14011e3b6ff23e0b7465806075f039799202d08157f9e62fbc137b8ad950f80"
-  },
-  {
-   "slug": "merry-go-round-of-life-bottom-up",
-   "song": "Merry-Go-Round of Life (bottom-up render)",
-   "artist": "Joe Hisaishi",
-   "duration_s": 63.4,
-   "rights": "copyrighted",
-   "status": "unused",
-   "video_path": "piano/merry-go-round-of-life-bottom-up.mp4",
-   "sha256": "429423a708a673df5c8e4b9169b19b3fdda576e1f7f57b815a68067db9167ebb"
   },
   {
    "slug": "nocturne-op9-no2",
