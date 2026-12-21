@@ -1,73 +1,196 @@
 # tiktok-framework
 
-Music visualizer videos rendered from code (no stock footage, no editor).
+Music visualizer videos rendered from code — no stock footage, no editor.
+
+Every video is deterministic: a **chart** (notes, timing, hands) drives both the
+synthesized audio and the rendered frames, so a chart can be re-rendered at any
+resolution or re-cut without editing a timeline.
 
 ![Merry-Go-Round of Life — falling keys demo](docs/demo.gif)
 
-## Videos
+## What's here
 
 | Folder | Format | Song | Output |
 |---|---|---|---|
 | `piano/` | Falling-keys piano visualizer (Canvas 2D, 60fps) | Merry-Go-Round of Life — Joe Hisaishi | [`piano/merry-go-round-of-life.mp4`](piano/merry-go-round-of-life.mp4) |
 | `piano/` | Falling-keys piano visualizer (Canvas 2D, 60fps) | Clair de Lune — Claude Debussy | [`piano/clair-de-lune.mp4`](piano/clair-de-lune.mp4) |
 | `piano/` | Falling-keys piano visualizer (Canvas 2D, 60fps) | Nocturne Op. 9 No. 2 — Frédéric Chopin | [`piano/nocturne-op9-no2.mp4`](piano/nocturne-op9-no2.mp4) |
-| `piano/` | Falling-keys piano visualizer (Canvas 2D, 60fps) | A Town With an Ocean View — Joe Hisaishi (Kiki's Delivery Service) | [`piano/town-with-an-ocean-view.mp4`](piano/town-with-an-ocean-view.mp4) |
+| `piano/` | Falling-keys piano visualizer (Canvas 2D, 60fps) | A Town With an Ocean View — Joe Hisaishi | [`piano/town-with-an-ocean-view.mp4`](piano/town-with-an-ocean-view.mp4) |
 | `piano/` | Falling-keys piano visualizer (Canvas 2D, 60fps) | Theme from Jurassic Park — John Williams | [`piano/jurassic-park-theme.mp4`](piano/jurassic-park-theme.mp4) |
 | `piano/` | Falling-keys piano visualizer (Canvas 2D, 60fps) | Super Mario Bros. Theme — Koji Kondo | [`piano/super-mario-bros-theme.mp4`](piano/super-mario-bros-theme.mp4) |
 | `piano/` | Archived earlier render (bars rose upward) | Merry-Go-Round of Life | [`piano/merry-go-round-of-life-bottom-up.mp4`](piano/merry-go-round-of-life-bottom-up.mp4) |
-| `guitar/` | 3D note-by-note bass guitar breakdown (Three.js, 30fps) | Seven Nation Army — The White Stripes | [`guitar/seven-nation-army.mp4`](guitar/seven-nation-army.mp4) |
+| `variants/` | Short excerpt cuts (30s, auto-made from a posted render) | Clair de Lune (excerpt) | [`variants/clair-de-lune-excerpt-24.mp4`](variants/clair-de-lune-excerpt-24.mp4) |
+| `guitar/` | 3D note-by-note bass breakdown (Three.js, 30fps) | Seven Nation Army — The White Stripes | [`guitar/seven-nation-army.mp4`](guitar/seven-nation-army.mp4) |
 
 Each folder is self-contained with its own `README.md`, note chart, audio
 builder, scene, and headless-Chrome + FFmpeg render pipeline.
 
+## How the pipeline works
+
+```mermaid
+flowchart LR
+  A[chart.mjs / songs/&lt;name&gt;.mjs<br/>notes: time, pitch, dur, hand] --> B[build_audio_sf.mjs<br/>chart → MIDI → FluidSynth]
+  A --> C[index.html + src/scene.js<br/>Canvas 2D / Three.js]
+  B --> D[headless Chrome frames<br/>60fps JPEGs]
+  C --> D
+  D --> E[FFmpeg<br/>H.264 + AAC → 1080x1920 MP4]
+  E --> F[POSTS.md / posts.json<br/>posting ledger]
+  F --> G[Buffer → TikTok<br/>@notesandwaves]
+```
+
+- **One source of truth** — the chart. Audio is rendered from the same notes
+  the visualizer draws, so sound and picture cannot drift.
+- **No recordings are bundled** — all audio is synthesized (FluidSynth +
+  SoundFont for piano, pure-JS synth for bass/percussion).
+
+## Repository layout
+
+```
+piano/                    falling-keys piano visualizer
+  chart.mjs               default hand-written chart (Merry-Go-Round of Life)
+  songs/<name>.mjs        generated charts (imported from MIDI)
+  songs/<name>.mid        source MIDI files
+  scripts/import_midi.mjs MIDI → chart module
+  scripts/build_audio_sf.mjs  chart → audio via FluidSynth
+  scripts/render.mjs      headless Chrome frame capture + FFmpeg encode
+  src/scene.js            Canvas 2D scene (bars, keyboard, procedural hands)
+  index.html              scene host page
+guitar/                   3D bass-guitar breakdown (Three.js)
+  chart.mjs               hand-written riff chart (patterns, loop order, drums)
+  scripts/build_audio.mjs pure-JS synth bass + drums
+  scripts/render.mjs      30fps render
+  src/scene.js             Three.js neck, fretboard, marker, tab overlay
+variants/                 short excerpt cuts made from posted renders
+docs/demo.gif             preview clip
+POSTS.md, posts.json      posting ledger (see below)
+scripts/check_post.py     ledger lookup helper
+```
+
 ## Quick start
 
+Requirements: **Node 20+**, **FFmpeg** (with `ffprobe`), **Google Chrome**, and
+**FluidSynth** for piano audio (`brew install fluid-synth`).
+
+Each folder has its own `node_modules`; run the steps from inside the folder.
+
 ```bash
-# Guitar video
-cd guitar && npm install
+# Guitar video (fast, pure-JS synth, no FluidSynth needed)
+cd guitar
+npm install
 node scripts/build_audio.mjs
 node scripts/render.mjs --full
 
-# Piano — default song (Merry-Go-Round of Life)
-cd piano && npm install
-brew install fluid-synth            # sampled piano audio
+# Piano — default song (Merry-Go-Round of Life); FluidSynth required
+cd ../piano
+npm install
 node scripts/build_audio_sf.mjs
 node scripts/render.mjs --full
 
 # Piano — any song from a chart module
-SONG=clair-de-lune node scripts/build_audio_sf.mjs
-SONG=clair-de-lune node scripts/render.mjs --full
-
-SONG=nocturne-op9-no2 node scripts/build_audio_sf.mjs
-SONG=nocturne-op9-no2 node scripts/render.mjs --full
-
-SONG=town-with-an-ocean-view node scripts/build_audio_sf.mjs
-SONG=town-with-an-ocean-view node scripts/render.mjs --full
-
-SONG=jurassic-park-theme node scripts/build_audio_sf.mjs
-SONG=jurassic-park-theme node scripts/render.mjs --full
-
-SONG=super-mario-bros-theme node scripts/build_audio_sf.mjs
-SONG=super-mario-bros-theme node scripts/render.mjs --full
+SONG=clair-de-lune      node scripts/build_audio_sf.mjs && SONG=clair-de-lune      node scripts/render.mjs --full
+SONG=nocturne-op9-no2   node scripts/build_audio_sf.mjs && SONG=nocturne-op9-no2   node scripts/render.mjs --full
+SONG=town-with-an-ocean-view node scripts/build_audio_sf.mjs && SONG=town-with-an-ocean-view node scripts/render.mjs --full
+SONG=jurassic-park-theme node scripts/build_audio_sf.mjs && SONG=jurassic-park-theme node scripts/render.mjs --full
+SONG=super-mario-bros-theme node scripts/build_audio_sf.mjs && SONG=super-mario-bros-theme node scripts/render.mjs --full
 ```
 
-Requirements: Node 20+, FFmpeg, Google Chrome, FluidSynth (piano SFX only).
+Preview helpers (no full render):
+
+```bash
+node scripts/render.mjs --preview 27     # one still → preview_27.png
+node scripts/render.mjs --sheet          # 9-up contact sheet → sheet.png
+QRY="hands=0" node scripts/render.mjs --preview 27   # keyboard-only variant (no hands)
+```
 
 Generated audio (`audio*.wav`) and frame dumps are gitignored — rebuild them
 from the checked-in charts, scripts and SoundFont. `docs/demo.gif` is a short
 preview clip; the full videos are the MP4 files listed above.
+
+## Adding a new piano song
+
+1. Drop a MIDI file in `piano/songs/<name>.mid` (single-track or 2-track).
+2. Import it into a chart module:
+   ```bash
+   cd piano
+   node scripts/import_midi.mjs --in songs/<name>.mid --out songs/<name>.mjs \
+     --title "Song Title" --artist "Composer" --subtitle "Album / Opus" \
+     --max 60 --shift 0.8 --maxvis 1.8 --tail 2.4 --output <name>.mp4
+   ```
+   `--max` = excerpt length in seconds, `--shift` = lead-in, `--maxvis` = how
+   long a held note's bar stays visible.
+3. Build audio and render: `SONG=<name> node scripts/build_audio_sf.mjs && SONG=<name> node scripts/render.mjs --full`.
+4. Add a caption for the slug in the posting ledger's caption bank (outside
+   this repo) before scheduling.
+
+The chart contract is documented in [`piano/README.md`](piano/README.md).
+
+## Adding a new guitar song
+
+The guitar scene is hand-authored per riff: copy `guitar/chart.mjs`, change
+`BPM`, `PATTERNS` (each entry `[beatInLoop, durationInBeats, string, fret]`),
+`ORDER` and `DRUM_START_LOOP`. The audio synth and the 3D renderer both read
+from it. See [`guitar/README.md`](guitar/README.md).
+
+## Posting ledger
+
+The repo carries a static ledger of what's been published so the same song is
+never posted twice.
+
+- [`POSTS.md`](POSTS.md) — human-readable: posted/scheduled table, unused
+  renders (with rights flag), posted renders.
+- [`posts.json`](posts.json) — machine-readable copy (slug, song, artist,
+  category, status, due/sent time, caption, video path, sha256).
+- `python3 scripts/check_post.py <slug|song|keyword>` — exits `1` if the
+  song/slug is already posted or scheduled; otherwise says whether an unused
+  render exists.
+
+How posts happen: a scheduler picks the next unused render (real renders before
+short excerpts, rotation across categories so consecutive posts differ), picks
+a caption, and schedules it through Buffer to
+[@notesandwaves](https://www.tiktok.com/@notesandwaves). After each post the
+ledger is regenerated and committed here. The scheduler/automation scripts live
+outside this repo.
+
+## Known limitations
+
+- **Piano charts are piano only** — `import_midi.mjs` splits a MIDI onto two
+  hands; dense multi-instrument MIDI will need pre-simplification.
+- **Guitar needs a hand-written chart per riff** (no MIDI importer yet).
+- **Rendering is CPU/Chrome-bound** — a 60s 60fps render takes several minutes;
+  previews (`--preview`, `--sheet`) are much faster for checking a scene.
+- **No burned-in captions/titles** — the title card is drawn by the scene; there
+  is no hook-text/annotation overlay layer yet.
+- **Only vertical 9:16** is rendered.
+
+## Ideas / next use cases
+
+- **Music-theory explainers** — reuse the falling-keys scene with an overlay
+  layer: hook text on the first second, note names / intervals / chord labels
+  ("watch the left hand", "this is what rubato looks like"). Same engine, a
+  second content pillar ("Sound, explained").
+- **More auto-imported songs** — a batch `import_midi` job over public-domain
+  MIDI (Mutopia) gives an endless supply of new renders with no manual chart
+  writing.
+- **Guitar MIDI/tab importer** — turn ASCII tab or MIDI into the `PATTERNS`
+  format so the 3D neck works for any riff, not just Seven Nation Army.
+- **Other instrument scenes** — drums (step sequencer grid), synth/pad (chord
+  visualizer), voice (pitch contour). Same chart contract, new `scene.js`.
+- **Exports for other formats** — 1:1 / 16:9 crops for Reels/Shorts/YouTube
+  from the same frame render; optional burned captions.
+- **"Guess the song" / quiz format** — render only a snippet with the title
+  hidden, reveal at the end.
+- **Compare/duet videos** — original vs piano, or two hands isolated, side by
+  side in one frame.
+- **Thumbnail / title-card generator** — the scene already renders a title
+  card; expose a `--thumb` mode for cover images.
+- **Deeper ledger** — auto-create an issue or markdown entry per new render so
+  the queue of upcoming posts is visible on GitHub.
 
 ## Credits / licenses
 
 - Piano SoundFont: GeneralUser GS by S. Christian Collins (`piano/assets/GeneralUser-GS.sf2`).
 - MIDI sources: Mutopia Project — Clair de Lune (Debussy, L75) and Nocturne Op. 9 No. 2 (Chopin, Op. 9 No. 2); A Town With an Ocean View MIDI arrangement by Kenzie Smith Piano (kenziesmithpiano.com). Jurassic Park theme MIDI from the Simplified Piano tutorials tutorial; Super Mario Bros. Theme piano MIDI from a free YouTube piano-cover tutorial. Compositions by Claude Debussy, Frédéric Chopin, Joe Hisaishi, John Williams and Koji Kondo.
 - All rendered audio is synthesized/rendered locally; no recordings are bundled.
-
-## Posting ledger
-
-- [`POSTS.md`](POSTS.md) — what has been posted/scheduled to TikTok
-  ([@notesandwaves](https://www.tiktok.com/@notesandwaves)) and which renders
-  are still unused. Check it before making a video re-using a song.
-- [`posts.json`](posts.json) — same data, machine-readable.
-- `python3 scripts/check_post.py <slug|song|keyword>` — exits 1 if the
-  song/slug is already posted or scheduled.
+- Note on rights: composition copyright still applies to arrangements of
+  in-copyright works (Hisaishi, Williams, Kondo, White Stripes) — prefer
+  public-domain pieces for guaranteed-safe uploads.

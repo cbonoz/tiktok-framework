@@ -5,6 +5,9 @@ The framework is song-agnostic: a chart module describes the notes, a renderer
 draws falling/burning note bars, a glowing keyboard and animated hands, and an
 audio builder turns the same chart into piano audio.
 
+See the [root README](../README.md) for the posting ledger, quick start, and
+roadmap ideas.
+
 ## Outputs
 
 | File | Song | Length | Audio |

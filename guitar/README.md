@@ -4,6 +4,9 @@ A 60s, 1080×1920, 30fps TikTok-style video in the style of @thenotebounce's
 *Hotel California* breakdown: a 3D bass neck, animated finger, highlighted
 string, scrolling tab and a synthesized octave-down fuzz bass + drums.
 
+See the [root README](../README.md) for the posting ledger, quick start, and
+roadmap ideas.
+
 Output: `seven-nation-army.mp4`
 
 ## Rebuild
