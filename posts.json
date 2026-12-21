@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T22:12:44+00:00",
+ "updated_at": "2026-12-21T22:19:04+00:00",
  "posts": [
   {
    "slug": "jurassic-park-theme",
@@ -24,6 +24,18 @@
    "caption": "Chopin was 21 when he wrote this. Listen to the left hand - it is holding up the whole sky. 🎹 #classicalmusic #piano #chopin #nocturne",
    "video_path": "piano/nocturne-op9-no2.mp4",
    "video_sha256": "07e3af5cc97b7b6ffdd62d8e22b097434fe82240b6e7d038534a33d10e4e84ae"
+  },
+  {
+   "slug": "original-study-1",
+   "song": "Study No. 1 (original waltz)",
+   "artist": "Generated from code",
+   "status": "scheduled",
+   "due_at": "2026-12-23T21:45:00.000Z",
+   "sent_at": null,
+   "external_url": null,
+   "caption": "No samples, no MIDI, no borrowed tune. This waltz came from a seed and a chord progression. 🎹 #originalmusic #piano #coding",
+   "video_path": "piano/original-study-1.mp4",
+   "video_sha256": "aa2f3fdec032274f6860786b1dbe851f6dea73f457373b2340d353b654af4d70"
   }
  ],
  "candidates": [
@@ -48,6 +60,17 @@
    "status": "posted",
    "video_path": "piano/nocturne-op9-no2.mp4",
    "sha256": "07e3af5cc97b7b6ffdd62d8e22b097434fe82240b6e7d038534a33d10e4e84ae"
+  },
+  {
+   "slug": "original-study-1",
+   "song": "Study No. 1 (original waltz)",
+   "artist": "Generated from code",
+   "category": "original",
+   "duration_s": 18.7,
+   "rights": "original",
+   "status": "posted",
+   "video_path": "piano/original-study-1.mp4",
+   "sha256": "aa2f3fdec032274f6860786b1dbe851f6dea73f457373b2340d353b654af4d70"
   },
   {
    "slug": "merry-go-round-of-life-bottom-up",
@@ -86,7 +109,7 @@
    "slug": "jurassic-park-theme-excerpt-1-30s",
    "song": "Theme from Jurassic Park (excerpt)",
    "artist": "John Williams",
-   "category": null,
+   "category": "film",
    "duration_s": 30.0,
    "rights": "copyrighted",
    "status": "unused",

@@ -8,6 +8,7 @@ Generated from the posting ledger. Check this before making/scheduling a new vid
 |---|---|---|---|---|
 | sent | 2026-12-21T13:35:00.000Z | `jurassic-park-theme` | Theme from Jurassic Park | That opening note is a whole childhood. Here is the piano arrangeme... |
 | scheduled | 2026-12-22T14:15:00.000Z | `nocturne-op9-no2` | Nocturne Op. 9 No. 2 | Chopin was 21 when he wrote this. Listen to the left hand - it is h... |
+| scheduled | 2026-12-23T21:45:00.000Z | `original-study-1` | Study No. 1 (original waltz) | No samples, no MIDI, no borrowed tune. This waltz came from a seed ... |
 
 ## Unused renders (available to post)
 
@@ -25,4 +26,5 @@ Generated from the posting ledger. Check this before making/scheduling a new vid
 
 - `jurassic-park-theme` — Theme from Jurassic Park — posted
 - `nocturne-op9-no2` — Nocturne Op. 9 No. 2 — posted
+- `original-study-1` — Study No. 1 (original waltz) — posted
 - `merry-go-round-of-life-bottom-up` — Merry-Go-Round of Life (bottom-up render) — retired
