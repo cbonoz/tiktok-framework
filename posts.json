@@ -1,0 +1,101 @@
+{
+ "channel": "@notesandwaves",
+ "buffer_channel_id": "6b290ec701be4a856c9a48c7",
+ "updated_at": "2026-12-21T11:40:49+00:00",
+ "posts": [
+  {
+   "slug": "clair-de-lune",
+   "song": "Clair de Lune",
+   "artist": "Claude Debussy",
+   "status": "scheduled",
+   "due_at": "2026-12-22T00:00:00.000Z",
+   "sent_at": null,
+   "external_url": null,
+   "caption": "You've heard this in every rainy-day playlist - now watch what Debussy actually wrote. 🎹 #classicalmusic #piano #musictheory #clairdelune",
+   "video_path": "piano/clair-de-lune.mp4",
+   "video_sha256": "92119b8f919a9602be546fecbe8ed502f88962c93fdd267483f53b791e76c67f"
+  }
+ ],
+ "candidates": [
+  {
+   "slug": "clair-de-lune",
+   "song": "Clair de Lune",
+   "artist": "Claude Debussy",
+   "duration_s": 66.2,
+   "rights": "public_domain",
+   "status": "posted",
+   "video_path": "piano/clair-de-lune.mp4",
+   "sha256": "92119b8f919a9602be546fecbe8ed502f88962c93fdd267483f53b791e76c67f"
+  },
+  {
+   "slug": "jurassic-park-theme",
+   "song": "Theme from Jurassic Park",
+   "artist": "John Williams",
+   "duration_s": 40.6,
+   "rights": "copyrighted",
+   "status": "unused",
+   "video_path": "piano/jurassic-park-theme.mp4",
+   "sha256": "a88592c090d4a26369ab0637a0be88e6b15bdaf2b2001abf0ba6a96c18cc291c"
+  },
+  {
+   "slug": "merry-go-round-of-life",
+   "song": "Merry-Go-Round of Life",
+   "artist": "Joe Hisaishi",
+   "duration_s": 63.4,
+   "rights": "copyrighted",
+   "status": "unused",
+   "video_path": "piano/merry-go-round-of-life.mp4",
+   "sha256": "a14011e3b6ff23e0b7465806075f039799202d08157f9e62fbc137b8ad950f80"
+  },
+  {
+   "slug": "merry-go-round-of-life-bottom-up",
+   "song": "Merry-Go-Round of Life (bottom-up render)",
+   "artist": "Joe Hisaishi",
+   "duration_s": 63.4,
+   "rights": "copyrighted",
+   "status": "unused",
+   "video_path": "piano/merry-go-round-of-life-bottom-up.mp4",
+   "sha256": "429423a708a673df5c8e4b9169b19b3fdda576e1f7f57b815a68067db9167ebb"
+  },
+  {
+   "slug": "nocturne-op9-no2",
+   "song": "Nocturne Op. 9 No. 2",
+   "artist": "Frederic Chopin",
+   "duration_s": 85.5,
+   "rights": "public_domain",
+   "status": "unused",
+   "video_path": "piano/nocturne-op9-no2.mp4",
+   "sha256": "07e3af5cc97b7b6ffdd62d8e22b097434fe82240b6e7d038534a33d10e4e84ae"
+  },
+  {
+   "slug": "seven-nation-army",
+   "song": "Seven Nation Army (bass breakdown)",
+   "artist": "The White Stripes",
+   "duration_s": 60.6,
+   "rights": "copyrighted",
+   "status": "unused",
+   "video_path": "guitar/seven-nation-army.mp4",
+   "sha256": "f92e8a5b3774a47cc8acc785b294520e8839b1a5036c0624f7e5a327f043f691"
+  },
+  {
+   "slug": "super-mario-bros-theme",
+   "song": "Super Mario Bros. Theme",
+   "artist": "Koji Kondo",
+   "duration_s": 47.8,
+   "rights": "copyrighted",
+   "status": "unused",
+   "video_path": "piano/super-mario-bros-theme.mp4",
+   "sha256": "33afaf566470cf77af2babd81c6e6f27a747207ba6c28d0d17226936c9eee947"
+  },
+  {
+   "slug": "town-with-an-ocean-view",
+   "song": "A Town With an Ocean View",
+   "artist": "Joe Hisaishi",
+   "duration_s": 86.0,
+   "rights": "copyrighted",
+   "status": "unused",
+   "video_path": "piano/town-with-an-ocean-view.mp4",
+   "sha256": "cc72b8c1449bd4c2c7685e4ec00eed7e95a99f52d146e4d7404916ac3be1e037"
+  }
+ ]
+}

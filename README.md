@@ -62,3 +62,12 @@ preview clip; the full videos are the MP4 files listed above.
 - Piano SoundFont: GeneralUser GS by S. Christian Collins (`piano/assets/GeneralUser-GS.sf2`).
 - MIDI sources: Mutopia Project — Clair de Lune (Debussy, L75) and Nocturne Op. 9 No. 2 (Chopin, Op. 9 No. 2); A Town With an Ocean View MIDI arrangement by Kenzie Smith Piano (kenziesmithpiano.com). Jurassic Park theme MIDI from the Simplified Piano tutorials tutorial; Super Mario Bros. Theme piano MIDI from a free YouTube piano-cover tutorial. Compositions by Claude Debussy, Frédéric Chopin, Joe Hisaishi, John Williams and Koji Kondo.
 - All rendered audio is synthesized/rendered locally; no recordings are bundled.
+
+## Posting ledger
+
+- [`POSTS.md`](POSTS.md) — what has been posted/scheduled to TikTok
+  ([@notesandwaves](https://www.tiktok.com/@notesandwaves)) and which renders
+  are still unused. Check it before making a video re-using a song.
+- [`posts.json`](posts.json) — same data, machine-readable.
+- `python3 scripts/check_post.py <slug|song|keyword>` — exits 1 if the
+  song/slug is already posted or scheduled.
