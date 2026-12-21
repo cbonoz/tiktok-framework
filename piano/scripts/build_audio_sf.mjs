@@ -129,9 +129,9 @@ for (let i = 0; i < frames; i++) {
   buf.writeInt16LE(Math.round(r * 32767), 44 + i * 4 + 2);
 }
 fs.writeFileSync(outWav, buf);
-// loudness normalize for social playback (-15 LUFS, -1.2 dBTP)
+// loudness normalize for social playback (-14 LUFS, -1.0 dBTP)
 const lnTmp = path.join(ROOT, `.tmp-${SONG || 'default'}-ln.wav`);
-const ln = spawnSync('ffmpeg', ['-y', '-v', 'error', '-i', outWav, '-af', 'loudnorm=I=-15:TP=-1.2:LRA=11', '-ar', '44100', '-c:a', 'pcm_s16le', lnTmp], { encoding: 'utf8' });
+const ln = spawnSync('ffmpeg', ['-y', '-v', 'error', '-i', outWav, '-af', 'loudnorm=I=-14:TP=-1.0:LRA=11', '-ar', '48000', '-c:a', 'pcm_s16le', lnTmp], { encoding: 'utf8' });
 if (ln.status === 0 && fs.existsSync(lnTmp)) { fs.copyFileSync(lnTmp, outWav); fs.rmSync(lnTmp, { force: true }); }
 else console.warn('loudnorm pass skipped:', ln.stderr);
 fs.rmSync(tmpMid, { force: true });

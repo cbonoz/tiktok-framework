@@ -1,5 +1,7 @@
 // Synthesizes a soft felt-piano rendering of the arrangement to audio.wav
 import fs from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 const SONG = process.env.SONG || null;
 const { NOTES, DURATION } = await import(SONG ? `../songs/${SONG}.mjs` : '../chart.mjs');
 
@@ -154,5 +156,14 @@ for (let i = 0; i < total; i++) {
   buf.writeInt16LE(Math.round(l * 32767), 44 + i * 4);
   buf.writeInt16LE(Math.round(r * 32767), 44 + i * 4 + 2);
 }
-fs.writeFileSync(SONG ? new URL(`../audio-${SONG}.wav`, import.meta.url) : new URL('../audio.wav', import.meta.url), buf);
+{
+  const outUrl = SONG ? new URL(`../audio-${SONG}.wav`, import.meta.url) : new URL('../audio.wav', import.meta.url);
+  const outPath = fileURLToPath(outUrl);
+  fs.writeFileSync(outUrl, buf);
+  // loudness normalize for social playback (-14 LUFS, -1.0 dBTP)
+  const lnTmp = fileURLToPath(new URL('../.tmp-audio-ln.wav', import.meta.url));
+  const ln = spawnSync('ffmpeg', ['-y', '-v', 'error', '-i', outPath, '-af', 'loudnorm=I=-14:TP=-1.0:LRA=11', '-ar', '48000', '-c:a', 'pcm_s16le', lnTmp]);
+  if (ln.status === 0) { fs.copyFileSync(lnTmp, outPath); fs.rmSync(lnTmp, { force: true }); }
+  else console.warn('loudnorm skipped');
+}
 console.log(`audio.wav written: ${DURATION.toFixed(2)}s, ${NOTES.length} notes, peak ${peak.toFixed(3)}`);

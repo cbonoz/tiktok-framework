@@ -105,7 +105,7 @@ Use the same env vars with `--full` to bake the overlays into the MP4.
   chart (upper/lower staff → R/L hands, duration caps, excerpt trimming).
 - `scripts/build_audio_sf.mjs` — chart → MIDI → FluidSynth + GeneralUser GS
   SoundFont → loudness-normalized `audio.wav` / `audio-<song>.wav`
-  (−15 LUFS target, −1.2 dBTP, gentle reverb, 1.6s fade-out).
+  (−14 LUFS target, −1.0 dBTP, 48 kHz, gentle reverb, 1.6s fade-out).
 - `scripts/build_audio.mjs` — original pure-JS additive synth (soft felt-piano
   tone, no external deps). Used for the archived bottom-up render; can still be
   used for any song via `SONG=<name>`.

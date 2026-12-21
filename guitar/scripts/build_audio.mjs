@@ -1,5 +1,7 @@
 // Synthesizes the full bass + drum backing track to audio.wav
 import fs from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { NOTES, DRUMS, DURATION, OPEN_FREQ } from '../chart.mjs';
 
 const SR = 44100;
@@ -151,4 +153,12 @@ for (let i = 0; i < total; i++) {
   buf.writeInt16LE(Math.round(r * 32767), 44 + i * 4 + 2);
 }
 fs.writeFileSync(new URL('../audio.wav', import.meta.url), buf);
+// loudness normalize for social playback (-14 LUFS, -1.0 dBTP)
+{
+  const wavPath = fileURLToPath(new URL('../audio.wav', import.meta.url));
+  const lnTmp = fileURLToPath(new URL('../.tmp-audio-ln.wav', import.meta.url));
+  const ln = spawnSync('ffmpeg', ['-y', '-v', 'error', '-i', wavPath, '-af', 'loudnorm=I=-14:TP=-1.0:LRA=11', '-ar', '48000', '-c:a', 'pcm_s16le', lnTmp]);
+  if (ln.status === 0) { fs.copyFileSync(lnTmp, wavPath); fs.rmSync(lnTmp, { force: true }); }
+  else console.warn('loudnorm skipped');
+}
 console.log(`audio.wav written: ${DURATION.toFixed(2)}s, peak ${peak.toFixed(2)}, notes ${NOTES.length}, drums ${DRUMS.length}`);

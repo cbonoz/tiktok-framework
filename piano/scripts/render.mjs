@@ -85,7 +85,7 @@ async function shoot(page, t, file, type = 'png') {
   // small settle for the compositor
   await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
   if (type === 'jpeg') {
-    await page.screenshot({ path: file, type: 'jpeg', quality: 95 });
+    await page.screenshot({ path: file, type: 'jpeg', quality: 98 });
   } else {
     await page.screenshot({ path: file, type: 'png' });
   }
@@ -130,7 +130,7 @@ try {
       await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
       await page.screenshot({
         path: path.join(framesDir, `f${String(f).padStart(5, '0')}.jpg`),
-        type: 'jpeg', quality: 95,
+        type: 'jpeg', quality: 98,
       });
       if (f % 60 === 0) {
         const el = (Date.now() - start) / 1000;
@@ -145,7 +145,7 @@ try {
       '-i', AUDIO,
       '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p',
       '-profile:v', 'high', '-movflags', '+faststart',
-      '-c:a', 'aac', '-b:a', '192k',
+      '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
       '-shortest',
       path.join(ROOT, OUTPUT),
     ], { stdio: 'inherit' });
