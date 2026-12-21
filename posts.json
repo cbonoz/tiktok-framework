@@ -1,32 +1,32 @@
 {
  "channel": "@notesandwaves",
  "buffer_channel_id": "6b290ec701be4a856c9a48c7",
- "updated_at": "2026-12-21T11:52:09+00:00",
+ "updated_at": "2026-12-21T11:53:32+00:00",
  "posts": [
   {
-   "slug": "clair-de-lune",
-   "song": "Clair de Lune",
-   "artist": "Claude Debussy",
+   "slug": "jurassic-park-theme",
+   "song": "Theme from Jurassic Park",
+   "artist": "John Williams",
    "status": "scheduled",
    "due_at": "2026-12-22T00:00:00.000Z",
    "sent_at": null,
    "external_url": null,
-   "caption": "You've heard this in every rainy-day playlist - now watch what Debussy actually wrote. 🎹 #classicalmusic #piano #musictheory #clairdelune",
-   "video_path": "piano/clair-de-lune.mp4",
-   "video_sha256": "92119b8f919a9602be546fecbe8ed502f88962c93fdd267483f53b791e76c67f"
+   "caption": "That opening note is a whole childhood. Here is the piano arrangement, note by note. 🎹 #jurassicpark #piano #moviethemes",
+   "video_path": "piano/jurassic-park-theme.mp4",
+   "video_sha256": "a88592c090d4a26369ab0637a0be88e6b15bdaf2b2001abf0ba6a96c18cc291c"
   }
  ],
  "candidates": [
   {
-   "slug": "clair-de-lune",
-   "song": "Clair de Lune",
-   "artist": "Claude Debussy",
-   "category": "classical",
-   "duration_s": 66.2,
-   "rights": "public_domain",
+   "slug": "jurassic-park-theme",
+   "song": "Theme from Jurassic Park",
+   "artist": "John Williams",
+   "category": "film",
+   "duration_s": 40.6,
+   "rights": "copyrighted",
    "status": "posted",
-   "video_path": "piano/clair-de-lune.mp4",
-   "sha256": "92119b8f919a9602be546fecbe8ed502f88962c93fdd267483f53b791e76c67f"
+   "video_path": "piano/jurassic-park-theme.mp4",
+   "sha256": "a88592c090d4a26369ab0637a0be88e6b15bdaf2b2001abf0ba6a96c18cc291c"
   },
   {
    "slug": "merry-go-round-of-life-bottom-up",
@@ -40,6 +40,17 @@
    "sha256": "429423a708a673df5c8e4b9169b19b3fdda576e1f7f57b815a68067db9167ebb"
   },
   {
+   "slug": "clair-de-lune",
+   "song": "Clair de Lune",
+   "artist": "Claude Debussy",
+   "category": "classical",
+   "duration_s": 66.2,
+   "rights": "public_domain",
+   "status": "unused",
+   "video_path": "piano/clair-de-lune.mp4",
+   "sha256": "92119b8f919a9602be546fecbe8ed502f88962c93fdd267483f53b791e76c67f"
+  },
+  {
    "slug": "clair-de-lune-excerpt-24",
    "song": "Clair de Lune (excerpt)",
    "artist": "Claude Debussy",
@@ -49,17 +60,6 @@
    "status": "unused",
    "video_path": "variants/clair-de-lune-excerpt-24.mp4",
    "sha256": "74456eea3e04084551db64f06d2b4125e8eca4aa019c9b4844f90dc3ae516181"
-  },
-  {
-   "slug": "jurassic-park-theme",
-   "song": "Theme from Jurassic Park",
-   "artist": "John Williams",
-   "category": "film",
-   "duration_s": 40.6,
-   "rights": "copyrighted",
-   "status": "unused",
-   "video_path": "piano/jurassic-park-theme.mp4",
-   "sha256": "a88592c090d4a26369ab0637a0be88e6b15bdaf2b2001abf0ba6a96c18cc291c"
   },
   {
    "slug": "merry-go-round-of-life",

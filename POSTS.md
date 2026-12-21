@@ -6,14 +6,14 @@ Generated from the posting ledger. Check this before making/scheduling a new vid
 
 | Status | When (UTC) | Slug | Song | Caption |
 |---|---|---|---|---|
-| scheduled | 2026-12-22T00:00:00.000Z | `clair-de-lune` | Clair de Lune | You've heard this in every rainy-day playlist - now watch what Debu... |
+| scheduled | 2026-12-22T00:00:00.000Z | `jurassic-park-theme` | Theme from Jurassic Park | That opening note is a whole childhood. Here is the piano arrangeme... |
 
 ## Unused renders (available to post)
 
 | Slug | Song | Length | Rights | File |
 |---|---|---|---|---|
+| `clair-de-lune` | Clair de Lune | 66.2s | public_domain | `piano/clair-de-lune.mp4` |
 | `clair-de-lune-excerpt-24` | Clair de Lune (excerpt) | 30.0s | public_domain | `variants/clair-de-lune-excerpt-24.mp4` |
-| `jurassic-park-theme` | Theme from Jurassic Park | 40.6s | copyrighted | `piano/jurassic-park-theme.mp4` |
 | `merry-go-round-of-life` | Merry-Go-Round of Life | 63.4s | copyrighted | `piano/merry-go-round-of-life.mp4` |
 | `nocturne-op9-no2` | Nocturne Op. 9 No. 2 | 85.5s | public_domain | `piano/nocturne-op9-no2.mp4` |
 | `seven-nation-army` | Seven Nation Army (bass breakdown) | 60.6s | copyrighted | `guitar/seven-nation-army.mp4` |
@@ -22,5 +22,5 @@ Generated from the posting ledger. Check this before making/scheduling a new vid
 
 ## Posted renders (do not reuse)
 
-- `clair-de-lune` — Clair de Lune — posted
+- `jurassic-park-theme` — Theme from Jurassic Park — posted
 - `merry-go-round-of-life-bottom-up` — Merry-Go-Round of Life (bottom-up render) — retired
