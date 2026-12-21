@@ -6,7 +6,7 @@ Generated from the posting ledger. Check this before making/scheduling a new vid
 
 | Status | When (UTC) | Slug | Song | Caption |
 |---|---|---|---|---|
-| scheduled | 2026-12-22T00:00:00.000Z | `jurassic-park-theme` | Theme from Jurassic Park | That opening note is a whole childhood. Here is the piano arrangeme... |
+| scheduled | 2026-12-21T14:00:00.000Z | `jurassic-park-theme` | Theme from Jurassic Park | That opening note is a whole childhood. Here is the piano arrangeme... |
 
 ## Unused renders (available to post)
 
