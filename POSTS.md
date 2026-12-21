@@ -6,7 +6,8 @@ Generated from the posting ledger. Check this before making/scheduling a new vid
 
 | Status | When (UTC) | Slug | Song | Caption |
 |---|---|---|---|---|
-| scheduled | 2026-12-21T13:35:00.000Z | `jurassic-park-theme` | Theme from Jurassic Park | That opening note is a whole childhood. Here is the piano arrangeme... |
+| sent | 2026-12-21T13:35:00.000Z | `jurassic-park-theme` | Theme from Jurassic Park | That opening note is a whole childhood. Here is the piano arrangeme... |
+| scheduled | 2026-12-22T14:15:00.000Z | `nocturne-op9-no2` | Nocturne Op. 9 No. 2 | Chopin was 21 when he wrote this. Listen to the left hand - it is h... |
 
 ## Unused renders (available to post)
 
@@ -14,8 +15,8 @@ Generated from the posting ledger. Check this before making/scheduling a new vid
 |---|---|---|---|---|
 | `clair-de-lune` | Clair de Lune | 66.2s | public_domain | `piano/clair-de-lune.mp4` |
 | `clair-de-lune-excerpt-24` | Clair de Lune (excerpt) | 30.0s | public_domain | `variants/clair-de-lune-excerpt-24.mp4` |
+| `jurassic-park-theme-excerpt-1-30s` | Theme from Jurassic Park (excerpt) | 30.0s | copyrighted | `variants/jurassic-park-theme-excerpt-1-30s.mp4` |
 | `merry-go-round-of-life` | Merry-Go-Round of Life | 63.4s | copyrighted | `piano/merry-go-round-of-life.mp4` |
-| `nocturne-op9-no2` | Nocturne Op. 9 No. 2 | 85.5s | public_domain | `piano/nocturne-op9-no2.mp4` |
 | `seven-nation-army` | Seven Nation Army (bass breakdown) | 60.6s | copyrighted | `guitar/seven-nation-army.mp4` |
 | `super-mario-bros-theme` | Super Mario Bros. Theme | 47.8s | copyrighted | `piano/super-mario-bros-theme.mp4` |
 | `town-with-an-ocean-view` | A Town With an Ocean View | 86.0s | copyrighted | `piano/town-with-an-ocean-view.mp4` |
@@ -23,4 +24,5 @@ Generated from the posting ledger. Check this before making/scheduling a new vid
 ## Posted renders (do not reuse)
 
 - `jurassic-park-theme` — Theme from Jurassic Park — posted
+- `nocturne-op9-no2` — Nocturne Op. 9 No. 2 — posted
 - `merry-go-round-of-life-bottom-up` — Merry-Go-Round of Life (bottom-up render) — retired

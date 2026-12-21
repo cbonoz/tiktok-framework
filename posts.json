@@ -1,17 +1,29 @@
 {
- "updated_at": "2026-12-21T12:33:42+00:00",
+ "updated_at": "2026-12-21T22:12:44+00:00",
  "posts": [
   {
    "slug": "jurassic-park-theme",
    "song": "Theme from Jurassic Park",
    "artist": "John Williams",
-   "status": "scheduled",
+   "status": "sent",
    "due_at": "2026-12-21T13:35:00.000Z",
-   "sent_at": null,
-   "external_url": null,
+   "sent_at": "2026-12-21T13:35:49.832Z",
+   "external_url": "https://tiktok.com/@notesandwaves/video/7721750336607636750",
    "caption": "That opening note is a whole childhood. Here is the piano arrangement, note by note. 🎹 #jurassicpark #piano #moviethemes",
    "video_path": "piano/jurassic-park-theme.mp4",
    "video_sha256": "a88592c090d4a26369ab0637a0be88e6b15bdaf2b2001abf0ba6a96c18cc291c"
+  },
+  {
+   "slug": "nocturne-op9-no2",
+   "song": "Nocturne Op. 9 No. 2",
+   "artist": "Frederic Chopin",
+   "status": "scheduled",
+   "due_at": "2026-12-22T14:15:00.000Z",
+   "sent_at": null,
+   "external_url": null,
+   "caption": "Chopin was 21 when he wrote this. Listen to the left hand - it is holding up the whole sky. 🎹 #classicalmusic #piano #chopin #nocturne",
+   "video_path": "piano/nocturne-op9-no2.mp4",
+   "video_sha256": "07e3af5cc97b7b6ffdd62d8e22b097434fe82240b6e7d038534a33d10e4e84ae"
   }
  ],
  "candidates": [
@@ -25,6 +37,17 @@
    "status": "posted",
    "video_path": "piano/jurassic-park-theme.mp4",
    "sha256": "a88592c090d4a26369ab0637a0be88e6b15bdaf2b2001abf0ba6a96c18cc291c"
+  },
+  {
+   "slug": "nocturne-op9-no2",
+   "song": "Nocturne Op. 9 No. 2",
+   "artist": "Frederic Chopin",
+   "category": "classical",
+   "duration_s": 85.5,
+   "rights": "public_domain",
+   "status": "posted",
+   "video_path": "piano/nocturne-op9-no2.mp4",
+   "sha256": "07e3af5cc97b7b6ffdd62d8e22b097434fe82240b6e7d038534a33d10e4e84ae"
   },
   {
    "slug": "merry-go-round-of-life-bottom-up",
@@ -60,6 +83,17 @@
    "sha256": "74456eea3e04084551db64f06d2b4125e8eca4aa019c9b4844f90dc3ae516181"
   },
   {
+   "slug": "jurassic-park-theme-excerpt-1-30s",
+   "song": "Theme from Jurassic Park (excerpt)",
+   "artist": "John Williams",
+   "category": null,
+   "duration_s": 30.0,
+   "rights": "copyrighted",
+   "status": "unused",
+   "video_path": "variants/jurassic-park-theme-excerpt-1-30s.mp4",
+   "sha256": "166df52328d0d32fb2ce341368b60b0b3bf58e6d017d728ca9ed682f811284fc"
+  },
+  {
    "slug": "merry-go-round-of-life",
    "song": "Merry-Go-Round of Life",
    "artist": "Joe Hisaishi",
@@ -69,17 +103,6 @@
    "status": "unused",
    "video_path": "piano/merry-go-round-of-life.mp4",
    "sha256": "a14011e3b6ff23e0b7465806075f039799202d08157f9e62fbc137b8ad950f80"
-  },
-  {
-   "slug": "nocturne-op9-no2",
-   "song": "Nocturne Op. 9 No. 2",
-   "artist": "Frederic Chopin",
-   "category": "classical",
-   "duration_s": 85.5,
-   "rights": "public_domain",
-   "status": "unused",
-   "video_path": "piano/nocturne-op9-no2.mp4",
-   "sha256": "07e3af5cc97b7b6ffdd62d8e22b097434fe82240b6e7d038534a33d10e4e84ae"
   },
   {
    "slug": "seven-nation-army",
