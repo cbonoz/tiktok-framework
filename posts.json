@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T22:24:00+00:00",
+ "updated_at": "2026-12-23T17:15:39+00:00",
  "posts": [
   {
    "slug": "jurassic-park-theme",
@@ -17,10 +17,10 @@
    "slug": "nocturne-op9-no2",
    "song": "Nocturne Op. 9 No. 2",
    "artist": "Frederic Chopin",
-   "status": "scheduled",
+   "status": "sent",
    "due_at": "2026-12-22T14:15:00.000Z",
-   "sent_at": null,
-   "external_url": null,
+   "sent_at": "2026-12-22T14:16:51.519Z",
+   "external_url": "https://tiktok.com/@notesandwaves/video/7722131563063889166",
    "caption": "Chopin was 21 when he wrote this. Listen to the left hand - it is holding up the whole sky. 🎹 #classicalmusic #piano #chopin #nocturne",
    "video_path": "piano/nocturne-op9-no2.mp4",
    "video_sha256": "07e3af5cc97b7b6ffdd62d8e22b097434fe82240b6e7d038534a33d10e4e84ae"
@@ -36,6 +36,18 @@
    "caption": "No samples, no MIDI, no borrowed tune. This waltz came from a seed and a chord progression. 🎹 #originalmusic #piano #coding",
    "video_path": "piano/original-study-1.mp4",
    "video_sha256": "aa2f3fdec032274f6860786b1dbe851f6dea73f457373b2340d353b654af4d70"
+  },
+  {
+   "slug": "super-mario-bros-theme",
+   "song": "Super Mario Bros. Theme",
+   "artist": "Koji Kondo",
+   "status": "scheduled",
+   "due_at": "2026-12-24T15:15:00.000Z",
+   "sent_at": null,
+   "external_url": null,
+   "caption": "Koji Kondo wrote this for the NES. Here it is falling onto a piano. 🎮🎹 #supermario #piano #gamemusic",
+   "video_path": "piano/super-mario-bros-theme.mp4",
+   "video_sha256": "33afaf566470cf77af2babd81c6e6f27a747207ba6c28d0d17226936c9eee947"
   }
  ],
  "candidates": [
@@ -70,7 +82,18 @@
    "rights": "original",
    "status": "posted",
    "video_path": "piano/original-study-1.mp4",
-   "sha256": "aa2f3fdec032274f6860786b1dbe851f6dea73f457373b2340d353b654af4d70"
+   "sha256": "e24918cab2ba5a11c53b2c77bd7d61b84691457748754b8e449403e5b8e6ab2f"
+  },
+  {
+   "slug": "super-mario-bros-theme",
+   "song": "Super Mario Bros. Theme",
+   "artist": "Koji Kondo",
+   "category": "game",
+   "duration_s": 47.8,
+   "rights": "copyrighted",
+   "status": "posted",
+   "video_path": "piano/super-mario-bros-theme.mp4",
+   "sha256": "33afaf566470cf77af2babd81c6e6f27a747207ba6c28d0d17226936c9eee947"
   },
   {
    "slug": "merry-go-round-of-life-bottom-up",
@@ -137,17 +160,6 @@
    "status": "unused",
    "video_path": "guitar/seven-nation-army.mp4",
    "sha256": "f92e8a5b3774a47cc8acc785b294520e8839b1a5036c0624f7e5a327f043f691"
-  },
-  {
-   "slug": "super-mario-bros-theme",
-   "song": "Super Mario Bros. Theme",
-   "artist": "Koji Kondo",
-   "category": "game",
-   "duration_s": 47.8,
-   "rights": "copyrighted",
-   "status": "unused",
-   "video_path": "piano/super-mario-bros-theme.mp4",
-   "sha256": "33afaf566470cf77af2babd81c6e6f27a747207ba6c28d0d17226936c9eee947"
   },
   {
    "slug": "town-with-an-ocean-view",
