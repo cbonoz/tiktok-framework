@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-23T22:08:01+00:00",
+ "updated_at": "2026-12-23T22:32:04+00:00",
  "posts": [
   {
    "slug": "jurassic-park-theme",
@@ -36,6 +36,18 @@
    "caption": "No samples, no MIDI, no borrowed tune. This waltz came from a seed and a chord progression. 🎹 #originalmusic #piano #coding",
    "video_path": null,
    "video_sha256": null
+  },
+  {
+   "slug": "seven-nation-army",
+   "song": "Seven Nation Army (bass breakdown)",
+   "artist": "The White Stripes",
+   "status": "scheduled",
+   "due_at": "2026-12-24T00:00:00.000Z",
+   "sent_at": null,
+   "external_url": null,
+   "caption": "Seven Nation Army, note by note, on a 3D bass neck. Watch the fingers. 🎸 #bassguitar #sevennationarmy #visualizer",
+   "video_path": "guitar/seven-nation-army.mp4",
+   "video_sha256": "f92e8a5b3774a47cc8acc785b294520e8839b1a5036c0624f7e5a327f043f691"
   },
   {
    "slug": "super-mario-bros-theme",
@@ -88,6 +100,18 @@
    "sha256": "e24918cab2ba5a11c53b2c77bd7d61b84691457748754b8e449403e5b8e6ab2f"
   },
   {
+   "slug": "seven-nation-army",
+   "song": "Seven Nation Army (bass breakdown)",
+   "artist": "The White Stripes",
+   "category": "rock",
+   "format": "guitar-3d",
+   "duration_s": 60.6,
+   "rights": "copyrighted",
+   "status": "posted",
+   "video_path": "guitar/seven-nation-army.mp4",
+   "sha256": "f92e8a5b3774a47cc8acc785b294520e8839b1a5036c0624f7e5a327f043f691"
+  },
+  {
    "slug": "super-mario-bros-theme",
    "song": "Super Mario Bros. Theme",
    "artist": "Koji Kondo",
@@ -100,18 +124,6 @@
    "sha256": "33afaf566470cf77af2babd81c6e6f27a747207ba6c28d0d17226936c9eee947"
   },
   {
-   "slug": "merry-go-round-of-life-bottom-up",
-   "song": "Merry-Go-Round of Life (bottom-up render)",
-   "artist": "Joe Hisaishi",
-   "category": "other",
-   "format": "visualizer",
-   "duration_s": 63.4,
-   "rights": "copyrighted",
-   "status": "retired",
-   "video_path": "piano/merry-go-round-of-life-bottom-up.mp4",
-   "sha256": "429423a708a673df5c8e4b9169b19b3fdda576e1f7f57b815a68067db9167ebb"
-  },
-  {
    "slug": "clair-de-lune",
    "song": "Clair de Lune",
    "artist": "Claude Debussy",
@@ -119,7 +131,7 @@
    "format": "visualizer",
    "duration_s": 66.2,
    "rights": "public_domain",
-   "status": "unused",
+   "status": "retired",
    "video_path": "piano/clair-de-lune.mp4",
    "sha256": "92119b8f919a9602be546fecbe8ed502f88962c93fdd267483f53b791e76c67f"
   },
@@ -131,7 +143,7 @@
    "format": "excerpt",
    "duration_s": 30.0,
    "rights": "public_domain",
-   "status": "unused",
+   "status": "retired",
    "video_path": "variants/clair-de-lune-excerpt-24.mp4",
    "sha256": "74456eea3e04084551db64f06d2b4125e8eca4aa019c9b4844f90dc3ae516181"
   },
@@ -143,9 +155,21 @@
    "format": "quiz",
    "duration_s": 66.2,
    "rights": "public_domain",
-   "status": "unused",
+   "status": "retired",
    "video_path": "piano/clair-de-lune-quiz.mp4",
    "sha256": "01ffeee6935ef456a21a624f8eb73519a143c6732760917463aa6c8fefc64546"
+  },
+  {
+   "slug": "merry-go-round-of-life-bottom-up",
+   "song": "Merry-Go-Round of Life (bottom-up render)",
+   "artist": "Joe Hisaishi",
+   "category": "other",
+   "format": "visualizer",
+   "duration_s": 63.4,
+   "rights": "copyrighted",
+   "status": "retired",
+   "video_path": "piano/merry-go-round-of-life-bottom-up.mp4",
+   "sha256": "429423a708a673df5c8e4b9169b19b3fdda576e1f7f57b815a68067db9167ebb"
   },
   {
    "slug": "jurassic-park-theme-excerpt-1-30s",
@@ -170,18 +194,6 @@
    "status": "unused",
    "video_path": "piano/merry-go-round-of-life.mp4",
    "sha256": "a14011e3b6ff23e0b7465806075f039799202d08157f9e62fbc137b8ad950f80"
-  },
-  {
-   "slug": "seven-nation-army",
-   "song": "Seven Nation Army (bass breakdown)",
-   "artist": "The White Stripes",
-   "category": "rock",
-   "format": "guitar-3d",
-   "duration_s": 60.6,
-   "rights": "copyrighted",
-   "status": "unused",
-   "video_path": "guitar/seven-nation-army.mp4",
-   "sha256": "f92e8a5b3774a47cc8acc785b294520e8839b1a5036c0624f7e5a327f043f691"
   },
   {
    "slug": "town-with-an-ocean-view",
