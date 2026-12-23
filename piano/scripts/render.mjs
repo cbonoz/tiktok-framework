@@ -12,6 +12,7 @@
 //   CALLOUTS="4-8: Left hand waltz | 8-12: Melody enters"
 //                                     timed captions (start-end: text, pipe-separated)
 //   REVEAL=14.0                       quiz mode: hide the title card until this second
+//   OUT=clair-de-lune-quiz.mp4        output filename override (variant renders)
 //   QRY="hands=0"                     raw extra query params (as before)
 import http from 'node:http';
 import fs from 'node:fs';
@@ -24,7 +25,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SONG = process.env.SONG || null;
 const chart = await import(SONG ? `../songs/${SONG}.mjs` : '../chart.mjs');
 const { FPS, WIDTH, HEIGHT, DURATION } = chart;
-const OUTPUT = chart.OUTPUT || 'merry-go-round-of-life.mp4';
+const OUTPUT = process.env.OUT || chart.OUTPUT || 'merry-go-round-of-life.mp4';
 const AUDIO = path.join(ROOT, SONG ? `audio-${SONG}.wav` : 'audio.wav');
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 

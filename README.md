@@ -186,10 +186,27 @@ Mix **formats**, not just songs, so consecutive posts don't look alike:
 | Explainer | `HOOK` + `CALLOUTS` + `FOCUS` | learning — saves and shares |
 | Quiz | `REVEAL` + `HOOK="Name this piece"` | comment guesses |
 | Excerpt | 22–38s cut in `variants/` (`make_excerpt`) | fast filler, daily cadence |
-| Original study | `compose_study.mjs` | unique, zero copyright risk |
+| Guitar 3D | `guitar/` Three.js bass breakdown | different instrument/visual style |
+| Keys-only | `QRY=hands=0` (no hands) | minimal alternate look |
+| Original study | `compose_study.mjs` | experimental, **not in auto-rotation** |
 
-The scheduler can rotate formats day by day while the song/category/artist
-variety rules pick the piece.
+The scheduler reads each candidate's `format` tag (derived from the filename:
+`<base>-quiz`, `<base>-explain`, `<base>-keys`, `*-excerpt-*`, `original-*`,
+`seven-nation-army` → `guitar-3d`, else `visualizer`) and prefers a format
+different from the last post before applying category/artist variety.
+
+Variant renders use `OUT=` so they don't overwrite the base MP4:
+`SONG=clair-de-lune REVEAL=62 HOOK="Name this piece" OUT=clair-de-lune-quiz.mp4 node scripts/render.mjs --full`.
+
+### Composer quality guard (`compose_study.mjs`)
+
+The original-study composer refuses to emit a chart that fails a hard
+validator: every pitch class must be in the selected key, and no melody note
+may sound a unison / semitone / tritone against any sounding left-hand note
+(cross-bar included). On failure it exits 1. Left hand is written in full
+before the melody so ring-over into the next bar is checked. Generated
+originals are marked `rights = original` and are kept out of the auto-rotation
+until a person auditions them.
 
 ## Posting ledger
 
