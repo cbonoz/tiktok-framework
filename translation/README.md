@@ -28,25 +28,45 @@ audio.wav (optional, or AUDIO=path)  →  FFmpeg  →  <OUTPUT>.mp4
 - `scripts/render.mjs` — local HTTP server + Playwright (`playwright-core`,
   system Chrome) + FFmpeg. `--preview <t>` for a still, `--full` for the MP4.
   Silent track if no audio file is present.
-- `scripts/build_demo_audio.py` — optional ElevenLabs TTS demo builder (below).
+- `scripts/fetch_audio.py` — **original audio** helper: local file, direct URL,
+  or a page URL (yt-dlp), cuts `--start/--duration`, resamples 48 kHz stereo,
+  normalizes −14 LUFS into `audio.wav`.
+- `scripts/build_demo_audio.py` — optional ElevenLabs TTS fallback when no
+  recording is available (credit-guarded; not the default).
+
+## Current production cut — Bella Ciao (70 s)
+
+- `translation-bella-ciao.mp4`: 1080×1920, 30 fps, 70.0 s, Italian → English,
+  16 lines. Audio: archive.org item `bellaciao_201912` (`BellaCiao.mp3`, 0–70 s
+  segment; traditional Italian folk song). Line timings measured from that
+  recording with whisper (`small`, Italian) — real song audio, no TTS.
+- Scheduled Dec 24, 10:15 AM ET (Buffer `6b2c723bcf4001168b464aec`); registered
+  in the posting ledger as format/category `translation`, duration 70 s.
+
+```bash
+# rebuild audio (original recording) + render
+python3 scripts/fetch_audio.py --url "https://archive.org/download/bellaciao_201912/BellaCiao.mp3" --start 0 --duration 70
+node scripts/render.mjs --full     # -> translation-bella-ciao.mp4
+```
 
 ## Make a cut
 
-1. Write the lines in `chart.mjs` (original + English, with start/end seconds).
-2. Put a cleared audio track at `translation/audio.wav` — or pass `AUDIO=/path`.
-   **Never download/re-upload a commercial recording.** For a demo or an
-   original/TTS voiceover, `build_demo_audio.py` can make the bed.
+1. Write the lines in `chart.mjs` (original + English, start/end seconds).
+2. Get the original audio: `python3 scripts/fetch_audio.py --url <track> --start S --duration D`
+   (or `--file`), or pass `AUDIO=path` at render time. **Clear the rights first**
+   — prefer public-domain / CC / licensed recordings; do not re-upload a
+   commercial master you have no rights to. TTS is only a demo fallback.
 3. Render:
 
 ```bash
 cd translation
 npm install
 node scripts/render.mjs --preview 2      # still → preview_2.png
-node scripts/render.mjs --full           # → demo-frere-jacques.mp4
+node scripts/render.mjs --full           # → translation-bella-ciao.mp4
 OUT=my-cut.mp4 AUDIO=my-track.wav node scripts/render.mjs --full
 ```
 
-## Demo audio (ElevenLabs, credit-guarded)
+## Optional TTS fallback (ElevenLabs, credit-guarded)
 
 `scripts/build_demo_audio.py`:
 - Reads `ELEVENLABS_API_KEY` from env or `~/.hermes/workspaces/.env`.
@@ -70,9 +90,9 @@ OUT=my-cut.mp4 AUDIO=my-track.wav node scripts/render.mjs --full
 
 ## Ideas next
 
-- Auto-translate a pasted lyric: call a translation API from a builder script
+- [ ] Auto-translate a pasted lyric: call a translation API from a builder script
   to fill `translation` when creating `chart.mjs` (not wired yet).
-- Add romanization line (Japanese/Korean) above the English line.
-- Karaoke-style word highlight inside the active line.
-- Register output as a `translation`-format candidate in the posting ledger
-  (currently the ledger only scans `piano/`, `guitar/`, `variants/`).
+- [ ] Add romanization line (Japanese/Korean) above the English line.
+- [ ] Karaoke-style word highlight inside the active line.
+- [x] Register output as a `translation`-format candidate in the posting ledger
+  (now scanned from `translation/*.mp4`; `demo-*` skipped; min 60 s).

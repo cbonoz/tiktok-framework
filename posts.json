@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-23T22:32:04+00:00",
+ "updated_at": "2026-12-24T01:15:53+00:00",
  "posts": [
   {
    "slug": "jurassic-park-theme",
@@ -41,25 +41,25 @@
    "slug": "seven-nation-army",
    "song": "Seven Nation Army (bass breakdown)",
    "artist": "The White Stripes",
-   "status": "scheduled",
+   "status": "sent",
    "due_at": "2026-12-24T00:00:00.000Z",
-   "sent_at": null,
-   "external_url": null,
+   "sent_at": "2026-12-24T00:01:24.496Z",
+   "external_url": "https://tiktok.com/@notesandwaves/video/7722653577235156237",
    "caption": "Seven Nation Army, note by note, on a 3D bass neck. Watch the fingers. 🎸 #bassguitar #sevennationarmy #visualizer",
    "video_path": "guitar/seven-nation-army.mp4",
    "video_sha256": "f92e8a5b3774a47cc8acc785b294520e8839b1a5036c0624f7e5a327f043f691"
   },
   {
-   "slug": "super-mario-bros-theme",
-   "song": "Super Mario Bros. Theme",
-   "artist": "Koji Kondo",
+   "slug": "translation-bella-ciao",
+   "song": "Bella Ciao (Italian → English)",
+   "artist": "Traditional Italian folk",
    "status": "scheduled",
    "due_at": "2026-12-24T15:15:00.000Z",
    "sent_at": null,
    "external_url": null,
-   "caption": "Koji Kondo wrote this for the NES. Here it is falling onto a piano. 🎮🎹 #supermario #piano #gamemusic",
-   "video_path": "piano/super-mario-bros-theme.mp4",
-   "video_sha256": "33afaf566470cf77af2babd81c6e6f27a747207ba6c28d0d17226936c9eee947"
+   "caption": "Bella Ciao — you know the tune from Money Heist. Here's what the Italian lyrics actually say. 🇮🇹 #bellaciao #italian #translation #musictok",
+   "video_path": "translation/translation-bella-ciao.mp4",
+   "video_sha256": "530f6c35f261b40ddc7798704184035b8ab61a99346979bbf8309ab1662b4d45"
   }
  ],
  "candidates": [
@@ -112,16 +112,16 @@
    "sha256": "f92e8a5b3774a47cc8acc785b294520e8839b1a5036c0624f7e5a327f043f691"
   },
   {
-   "slug": "super-mario-bros-theme",
-   "song": "Super Mario Bros. Theme",
-   "artist": "Koji Kondo",
-   "category": "game",
-   "format": "visualizer",
-   "duration_s": 47.8,
+   "slug": "translation-bella-ciao",
+   "song": "Bella Ciao (Italian → English)",
+   "artist": "Traditional Italian folk",
+   "category": "translation",
+   "format": "translation",
+   "duration_s": 70.0,
    "rights": "copyrighted",
    "status": "posted",
-   "video_path": "piano/super-mario-bros-theme.mp4",
-   "sha256": "33afaf566470cf77af2babd81c6e6f27a747207ba6c28d0d17226936c9eee947"
+   "video_path": "translation/translation-bella-ciao.mp4",
+   "sha256": "530f6c35f261b40ddc7798704184035b8ab61a99346979bbf8309ab1662b4d45"
   },
   {
    "slug": "clair-de-lune",
@@ -160,6 +160,18 @@
    "sha256": "01ffeee6935ef456a21a624f8eb73519a143c6732760917463aa6c8fefc64546"
   },
   {
+   "slug": "jurassic-park-theme-excerpt-1-30s",
+   "song": "Theme from Jurassic Park (excerpt)",
+   "artist": "John Williams",
+   "category": "film",
+   "format": "excerpt",
+   "duration_s": 30.0,
+   "rights": "copyrighted",
+   "status": "retired",
+   "video_path": "variants/jurassic-park-theme-excerpt-1-30s.mp4",
+   "sha256": "166df52328d0d32fb2ce341368b60b0b3bf58e6d017d728ca9ed682f811284fc"
+  },
+  {
    "slug": "merry-go-round-of-life-bottom-up",
    "song": "Merry-Go-Round of Life (bottom-up render)",
    "artist": "Joe Hisaishi",
@@ -172,16 +184,16 @@
    "sha256": "429423a708a673df5c8e4b9169b19b3fdda576e1f7f57b815a68067db9167ebb"
   },
   {
-   "slug": "jurassic-park-theme-excerpt-1-30s",
-   "song": "Theme from Jurassic Park (excerpt)",
-   "artist": "John Williams",
-   "category": "film",
-   "format": "excerpt",
-   "duration_s": 30.0,
+   "slug": "super-mario-bros-theme",
+   "song": "Super Mario Bros. Theme",
+   "artist": "Koji Kondo",
+   "category": "game",
+   "format": "visualizer",
+   "duration_s": 47.8,
    "rights": "copyrighted",
-   "status": "unused",
-   "video_path": "variants/jurassic-park-theme-excerpt-1-30s.mp4",
-   "sha256": "166df52328d0d32fb2ce341368b60b0b3bf58e6d017d728ca9ed682f811284fc"
+   "status": "retired",
+   "video_path": "piano/super-mario-bros-theme.mp4",
+   "sha256": "33afaf566470cf77af2babd81c6e6f27a747207ba6c28d0d17226936c9eee947"
   },
   {
    "slug": "merry-go-round-of-life",
