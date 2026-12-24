@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T01:37:10+00:00",
+ "updated_at": "2026-12-24T17:16:11+00:00",
  "posts": [
   {
    "slug": "jurassic-park-theme",
@@ -53,13 +53,25 @@
    "slug": "translation-bella-ciao",
    "song": "Bella Ciao (Italian → English)",
    "artist": "Traditional Italian folk",
-   "status": "scheduled",
+   "status": "sent",
    "due_at": "2026-12-24T15:15:00.000Z",
-   "sent_at": null,
-   "external_url": null,
+   "sent_at": "2026-12-24T15:17:06.537Z",
+   "external_url": "https://tiktok.com/@notesandwaves/video/7722889417605565709",
    "caption": "Bella Ciao — you know the tune from Money Heist. Here's what the Italian lyrics actually say. 🇮🇹 #bellaciao #italian #translation #musictok",
    "video_path": "translation/translation-bella-ciao.mp4",
    "video_sha256": "530f6c35f261b40ddc7798704184035b8ab61a99346979bbf8309ab1662b4d45"
+  },
+  {
+   "slug": "super-mario-bros-theme",
+   "song": "Super Mario Bros. Theme",
+   "artist": "Koji Kondo",
+   "status": "scheduled",
+   "due_at": "2026-12-26T02:15:00.000Z",
+   "sent_at": null,
+   "external_url": null,
+   "caption": "You know every note of this. Have you ever watched where they land? 🎮🎹 #supermario #piano #gamemusic",
+   "video_path": "piano/super-mario-bros-theme.mp4",
+   "video_sha256": "b09e06f2f628263576a52b427b9a7d43fc7a2874d7112677c777fe733d427f35"
   }
  ],
  "candidates": [
@@ -110,6 +122,18 @@
    "status": "posted",
    "video_path": "guitar/seven-nation-army.mp4",
    "sha256": "f92e8a5b3774a47cc8acc785b294520e8839b1a5036c0624f7e5a327f043f691"
+  },
+  {
+   "slug": "super-mario-bros-theme",
+   "song": "Super Mario Bros. Theme",
+   "artist": "Koji Kondo",
+   "category": "game",
+   "format": "visualizer",
+   "duration_s": 95.6,
+   "rights": "copyrighted",
+   "status": "posted",
+   "video_path": "piano/super-mario-bros-theme.mp4",
+   "sha256": "b09e06f2f628263576a52b427b9a7d43fc7a2874d7112677c777fe733d427f35"
   },
   {
    "slug": "translation-bella-ciao",
@@ -194,18 +218,6 @@
    "status": "unused",
    "video_path": "piano/merry-go-round-of-life.mp4",
    "sha256": "a14011e3b6ff23e0b7465806075f039799202d08157f9e62fbc137b8ad950f80"
-  },
-  {
-   "slug": "super-mario-bros-theme",
-   "song": "Super Mario Bros. Theme",
-   "artist": "Koji Kondo",
-   "category": "game",
-   "format": "visualizer",
-   "duration_s": 95.6,
-   "rights": "copyrighted",
-   "status": "unused",
-   "video_path": "piano/super-mario-bros-theme.mp4",
-   "sha256": "b09e06f2f628263576a52b427b9a7d43fc7a2874d7112677c777fe733d427f35"
   },
   {
    "slug": "town-with-an-ocean-view",
