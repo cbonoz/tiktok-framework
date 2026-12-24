@@ -65,7 +65,7 @@ variants/                 short excerpt cuts made from posted renders
 translation/              lyric translation cuts (Google-Translate-style split screen)
   chart.mjs               SOURCE_LANG/TARGET_LANG + LINES [{start,end,text,translation}]
   src/scene.js            white input panel (original) + grey output panel (English)
-  scripts/render.mjs      30fps render; audio from audio.wav (silent if absent)
+  scripts/render.mjs      30fps render; audio from audio.wav (silent if absent); CHART= for alt charts
   scripts/fetch_audio.py  original track -> audio.wav (file/URL/yt-dlp, cut, -14 LUFS)
   scripts/build_demo_audio.py  optional TTS demo audio + timing sync (credit-guarded)
 docs/demo.gif             preview clip
@@ -204,8 +204,16 @@ node scripts/render.mjs --full            # -> <OUTPUT>.mp4 with audio.wav (sile
   resamples 48 kHz stereo and loudness-normalizes −14 LUFS into `audio.wav`:
   `python3 scripts/fetch_audio.py --url <audio-url> --start 0 --duration 70`.
   The renderer muxes `audio.wav` (or `AUDIO=path`); no audio → silent MP4.
+- **Demos / extra cuts**: `CHART=demo/<name>.chart.mjs AUDIO=demo/<name>.wav OUT=demo-<name>.mp4 node scripts/render.mjs --full`
+  loads that chart in both scene and renderer (default is `chart.mjs`), so the
+  production chart is untouched. `demo-*` files are skipped by the ledger scan.
+- **Demo — Santa Lucia** (`demo-santa-lucia.mp4`, 70 s, 10 lines): Tito Schipa
+  1922 78rpm (archive.org `78_santa-lucia-daylight-is-waning_...`), 16–86 s
+  segment; lyrics timed from that recording with whisper `small` (Italian).
+  Real 78rpm audio, no TTS.
 - **Demo audio** (`scripts/build_demo_audio.py`) is optional only — ElevenLabs
-  TTS per line (credit-checked) for when there is no recording; not the default.
+  TTS per line (credit-checked) for when there is no recording; **not** the
+  demo default.
 - **Bella Ciao** (`translation-bella-ciao.mp4`, 70 s, 16 lines): archive.org
   `bellaciao_201912` recording (0–70 s), line timings measured from that audio
   with whisper (`small`) → real song audio under the Italian/English panels.

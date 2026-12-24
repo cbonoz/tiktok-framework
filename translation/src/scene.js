@@ -2,9 +2,13 @@
 //   top    (white)     — the original-language lyric line ("input" panel)
 //   bottom (pale grey) — the English translation ("output" panel)
 // Rendered headlessly frame-by-frame; no external assets, no network.
-import {
+// Chart is normally ../chart.mjs; `?chart=/demo/<file>.mjs` (served from the
+// translation root) selects an alternative chart — how demos are rendered.
+const CHART_PARAM = new URLSearchParams(location.search).get('chart');
+const chart = await import(CHART_PARAM || '../chart.mjs');
+const {
   SOURCE_LANG, TARGET_LANG, WIDTH, HEIGHT, FPS, DURATION, LINES,
-} from '../chart.mjs';
+} = chart;
 
 const canvas = document.getElementById('c');
 const ctx = canvas.getContext('2d');

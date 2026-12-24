@@ -8,6 +8,7 @@
 // Env:
 //   OUT=<file>.mp4        override output filename
 //   AUDIO=<file.wav>      audio bed (default: ./audio.wav; silent track if missing)
+//   CHART=<rel>.mjs       alternative chart (default: ../chart.mjs), e.g. demo/foo.chart.mjs
 //
 // Audio is NOT synthesized here — supply your own licensed/get-cleared track as
 // translation/audio.wav (or AUDIO=...). Lyrics + translation live in chart.mjs.
@@ -19,9 +20,10 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const chart = await import('../chart.mjs');
+const chart = await import(process.env.CHART ? path.resolve(ROOT, process.env.CHART) : '../chart.mjs');
 const { FPS, WIDTH, HEIGHT, DURATION } = chart;
 const OUTPUT = process.env.OUT || chart.OUTPUT || 'translation-cut.mp4';
+const CHART = process.env.CHART || '';   // e.g. CHART=demo/santa-lucia.chart.mjs
 const AUDIO = process.env.AUDIO ? path.resolve(process.env.AUDIO) : path.join(ROOT, 'audio.wav');
 const HAS_AUDIO = fs.existsSync(AUDIO);
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
@@ -62,7 +64,8 @@ async function openPage() {
   const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: 1 });
   page.on('console', (m) => { if (m.type() === 'error') console.error('[page]', m.text()); });
   page.on('pageerror', (e) => console.error('[pageerror]', e.message));
-  await page.goto(`http://127.0.0.1:${port}/index.html?t=0`, { waitUntil: 'load' });
+  const q = CHART ? `&chart=/${CHART.replace(/^\/+/, '')}` : '';
+  await page.goto(`http://127.0.0.1:${port}/index.html?t=0${q}`, { waitUntil: 'load' });
   await page.waitForFunction('window.__READY__ === true', null, { timeout: 30000 });
   return page;
 }

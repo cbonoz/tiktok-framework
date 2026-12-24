@@ -27,12 +27,27 @@ audio.wav (optional, or AUDIO=path)  →  FFmpeg  →  <OUTPUT>.mp4
   wrapped and vertically centred; 0.22s fade + 18 px slide on each line change.
 - `scripts/render.mjs` — local HTTP server + Playwright (`playwright-core`,
   system Chrome) + FFmpeg. `--preview <t>` for a still, `--full` for the MP4.
-  Silent track if no audio file is present.
+  Silent track if no audio file is present. `CHART=demo/x.chart.mjs` loads an
+  alternate chart in both the renderer and the page (default `../chart.mjs`).
 - `scripts/fetch_audio.py` — **original audio** helper: local file, direct URL,
   or a page URL (yt-dlp), cuts `--start/--duration`, resamples 48 kHz stereo,
   normalizes −14 LUFS into `audio.wav`.
 - `scripts/build_demo_audio.py` — optional ElevenLabs TTS fallback when no
-  recording is available (credit-guarded; not the default).
+  recording is available (credit-guarded; **not** the demo default).
+
+## Demo — Santa Lucia (70 s, original 78rpm audio)
+
+- `demo-santa-lucia.mp4`: 1080×1920, 30 fps, 70.0 s, Italian → English, 10 lines.
+  Audio: Tito Schipa, 1922 78rpm (archive.org `78_santa-lucia-daylight-is-waning_
+  tito-schipa-gaetano-braga_gbia0190919a`), 16–86 s segment, −14 LUFS. Line
+  timings measured from that recording with whisper (`small`, Italian).
+- Chart: `demo/santa-lucia.chart.mjs`; not in the posting rotation (`demo-*` is
+  skipped by the ledger scan).
+
+```bash
+python3 scripts/fetch_audio.py --file /path/to/slucia.mp3 --start 16 --duration 70 --out demo/santa-lucia.wav
+CHART=demo/santa-lucia.chart.mjs AUDIO=demo/santa-lucia.wav OUT=demo-santa-lucia.mp4 node scripts/render.mjs --full
+```
 
 ## Current production cut — Bella Ciao (70 s)
 
