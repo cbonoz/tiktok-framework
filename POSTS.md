@@ -17,6 +17,7 @@ Generated from the posting ledger. Check this before making/scheduling a new vid
 | Slug | Song | Length | Rights | File |
 |---|---|---|---|---|
 | `merry-go-round-of-life` | Merry-Go-Round of Life | 63.4s | copyrighted | `piano/merry-go-round-of-life.mp4` |
+| `super-mario-bros-theme` | Super Mario Bros. Theme | 95.6s | copyrighted | `piano/super-mario-bros-theme.mp4` |
 | `town-with-an-ocean-view` | A Town With an Ocean View | 86.0s | copyrighted | `piano/town-with-an-ocean-view.mp4` |
 
 ## Posted renders (do not reuse)
@@ -31,4 +32,3 @@ Generated from the posting ledger. Check this before making/scheduling a new vid
 - `clair-de-lune-quiz` — Clair de Lune (quiz) — retired
 - `jurassic-park-theme-excerpt-1-30s` — Theme from Jurassic Park (excerpt) — retired
 - `merry-go-round-of-life-bottom-up` — Merry-Go-Round of Life (bottom-up render) — retired
-- `super-mario-bros-theme` — Super Mario Bros. Theme — retired

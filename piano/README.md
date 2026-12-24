@@ -17,7 +17,7 @@ roadmap ideas.
 | `nocturne-op9-no2.mp4` | Nocturne Op. 9 No. 2 — Frédéric Chopin | 85.5s | Sampled grand piano (FluidSynth) |
 | `town-with-an-ocean-view.mp4` | A Town With an Ocean View — Joe Hisaishi (Kiki's Delivery Service) | 86.0s | Sampled grand piano (FluidSynth) |
 | `jurassic-park-theme.mp4` | Theme from Jurassic Park — John Williams | 40.6s | Sampled grand piano (FluidSynth) |
-| `super-mario-bros-theme.mp4` | Super Mario Bros. Theme — Koji Kondo | 47.8s | Sampled grand piano (FluidSynth) |
+| `super-mario-bros-theme.mp4` | Super Mario Bros. Theme — Koji Kondo (extended: full theme played twice) | 95.6s | Sampled grand piano (FluidSynth) |
 | `merry-go-round-of-life-bottom-up.mp4` | Merry-Go-Round of Life (archived earlier render: bars emerged upward) | 63.4s | Additive synth |
 
 ## Rebuild
@@ -97,8 +97,9 @@ Use the same env vars with `--full` to bake the overlays into the MP4.
   MIDI split at C4, held notes up to 2.2s).
 - `songs/jurassic-park-theme.mid` — source MIDI.
 - `songs/super-mario-bros-theme.mjs` — generated chart module for the Super
-  Mario Bros. Theme (400 notes, 47.8s excerpt, keyboard F2–D6, 27 white keys;
-  2-track MIDI with upper/lower hands).
+  Mario Bros. Theme (800 notes, 95.6s = two full passes at +47.78s, keyboard
+  F2–D6, 27 white keys; 2-track MIDI with upper/lower hands). The first pass
+  alone was 400 notes / 47.8s, too short for the 60s minimum.
 - `songs/super-mario-bros-theme.mid` — source MIDI.
 - `songs/clair-de-lune.mid` — source MIDI from the Mutopia Project.
 - `scripts/import_midi.mjs` — converts any MIDI file into a `songs/<name>.mjs`

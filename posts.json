@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T01:15:53+00:00",
+ "updated_at": "2026-12-24T01:37:10+00:00",
  "posts": [
   {
    "slug": "jurassic-park-theme",
@@ -184,18 +184,6 @@
    "sha256": "429423a708a673df5c8e4b9169b19b3fdda576e1f7f57b815a68067db9167ebb"
   },
   {
-   "slug": "super-mario-bros-theme",
-   "song": "Super Mario Bros. Theme",
-   "artist": "Koji Kondo",
-   "category": "game",
-   "format": "visualizer",
-   "duration_s": 47.8,
-   "rights": "copyrighted",
-   "status": "retired",
-   "video_path": "piano/super-mario-bros-theme.mp4",
-   "sha256": "33afaf566470cf77af2babd81c6e6f27a747207ba6c28d0d17226936c9eee947"
-  },
-  {
    "slug": "merry-go-round-of-life",
    "song": "Merry-Go-Round of Life",
    "artist": "Joe Hisaishi",
@@ -206,6 +194,18 @@
    "status": "unused",
    "video_path": "piano/merry-go-round-of-life.mp4",
    "sha256": "a14011e3b6ff23e0b7465806075f039799202d08157f9e62fbc137b8ad950f80"
+  },
+  {
+   "slug": "super-mario-bros-theme",
+   "song": "Super Mario Bros. Theme",
+   "artist": "Koji Kondo",
+   "category": "game",
+   "format": "visualizer",
+   "duration_s": 95.6,
+   "rights": "copyrighted",
+   "status": "unused",
+   "video_path": "piano/super-mario-bros-theme.mp4",
+   "sha256": "b09e06f2f628263576a52b427b9a7d43fc7a2874d7112677c777fe733d427f35"
   },
   {
    "slug": "town-with-an-ocean-view",

@@ -247,8 +247,9 @@ category/artist variety.
 **Minimum length: 60 seconds.** The scheduler only considers candidates with
 `duration_s >= 60`; `schedule_post.py` refuses any video under 60 s unless
 `--allow-short` is passed; excerpt maker only produces 60 s+ cuts (sources need
-≥66 s). Shorter renders (Super Mario 47.8 s, the 30 s jurassic excerpt) are
-retired and never scheduled.
+≥66 s). The original 47.8 s Super Mario cut was retired, then **regenerated
+as the extended 95.6 s two-pass version** with current audio/encode settings
+and re-enabled in rotation; the 30 s jurassic excerpt stays retired.
 
 Variant renders use `OUT=` so they don't overwrite the base MP4:
 `SONG=clair-de-lune REVEAL=62 HOOK="Name this piece" OUT=clair-de-lune-quiz.mp4 node scripts/render.mjs --full`.
