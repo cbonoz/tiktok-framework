@@ -20,3 +20,11 @@ audio-*.wav
 piano/audio.wav
 piano/audio-*.wav
 guitar/audio.wav
+
+# translation-cut working files
+translation/frames/
+translation/preview_*.png
+translation/audio.wav
+translation/demo/*.wav
+translation/demo/*.mp3
+translation/demo/concat.txt

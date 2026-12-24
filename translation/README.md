@@ -1,0 +1,78 @@
+# Translation cuts (`translation/`)
+
+The "Google Translate screen" lyric format: the top white panel shows the
+original-language line, the pale-grey panel below shows the English
+translation, under the familiar blue header (`French - detected ▾  ⇄  English ▾`).
+Each timed line fades and slides in at its start second.
+
+Output: 1080×1920, 30 fps, H.264 high CRF 17, AAC 192 kbps 48 kHz.
+
+![demo] — `demo-frere-jacques.mp4` (Frère Jacques, French → English, 9.87s)
+
+## How it works
+
+```
+chart.mjs  →  index.html + src/scene.js  →  headless Chrome frames (JPEG q98)
+                                                   ↓
+audio.wav (optional, or AUDIO=path)  →  FFmpeg  →  <OUTPUT>.mp4
+```
+
+- `chart.mjs` — the only content file:
+  - `SOURCE_LANG`, `TARGET_LANG` (header labels)
+  - `DURATION`, `FPS`, `WIDTH`, `HEIGHT`, `OUTPUT`
+  - `LINES = [{ start, end, text, translation }]` — seconds; `end` is
+    informational (a line stays up until the next line starts)
+- `src/scene.js` — Canvas 2D scene. White input panel, grey output panel,
+  blue header with `detected ▾`, swap glyph, target language; 78 px dark text
+  wrapped and vertically centred; 0.22s fade + 18 px slide on each line change.
+- `scripts/render.mjs` — local HTTP server + Playwright (`playwright-core`,
+  system Chrome) + FFmpeg. `--preview <t>` for a still, `--full` for the MP4.
+  Silent track if no audio file is present.
+- `scripts/build_demo_audio.py` — optional ElevenLabs TTS demo builder (below).
+
+## Make a cut
+
+1. Write the lines in `chart.mjs` (original + English, with start/end seconds).
+2. Put a cleared audio track at `translation/audio.wav` — or pass `AUDIO=/path`.
+   **Never download/re-upload a commercial recording.** For a demo or an
+   original/TTS voiceover, `build_demo_audio.py` can make the bed.
+3. Render:
+
+```bash
+cd translation
+npm install
+node scripts/render.mjs --preview 2      # still → preview_2.png
+node scripts/render.mjs --full           # → demo-frere-jacques.mp4
+OUT=my-cut.mp4 AUDIO=my-track.wav node scripts/render.mjs --full
+```
+
+## Demo audio (ElevenLabs, credit-guarded)
+
+`scripts/build_demo_audio.py`:
+- Reads `ELEVENLABS_API_KEY` from env or `~/.hermes/workspaces/.env`.
+- Checks remaining credits against the exact character count first
+  (1 credit ≈ 1 TTS character; Creator plan ≈ 130k/month).
+- One TTS call per line (`eleven_multilingual_v2`, voice Sarah), cached as
+  `demo/line_N.mp3` — reruns cost 0.
+- Measures real clip durations, assembles `audio.wav` (lead 0.5s, gap 0.35s,
+  tail 0.8s, loudness-normalized), and rewrites `chart.mjs` timings to match.
+- The checked-in 4-line demo used ~116 credits.
+
+## Rights / safety
+
+- **Audio:** anything you did not create needs rights — use TTS/original audio,
+  a licensed track, or a cleared instrumental. Do not rip songs from TikTok,
+  YouTube or Spotify.
+- **Lyrics + translation:** a translation is a derivative of the lyrics; the
+  original song's lyric copyright still applies. Keep cuts short, attribute
+  the song, and prefer public-domain / original / licensed material.
+- Demo song: *Frère Jacques* — traditional, public domain.
+
+## Ideas next
+
+- Auto-translate a pasted lyric: call a translation API from a builder script
+  to fill `translation` when creating `chart.mjs` (not wired yet).
+- Add romanization line (Japanese/Korean) above the English line.
+- Karaoke-style word highlight inside the active line.
+- Register output as a `translation`-format candidate in the posting ledger
+  (currently the ledger only scans `piano/`, `guitar/`, `variants/`).

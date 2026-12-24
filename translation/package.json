@@ -1,0 +1,14 @@
+{
+  "name": "translation-cut",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Google-Translate-style lyric translation cuts",
+  "scripts": {
+    "preview": "node scripts/render.mjs --preview",
+    "render": "node scripts/render.mjs --full"
+  },
+  "dependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}
