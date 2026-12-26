@@ -11,14 +11,14 @@ Generated from the posting ledger. Check this before making/scheduling a new vid
 | sent | 2026-12-23T21:45:00.000Z | `original-study-1` |  | No samples, no MIDI, no borrowed tune. This waltz came from a seed ... |
 | sent | 2026-12-24T00:00:00.000Z | `seven-nation-army` | Seven Nation Army (bass breakdown) | Seven Nation Army, note by note, on a 3D bass neck. Watch the finge... |
 | sent | 2026-12-24T15:15:00.000Z | `translation-bella-ciao` | Bella Ciao (Italian → English) | Bella Ciao — you know the tune from Money Heist. Here's what the It... |
-| scheduled | 2026-12-26T02:15:00.000Z | `super-mario-bros-theme` | Super Mario Bros. Theme | You know every note of this. Have you ever watched where they land?... |
+| sent | 2026-12-26T02:15:00.000Z | `super-mario-bros-theme` | Super Mario Bros. Theme | You know every note of this. Have you ever watched where they land?... |
+| scheduled | 2026-12-27T22:30:00.000Z | `town-with-an-ocean-view` | A Town With an Ocean View | This is the theme that makes walking to the bakery feel like an adv... |
 
 ## Unused renders (available to post)
 
 | Slug | Song | Length | Rights | File |
 |---|---|---|---|---|
 | `merry-go-round-of-life` | Merry-Go-Round of Life | 63.4s | copyrighted | `piano/merry-go-round-of-life.mp4` |
-| `town-with-an-ocean-view` | A Town With an Ocean View | 86.0s | copyrighted | `piano/town-with-an-ocean-view.mp4` |
 
 ## Posted renders (do not reuse)
 
@@ -27,6 +27,7 @@ Generated from the posting ledger. Check this before making/scheduling a new vid
 - `original-study-1` — Study No. 1 (original waltz) — posted
 - `seven-nation-army` — Seven Nation Army (bass breakdown) — posted
 - `super-mario-bros-theme` — Super Mario Bros. Theme — posted
+- `town-with-an-ocean-view` — A Town With an Ocean View — posted
 - `translation-bella-ciao` — Bella Ciao (Italian → English) — posted
 - `clair-de-lune` — Clair de Lune — retired
 - `clair-de-lune-excerpt-24` — Clair de Lune (excerpt) — retired

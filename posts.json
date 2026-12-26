@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T17:16:11+00:00",
+ "updated_at": "2026-12-26T17:16:09+00:00",
  "posts": [
   {
    "slug": "jurassic-park-theme",
@@ -8,7 +8,7 @@
    "status": "sent",
    "due_at": "2026-12-21T13:35:00.000Z",
    "sent_at": "2026-12-21T13:35:49.832Z",
-   "external_url": "https://tiktok.com/@notesandwaves/video/7721750336607636750",
+   "external_url": "https://www.tiktok.com/@notesandwaves/video/7721750336607636750?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "caption": "That opening note is a whole childhood. Here is the piano arrangement, note by note. 🎹 #jurassicpark #piano #moviethemes",
    "video_path": "piano/jurassic-park-theme.mp4",
    "video_sha256": "a88592c090d4a26369ab0637a0be88e6b15bdaf2b2001abf0ba6a96c18cc291c"
@@ -20,7 +20,7 @@
    "status": "sent",
    "due_at": "2026-12-22T14:15:00.000Z",
    "sent_at": "2026-12-22T14:16:51.519Z",
-   "external_url": "https://tiktok.com/@notesandwaves/video/7722131563063889166",
+   "external_url": "https://www.tiktok.com/@notesandwaves/video/7722131563063889166?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "caption": "Chopin was 21 when he wrote this. Listen to the left hand - it is holding up the whole sky. 🎹 #classicalmusic #piano #chopin #nocturne",
    "video_path": "piano/nocturne-op9-no2.mp4",
    "video_sha256": "07e3af5cc97b7b6ffdd62d8e22b097434fe82240b6e7d038534a33d10e4e84ae"
@@ -44,7 +44,7 @@
    "status": "sent",
    "due_at": "2026-12-24T00:00:00.000Z",
    "sent_at": "2026-12-24T00:01:24.496Z",
-   "external_url": "https://tiktok.com/@notesandwaves/video/7722653577235156237",
+   "external_url": "https://www.tiktok.com/@notesandwaves/video/7722653577235156237?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "caption": "Seven Nation Army, note by note, on a 3D bass neck. Watch the fingers. 🎸 #bassguitar #sevennationarmy #visualizer",
    "video_path": "guitar/seven-nation-army.mp4",
    "video_sha256": "f92e8a5b3774a47cc8acc785b294520e8839b1a5036c0624f7e5a327f043f691"
@@ -56,7 +56,7 @@
    "status": "sent",
    "due_at": "2026-12-24T15:15:00.000Z",
    "sent_at": "2026-12-24T15:17:06.537Z",
-   "external_url": "https://tiktok.com/@notesandwaves/video/7722889417605565709",
+   "external_url": "https://www.tiktok.com/@notesandwaves/video/7722889417605565709?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "caption": "Bella Ciao — you know the tune from Money Heist. Here's what the Italian lyrics actually say. 🇮🇹 #bellaciao #italian #translation #musictok",
    "video_path": "translation/translation-bella-ciao.mp4",
    "video_sha256": "530f6c35f261b40ddc7798704184035b8ab61a99346979bbf8309ab1662b4d45"
@@ -65,13 +65,25 @@
    "slug": "super-mario-bros-theme",
    "song": "Super Mario Bros. Theme",
    "artist": "Koji Kondo",
-   "status": "scheduled",
+   "status": "sent",
    "due_at": "2026-12-26T02:15:00.000Z",
-   "sent_at": null,
-   "external_url": null,
+   "sent_at": "2026-12-26T02:17:01.407Z",
+   "external_url": "https://tiktok.com/@notesandwaves/video/7723430563368946957",
    "caption": "You know every note of this. Have you ever watched where they land? 🎮🎹 #supermario #piano #gamemusic",
    "video_path": "piano/super-mario-bros-theme.mp4",
    "video_sha256": "b09e06f2f628263576a52b427b9a7d43fc7a2874d7112677c777fe733d427f35"
+  },
+  {
+   "slug": "town-with-an-ocean-view",
+   "song": "A Town With an Ocean View",
+   "artist": "Joe Hisaishi",
+   "status": "scheduled",
+   "due_at": "2026-12-27T22:30:00.000Z",
+   "sent_at": null,
+   "external_url": null,
+   "caption": "This is the theme that makes walking to the bakery feel like an adventure. 🎹 #ghibli #hisaishi #piano #kikisdeliveryservice",
+   "video_path": "piano/town-with-an-ocean-view.mp4",
+   "video_sha256": "cc72b8c1449bd4c2c7685e4ec00eed7e95a99f52d146e4d7404916ac3be1e037"
   }
  ],
  "candidates": [
@@ -134,6 +146,18 @@
    "status": "posted",
    "video_path": "piano/super-mario-bros-theme.mp4",
    "sha256": "b09e06f2f628263576a52b427b9a7d43fc7a2874d7112677c777fe733d427f35"
+  },
+  {
+   "slug": "town-with-an-ocean-view",
+   "song": "A Town With an Ocean View",
+   "artist": "Joe Hisaishi",
+   "category": "film",
+   "format": "visualizer",
+   "duration_s": 86.0,
+   "rights": "copyrighted",
+   "status": "posted",
+   "video_path": "piano/town-with-an-ocean-view.mp4",
+   "sha256": "cc72b8c1449bd4c2c7685e4ec00eed7e95a99f52d146e4d7404916ac3be1e037"
   },
   {
    "slug": "translation-bella-ciao",
@@ -218,18 +242,6 @@
    "status": "unused",
    "video_path": "piano/merry-go-round-of-life.mp4",
    "sha256": "a14011e3b6ff23e0b7465806075f039799202d08157f9e62fbc137b8ad950f80"
-  },
-  {
-   "slug": "town-with-an-ocean-view",
-   "song": "A Town With an Ocean View",
-   "artist": "Joe Hisaishi",
-   "category": "film",
-   "format": "visualizer",
-   "duration_s": 86.0,
-   "rights": "copyrighted",
-   "status": "unused",
-   "video_path": "piano/town-with-an-ocean-view.mp4",
-   "sha256": "cc72b8c1449bd4c2c7685e4ec00eed7e95a99f52d146e4d7404916ac3be1e037"
   }
  ]
 }
