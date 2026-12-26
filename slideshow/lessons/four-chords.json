@@ -67,5 +67,8 @@
    ],
    "source": "Sources: Axis of Awesome, &ldquo;4 Chords&rdquo; (2009); Kostka &amp; Payne, Tonal Harmony; the songs named."
   }
- ]
+ ],
+ "music_prompt": "Warm, hopeful, nostalgic instrumental for a short songwriting lesson. Bright upright piano with gentle acoustic guitar strums, light brushed drums, upbeat mid-tempo pop feel built on a four-chord loop, clean and radio-friendly, no vocals, no lyrics.",
+ "music_seconds": 66,
+ "audio_file": "audio/four-chords.mp3"
 }

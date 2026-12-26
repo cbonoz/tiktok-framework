@@ -163,6 +163,19 @@ def write_bed(path, seconds, kind):
     return True
 
 
+
+def measure_loudness(path, target=-16.0):
+    """First loudnorm pass -> measured_* values for a linear-gain second pass."""
+    r = subprocess.run([FFMPEG, "-hide_banner", "-i", path, "-af",
+                        f"loudnorm=I={target}:TP=-1.5:LRA=11:print_format=json",
+                        "-f", "null", "-"], capture_output=True, text=True)
+    txt = r.stderr
+    j = json.loads(txt[txt.rindex("{"): txt.rindex("}") + 1])
+    return (f"loudnorm=I={target}:TP=-1.5:LRA=11:linear=true:"
+            f"measured_I={j['input_i']}:measured_LRA={j['input_lra']}:"
+            f"measured_TP={j['input_tp']}:measured_thresh={j['input_thresh']}:"
+            f"offset={j['target_offset']}")
+
 # ---------------------------------------------------------------- render
 def main():
     ap = argparse.ArgumentParser()
@@ -200,8 +213,17 @@ def main():
                 shutil.copyfile(p, os.path.join(dst, f"slide_{i:02d}.png"))
             print("stills:", dst); return
         seconds = dwell * nslides
-        bed = os.path.join(work, "bed.wav")
-        has_audio = write_bed(bed, seconds, lesson.get("audio", "none"))
+        # audio: a generated track (audio_file, e.g. ElevenLabs Music via
+        # gen_music.py) takes precedence over the synthesized chord bed.
+        audio_src = lesson.get("audio_file")
+        if audio_src:
+            candidate = audio_src if os.path.isabs(audio_src) else os.path.join(ROOT, audio_src)
+        else:
+            candidate = None
+        has_audio = bool(candidate and os.path.exists(candidate))
+        bed = candidate or os.path.join(work, "bed.wav")
+        if not has_audio:
+            has_audio = write_bed(bed, seconds, lesson.get("audio", "none"))
         lst = os.path.join(work, "slides.txt")
         with open(lst, "w") as f:
             for i, p in enumerate(frames):
@@ -215,9 +237,12 @@ def main():
         cmd += ["-r", str(FPS), "-c:v", "libx264", "-preset", "slow",
                 "-crf", "18", "-pix_fmt", "yuv420p"]
         if has_audio:
-            cmd += ["-c:a", "aac", "-b:a", "192k", "-ar", str(SR),
-                    "-af", "loudnorm=I=-18:TP=-1.5:LRA=11", "-shortest"]
-        cmd += ["-movflags", "+faststart", out]
+            target = -16 if candidate else -18
+            loud = measure_loudness(bed, target) if candidate else f"loudnorm=I={target}:TP=-1.5:LRA=11"
+            af = (f"afade=t=in:st=0:d=0.6,afade=t=out:st={seconds - 2.0}:d=2.0,{loud}")
+            cmd += ["-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-af", af,
+                    "-t", str(seconds)]
+        cmd += ["-shortest", "-movflags", "+faststart", out]
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=900)
         if r.returncode != 0:
             sys.exit("ffmpeg failed: " + r.stderr[-800:])
@@ -229,7 +254,8 @@ def main():
         dur = float(j.get("format", {}).get("duration", 0))
         st = (j.get("streams") or [{}])[0]
         print(f"{out}  {dur:.1f}s  {st.get('width')}x{st.get('height')}  {st.get('r_frame_rate')}  "
-              f"{os.path.getsize(out)/1e6:.1f} MB  audio={'yes' if has_audio else 'no'}")
+              f"{os.path.getsize(out)/1e6:.1f} MB  audio={'yes' if has_audio else 'no'} "
+              f"({os.path.basename(bed) if has_audio else 'silent'})")
         if a.keep_frames:
             kd = os.path.join(outdir, f"frames-{slug}")
             shutil.rmtree(kd, ignore_errors=True); os.makedirs(kd)

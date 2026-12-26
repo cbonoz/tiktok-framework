@@ -67,5 +67,8 @@
    ],
    "source": "Sources: Grove Music Online (tritone; musica ficta); Tymoczko, A Geometry of Music; Wagner, Tristan und Isolde (1865)."
   }
- ]
+ ],
+ "music_prompt": "Minimalist, curious, slightly eerie instrumental for a short music-theory explainer. Solo felt piano and soft cello drone, slow tempo, an unsettled tritone harmony that refuses to resolve, sparse and thoughtful, academic lecture hall mood, no drums, no vocals, no lyrics.",
+ "music_seconds": 66,
+ "audio_file": "audio/devils-interval.mp3"
 }

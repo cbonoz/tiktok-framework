@@ -73,7 +73,9 @@ translation/              lyric translation cuts (Google-Translate-style split s
 slideshow/                9:16 editorial lesson cards -> MP4 (lesson / theory format)
   template.html           1080x1920 slide template (dark stat-card style, progress dots)
   lessons/<slug>.json     8-slide lesson: cover + 6 points + outro, with sources
-  scripts/build_slideshow.py  lesson JSON -> Chrome PNGs -> ffmpeg MP4 (+ pure-Python audio bed)
+  scripts/build_slideshow.py  lesson JSON -> Chrome PNGs -> ffmpeg MP4 (+ ElevenLabs music or synth bed)
+  scripts/gen_music.py    ElevenLabs Music -> audio/<slug>.mp3 (prompt from lesson JSON)
+  audio/<slug>.mp3        generated background track (kept locally, one per lesson)
 docs/demo.gif             preview clip
 POSTS.md, posts.json      posting ledger (see below)
 scripts/check_post.py     ledger lookup helper
@@ -253,9 +255,14 @@ python3 scripts/build_slideshow.py lessons/devils-interval.json --still   # PNG 
   - `outro` — `title`, 3–5 `bullets`, `source`
 - **Output** — 1080x1920 · 30 fps · H.264 CRF 18 · AAC 192k 48 kHz; audio bed
   loudness-normalised to −18 LUFS. 8 slides × 8 s = 64 s (clears the 60 s minimum).
-- **Audio bed** — synthesized in pure Python inside the builder (no samples, no deps):
-  `tritone` = B–F held then a C-major resolve; `progression` = C–G–Am–F;
-  `none` = silent.
+- **Music** — each lesson ships a 66 s instrumental bed generated with the
+  ElevenLabs Music API (`python3 scripts/gen_music.py lessons/<slug>.json` →
+  `audio/<slug>.mp3`, 48 kHz stereo 192 kbps, prompt in the lesson JSON's
+  `music_prompt`). The builder uses `audio_file` when present (fade in 0.6 s /
+  fade out 2 s, two-pass loudnorm to −16 LUFS, trimmed to 64 s). Fallback with
+  no file: a pure-Python chord bed (`audio`: `tritone` | `progression` | `none`).
+  Needs a Creator plan (`POST /v1/music`); key is read from
+  `~/.hermes/workspaces/.env` (`ELEVENLABS_API_KEY`).
 - **In rotation** — filenames start `slideshow-` → the ledger scan tags format
   `slideshow`, category `theory`, rights `original_writing` (eligible for the
   auto-rotation, unlike the experimental `original-*` studies).

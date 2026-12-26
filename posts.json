@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-26T19:06:16+00:00",
+ "updated_at": "2026-12-26T19:11:08+00:00",
  "posts": [
   {
    "slug": "jurassic-park-theme",
@@ -253,7 +253,7 @@
    "rights": "original_writing",
    "status": "unused",
    "video_path": "slideshow/slideshow-devils-interval.mp4",
-   "sha256": "4a07375b7ab8626a7f78992db7c0e60021c3d9d7c9119242f582856677bce72b"
+   "sha256": "501dcf55831c9d6551f72b0f1d6d3f662e43ed6f91265eba0999aedebab5af2c"
   },
   {
    "slug": "slideshow-four-chords",
@@ -265,7 +265,7 @@
    "rights": "original_writing",
    "status": "unused",
    "video_path": "slideshow/slideshow-four-chords.mp4",
-   "sha256": "a1cc9d74c693b7021604e345731d2b312ab5749a6585c27334810f7fa9cc5d03"
+   "sha256": "628706f276e2a12b1d41d7cca9882c4c205d68440073a877e298b10c1a26bd0f"
   }
  ]
 }
