@@ -22,6 +22,8 @@ resolution or re-cut without editing a timeline.
 | `variants/` | Short excerpt cuts (30s, auto-made from a posted render) | Clair de Lune (excerpt) | [`variants/clair-de-lune-excerpt-24.mp4`](variants/clair-de-lune-excerpt-24.mp4) |
 | `guitar/` | 3D note-by-note bass breakdown (Three.js, 30fps) | Seven Nation Army — The White Stripes | [`guitar/seven-nation-army.mp4`](guitar/seven-nation-army.mp4) |
 | `translation/` | Google-Translate-style lyric translation cut (Canvas 2D, 30fps) | Frère Jacques (French → English, public domain) | [`translation/demo-frere-jacques.mp4`](translation/demo-frere-jacques.mp4) |
+| `slideshow/` | 8-slide editorial lesson deck → MP4 (Chrome + ffmpeg, 30fps) | The Devil's Interval — a music-theory lesson | [`slideshow/slideshow-devils-interval.mp4`](slideshow/slideshow-devils-interval.mp4) |
+| `slideshow/` | Same format | The Four-Chord Loop — songwriting lesson | [`slideshow/slideshow-four-chords.mp4`](slideshow/slideshow-four-chords.mp4) |
 
 Each folder is self-contained with its own `README.md`, note chart, audio
 builder, scene, and headless-Chrome + FFmpeg render pipeline.
@@ -68,6 +70,10 @@ translation/              lyric translation cuts (Google-Translate-style split s
   scripts/render.mjs      30fps render; audio from audio.wav (silent if absent); CHART= for alt charts
   scripts/fetch_audio.py  original track -> audio.wav (file/URL/yt-dlp, cut, -14 LUFS)
   scripts/build_demo_audio.py  optional TTS demo audio + timing sync (credit-guarded)
+slideshow/                9:16 editorial lesson cards -> MP4 (lesson / theory format)
+  template.html           1080x1920 slide template (dark stat-card style, progress dots)
+  lessons/<slug>.json     8-slide lesson: cover + 6 points + outro, with sources
+  scripts/build_slideshow.py  lesson JSON -> Chrome PNGs -> ffmpeg MP4 (+ pure-Python audio bed)
 docs/demo.gif             preview clip
 POSTS.md, posts.json      posting ledger (see below)
 scripts/check_post.py     ledger lookup helper
@@ -223,6 +229,47 @@ node scripts/render.mjs --full            # -> <OUTPUT>.mp4 with audio.wav (sile
 - **In the auto-rotation** as format/category `translation` (scanned from
   `translation/*.mp4`, `demo-*` skipped); must be ≥60 s like every scheduled post.
 
+## Slideshow lessons (`slideshow/`)
+
+A **lesson or theory in 8 vertical slides**: editorial stat-card cards (eyebrow,
+giant term or number, a one-line explanation, progress dots, source footer) cut
+into a 64 s MP4. Music-theory / music-history lessons by default; any topic works.
+
+```bash
+cd slideshow
+python3 scripts/build_slideshow.py lessons/devils-interval.json   # -> slideshow-devils-interval.mp4
+python3 scripts/build_slideshow.py lessons/four-chords.json      # -> slideshow-four-chords.mp4
+python3 scripts/build_slideshow.py lessons/devils-interval.json --still   # PNG preview per slide
+```
+
+- **Lesson file** (`lessons/<slug>.json`): `slug`, `topic` (top-left eyebrow),
+  `audio` (`tritone` | `progression` | `none`), `seconds_per_slide` (8), and
+  `slides` — one `cover`, six `point`, one `outro`.
+- **Slide kinds**
+  - `cover` — `eyebrow`, `title` + `accent` word, `sub`
+  - `point` — `kicker`, `big` (auto-shrinks when long), `headline`, `body`
+    (the body may use `<em>` and basic entities)
+  - `quote` — `text`, `by`
+  - `outro` — `title`, 3–5 `bullets`, `source`
+- **Output** — 1080x1920 · 30 fps · H.264 CRF 18 · AAC 192k 48 kHz; audio bed
+  loudness-normalised to −18 LUFS. 8 slides × 8 s = 64 s (clears the 60 s minimum).
+- **Audio bed** — synthesized in pure Python inside the builder (no samples, no deps):
+  `tritone` = B–F held then a C-major resolve; `progression` = C–G–Am–F;
+  `none` = silent.
+- **In rotation** — filenames start `slideshow-` → the ledger scan tags format
+  `slideshow`, category `theory`, rights `original_writing` (eligible for the
+  auto-rotation, unlike the experimental `original-*` studies).
+- **Lessons shipped**
+  - `devils-interval` — the tritone, *mi contra fa*, the V7 engine, Wagner's
+    Tristan chord, blues / The Simpsons / Black Sabbath (sources on slide 8).
+  - `four-chords` — the I–V–vi–IV axis loop, why it never resolves, songs,
+    the vi–IV–I–V rotation, the minor i–VI–III–VII version.
+
+To add a lesson: copy a JSON, change `slug` + slides, rebuild. Keep each slide
+to a headline and 1–2 sentences (the body is ~38 px and about 880 px wide —
+longer copy clips vertically), and cite sources on the outro. `preview-*/` and
+`frames-*/` are working folders and gitignored.
+
 ## Content formats (variety rotation)
 
 Mix **formats**, not just songs, so consecutive posts don't look alike:
@@ -236,12 +283,13 @@ Mix **formats**, not just songs, so consecutive posts don't look alike:
 | Guitar 3D | `guitar/` Three.js bass breakdown | different instrument/visual style |
 | Keys-only | `QRY=hands=0` (no hands) | minimal alternate look |
 | Translation | `translation/` split-screen (original + English line) | global-song / lyric-curiosity format |
+| Slideshow lesson | `slideshow/` lesson JSON → 8 editorial cards → MP4 | teaching — theory / history, saves |
 | Original study | `compose_study.mjs` | experimental, **not in auto-rotation** |
 
 The scheduler reads each candidate's `format` tag (derived from the filename:
 `<base>-quiz`, `<base>-explain`, `<base>-keys`, `*-excerpt-*`, `original-*`,
-`translation-*` → `translation`, `seven-nation-army` → `guitar-3d`, else
-`visualizer`) and prefers a format different from the last post before applying
+`translation-*` → `translation`, `slideshow-*` → `slideshow`,
+`seven-nation-army` → `guitar-3d`, else `visualizer`) and prefers a format different from the last post before applying
 category/artist variety.
 
 **Minimum length: 60 seconds.** The scheduler only considers candidates with

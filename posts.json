@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-26T17:16:09+00:00",
+ "updated_at": "2026-12-26T19:06:16+00:00",
  "posts": [
   {
    "slug": "jurassic-park-theme",
@@ -242,6 +242,30 @@
    "status": "unused",
    "video_path": "piano/merry-go-round-of-life.mp4",
    "sha256": "a14011e3b6ff23e0b7465806075f039799202d08157f9e62fbc137b8ad950f80"
+  },
+  {
+   "slug": "slideshow-devils-interval",
+   "song": "The Devil's Interval (music theory lesson)",
+   "artist": "Music Theory",
+   "category": "theory",
+   "format": "slideshow",
+   "duration_s": 64.0,
+   "rights": "original_writing",
+   "status": "unused",
+   "video_path": "slideshow/slideshow-devils-interval.mp4",
+   "sha256": "4a07375b7ab8626a7f78992db7c0e60021c3d9d7c9119242f582856677bce72b"
+  },
+  {
+   "slug": "slideshow-four-chords",
+   "song": "The Four-Chord Loop (songwriting lesson)",
+   "artist": "Music Theory",
+   "category": "theory",
+   "format": "slideshow",
+   "duration_s": 64.0,
+   "rights": "original_writing",
+   "status": "unused",
+   "video_path": "slideshow/slideshow-four-chords.mp4",
+   "sha256": "a1cc9d74c693b7021604e345731d2b312ab5749a6585c27334810f7fa9cc5d03"
   }
  ]
 }

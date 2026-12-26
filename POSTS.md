@@ -19,6 +19,8 @@ Generated from the posting ledger. Check this before making/scheduling a new vid
 | Slug | Song | Length | Rights | File |
 |---|---|---|---|---|
 | `merry-go-round-of-life` | Merry-Go-Round of Life | 63.4s | copyrighted | `piano/merry-go-round-of-life.mp4` |
+| `slideshow-devils-interval` | The Devil's Interval (music theory lesson) | 64.0s | original_writing | `slideshow/slideshow-devils-interval.mp4` |
+| `slideshow-four-chords` | The Four-Chord Loop (songwriting lesson) | 64.0s | original_writing | `slideshow/slideshow-four-chords.mp4` |
 
 ## Posted renders (do not reuse)
 

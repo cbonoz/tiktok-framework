@@ -1,0 +1,71 @@
+{
+ "slug": "devils-interval",
+ "title": "The Devil's Interval",
+ "topic": "MUSIC THEORY",
+ "tag": "a lesson in 8 slides",
+ "audio": "tritone",
+ "seconds_per_slide": 8,
+ "slides": [
+  {
+   "kind": "cover",
+   "eyebrow": "MUSIC THEORY \u00b7 LESSON 01",
+   "title": "The Devil's",
+   "accent": "Interval",
+   "sub": "A forbidden chord, a medieval rule, and the sound of wanting."
+  },
+  {
+   "kind": "point",
+   "kicker": "STEP 01 \u00b7 WHAT IT IS",
+   "big": "6 semitones",
+   "headline": "Half an octave, exactly",
+   "body": "A tritone is three whole steps \u2014 C to F&#9839;, or B to F. It cuts the octave into two equal halves, so it never quite points home."
+  },
+  {
+   "kind": "point",
+   "kicker": "STEP 02 \u00b7 THE NAME",
+   "big": "mi contra fa",
+   "headline": "Mi against fa",
+   "body": "Singers learned notes as a six-note hexachord. B is <em>mi</em> in one, F is <em>fa</em> in another. Sound the two together and the system has no shelf for it."
+  },
+  {
+   "kind": "point",
+   "kicker": "STEP 03 \u00b7 THE MYTH",
+   "big": "no ban",
+   "headline": "The church never outlawed it",
+   "body": "There is no edict. Theorists avoided it in strict counterpoint and slipped around it with <em>musica ficta</em>. &ldquo;Diabolus in musica&rdquo; is a later nickname."
+  },
+  {
+   "kind": "point",
+   "kicker": "STEP 04 \u00b7 THE ENGINE",
+   "big": "V7",
+   "headline": "Every dominant seventh hides one",
+   "body": "Root, 3rd, 5th, &#9837;7: the 3rd and the &#9837;7 sit a tritone apart. That is the tension that pulls a chord home."
+  },
+  {
+   "kind": "point",
+   "kicker": "STEP 05 \u00b7 THE PROOF",
+   "big": "1865",
+   "headline": "Wagner&rsquo;s chord would not land",
+   "body": "The prelude to <em>Tristan und Isolde</em> stacks a tritone \u2014 F and B \u2014 inside a chord that keeps refusing to resolve."
+  },
+  {
+   "kind": "point",
+   "kicker": "STEP 06 \u00b7 THE COMEBACK",
+   "big": "everywhere",
+   "headline": "Blues took it. Pop kept it.",
+   "body": "It is the &#9837;5 of the blues scale, the first leap of The Simpsons theme, and the riff of Black Sabbath."
+  },
+  {
+   "kind": "outro",
+   "kicker": "THE TAKEAWAY",
+   "title": "The interval that sounds\nlike wanting.",
+   "bullets": [
+    "Three whole steps \u2014 the octave cut in half",
+    "B\u2013F in the old hexachord: mi contra fa",
+    "The 3rd and &#9837;7 of every dominant seventh",
+    "&ldquo;Diabolus in musica&rdquo; is a nickname, not a ruling"
+   ],
+   "source": "Sources: Grove Music Online (tritone; musica ficta); Tymoczko, A Geometry of Music; Wagner, Tristan und Isolde (1865)."
+  }
+ ]
+}

@@ -28,3 +28,7 @@ translation/audio.wav
 translation/demo/*.wav
 translation/demo/*.mp3
 translation/demo/concat.txt
+
+# slideshow working folders
+slideshow/preview-*/
+slideshow/frames-*/

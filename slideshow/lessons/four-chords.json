@@ -1,0 +1,71 @@
+{
+ "slug": "four-chords",
+ "title": "The Four-Chord Loop",
+ "topic": "SONGWRITING",
+ "tag": "a lesson in 8 slides",
+ "audio": "progression",
+ "seconds_per_slide": 8,
+ "slides": [
+  {
+   "kind": "cover",
+   "eyebrow": "SONGWRITING \u00b7 LESSON 02",
+   "title": "The Four-Chord",
+   "accent": "Loop",
+   "sub": "One progression, a few hundred hits, and the reason the chorus never ends."
+  },
+  {
+   "kind": "point",
+   "kicker": "STEP 01 \u00b7 THE LOOP",
+   "big": "I\u2013V\u2013vi\u2013IV",
+   "headline": "The pop progression",
+   "body": "In C major: C \u2013 G \u2013 Am \u2013 F. One chord per bar, four bars, and back to the top."
+  },
+  {
+   "kind": "point",
+   "kicker": "STEP 02 \u00b7 WHY IT WORKS",
+   "big": "no ending",
+   "headline": "It never resolves",
+   "body": "The loop finishes on IV \u2014 the chord that leans back toward I. So the phrase never closes; it turns the corner and starts again."
+  },
+  {
+   "kind": "point",
+   "kicker": "STEP 03 \u00b7 THE SONGS",
+   "big": "Let It Be",
+   "headline": "\u2026and a few hundred more",
+   "body": "The Beatles, Bob Marley (No Woman, No Cry), Journey (Don&rsquo;t Stop Believin&rsquo;). Axis of Awesome&rsquo;s 2009 medley stacked dozens of hits on it."
+  },
+  {
+   "kind": "point",
+   "kicker": "STEP 04 \u00b7 THE ROTATION",
+   "big": "vi\u2013IV\u2013I\u2013V",
+   "headline": "Start somewhere else",
+   "body": "Begin on the relative minor and the same four chords turn wistful \u2014 the default move of the sad piano ballad."
+  },
+  {
+   "kind": "point",
+   "kicker": "STEP 05 \u00b7 IN MINOR",
+   "big": "i\u2013VI\u2013III\u2013VII",
+   "headline": "The same loop, darker",
+   "body": "Am \u2013 F \u2013 C \u2013 G. Swap the tonic for the relative minor and the axis becomes the minor-key pop loop."
+  },
+  {
+   "kind": "point",
+   "kicker": "STEP 06 \u00b7 WHY 4 BARS",
+   "big": "2 seconds",
+   "headline": "One bar, one breath",
+   "body": "At 120 bpm a bar lasts two seconds. Long enough to hear the change, short enough that by the time you learn the tune it is back at the start."
+  },
+  {
+   "kind": "outro",
+   "kicker": "THE TAKEAWAY",
+   "title": "Four chords, one loop,\nendless songs.",
+   "bullets": [
+    "C \u2013 G \u2013 Am \u2013 F (I\u2013V\u2013vi\u2013IV in C major)",
+    "Ends on IV, so it pulls back to I forever",
+    "Let It Be \u00b7 No Woman, No Cry \u00b7 Don&rsquo;t Stop Believin&rsquo;",
+    "Minor version: i\u2013VI\u2013III\u2013VII (Am\u2013F\u2013C\u2013G)"
+   ],
+   "source": "Sources: Axis of Awesome, &ldquo;4 Chords&rdquo; (2009); Kostka &amp; Payne, Tonal Harmony; the songs named."
+  }
+ ]
+}
