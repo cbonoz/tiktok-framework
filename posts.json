@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-26T19:11:08+00:00",
+ "updated_at": "2026-12-27T17:45:42+00:00",
  "posts": [
   {
    "slug": "jurassic-park-theme",
@@ -84,6 +84,18 @@
    "caption": "This is the theme that makes walking to the bakery feel like an adventure. 🎹 #ghibli #hisaishi #piano #kikisdeliveryservice",
    "video_path": "piano/town-with-an-ocean-view.mp4",
    "video_sha256": "cc72b8c1449bd4c2c7685e4ec00eed7e95a99f52d146e4d7404916ac3be1e037"
+  },
+  {
+   "slug": "slideshow-four-chords",
+   "song": "The Four-Chord Loop (songwriting lesson)",
+   "artist": "Music Theory",
+   "status": "scheduled",
+   "due_at": "2026-12-28T17:30:00.000Z",
+   "sent_at": null,
+   "external_url": null,
+   "caption": "C – G – Am – F. Four chords, one loop, and a few hundred hits. A short lesson in 8 slides. 🎹 #songwriting #musictheory",
+   "video_path": "slideshow/slideshow-four-chords.mp4",
+   "video_sha256": "628706f276e2a12b1d41d7cca9882c4c205d68440073a877e298b10c1a26bd0f"
   }
  ],
  "candidates": [
@@ -134,6 +146,18 @@
    "status": "posted",
    "video_path": "guitar/seven-nation-army.mp4",
    "sha256": "f92e8a5b3774a47cc8acc785b294520e8839b1a5036c0624f7e5a327f043f691"
+  },
+  {
+   "slug": "slideshow-four-chords",
+   "song": "The Four-Chord Loop (songwriting lesson)",
+   "artist": "Music Theory",
+   "category": "theory",
+   "format": "slideshow",
+   "duration_s": 64.0,
+   "rights": "original_writing",
+   "status": "posted",
+   "video_path": "slideshow/slideshow-four-chords.mp4",
+   "sha256": "628706f276e2a12b1d41d7cca9882c4c205d68440073a877e298b10c1a26bd0f"
   },
   {
    "slug": "super-mario-bros-theme",
@@ -254,18 +278,6 @@
    "status": "unused",
    "video_path": "slideshow/slideshow-devils-interval.mp4",
    "sha256": "501dcf55831c9d6551f72b0f1d6d3f662e43ed6f91265eba0999aedebab5af2c"
-  },
-  {
-   "slug": "slideshow-four-chords",
-   "song": "The Four-Chord Loop (songwriting lesson)",
-   "artist": "Music Theory",
-   "category": "theory",
-   "format": "slideshow",
-   "duration_s": 64.0,
-   "rights": "original_writing",
-   "status": "unused",
-   "video_path": "slideshow/slideshow-four-chords.mp4",
-   "sha256": "628706f276e2a12b1d41d7cca9882c4c205d68440073a877e298b10c1a26bd0f"
   }
  ]
 }
