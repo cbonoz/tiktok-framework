@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T17:45:42+00:00",
+ "updated_at": "2026-12-28T17:17:00+00:00",
  "posts": [
   {
    "slug": "jurassic-park-theme",
@@ -77,10 +77,10 @@
    "slug": "town-with-an-ocean-view",
    "song": "A Town With an Ocean View",
    "artist": "Joe Hisaishi",
-   "status": "scheduled",
+   "status": "sent",
    "due_at": "2026-12-27T22:30:00.000Z",
-   "sent_at": null,
-   "external_url": null,
+   "sent_at": "2026-12-27T22:31:48.220Z",
+   "external_url": "https://tiktok.com/@notesandwaves/video/7724114841165778190",
    "caption": "This is the theme that makes walking to the bakery feel like an adventure. 🎹 #ghibli #hisaishi #piano #kikisdeliveryservice",
    "video_path": "piano/town-with-an-ocean-view.mp4",
    "video_sha256": "cc72b8c1449bd4c2c7685e4ec00eed7e95a99f52d146e4d7404916ac3be1e037"
@@ -96,6 +96,18 @@
    "caption": "C – G – Am – F. Four chords, one loop, and a few hundred hits. A short lesson in 8 slides. 🎹 #songwriting #musictheory",
    "video_path": "slideshow/slideshow-four-chords.mp4",
    "video_sha256": "628706f276e2a12b1d41d7cca9882c4c205d68440073a877e298b10c1a26bd0f"
+  },
+  {
+   "slug": "merry-go-round-of-life",
+   "song": "Merry-Go-Round of Life",
+   "artist": "Joe Hisaishi",
+   "status": "scheduled",
+   "due_at": "2026-12-29T15:45:00.000Z",
+   "sent_at": null,
+   "external_url": null,
+   "caption": "The left hand turns an arpeggio into a carousel. Here is the whole theme. 🎹 #howlsmovingcastle #hisaishi #piano #ghibli",
+   "video_path": "piano/merry-go-round-of-life.mp4",
+   "video_sha256": "a14011e3b6ff23e0b7465806075f039799202d08157f9e62fbc137b8ad950f80"
   }
  ],
  "candidates": [
@@ -110,6 +122,18 @@
    "status": "posted",
    "video_path": "piano/jurassic-park-theme.mp4",
    "sha256": "a88592c090d4a26369ab0637a0be88e6b15bdaf2b2001abf0ba6a96c18cc291c"
+  },
+  {
+   "slug": "merry-go-round-of-life",
+   "song": "Merry-Go-Round of Life",
+   "artist": "Joe Hisaishi",
+   "category": "film",
+   "format": "visualizer",
+   "duration_s": 63.4,
+   "rights": "copyrighted",
+   "status": "posted",
+   "video_path": "piano/merry-go-round-of-life.mp4",
+   "sha256": "a14011e3b6ff23e0b7465806075f039799202d08157f9e62fbc137b8ad950f80"
   },
   {
    "slug": "nocturne-op9-no2",
@@ -254,18 +278,6 @@
    "status": "retired",
    "video_path": "piano/merry-go-round-of-life-bottom-up.mp4",
    "sha256": "429423a708a673df5c8e4b9169b19b3fdda576e1f7f57b815a68067db9167ebb"
-  },
-  {
-   "slug": "merry-go-round-of-life",
-   "song": "Merry-Go-Round of Life",
-   "artist": "Joe Hisaishi",
-   "category": "film",
-   "format": "visualizer",
-   "duration_s": 63.4,
-   "rights": "copyrighted",
-   "status": "unused",
-   "video_path": "piano/merry-go-round-of-life.mp4",
-   "sha256": "a14011e3b6ff23e0b7465806075f039799202d08157f9e62fbc137b8ad950f80"
   },
   {
    "slug": "slideshow-devils-interval",
