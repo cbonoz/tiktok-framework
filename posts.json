@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29T17:16:10+00:00",
+ "updated_at": "2026-12-30T17:17:09+00:00",
  "posts": [
   {
    "slug": "jurassic-park-theme",
@@ -68,7 +68,7 @@
    "status": "sent",
    "due_at": "2026-12-26T02:15:00.000Z",
    "sent_at": "2026-12-26T02:17:01.407Z",
-   "external_url": "https://tiktok.com/@notesandwaves/video/7723430563368946957",
+   "external_url": "https://www.tiktok.com/@notesandwaves/video/7723430563368946957?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "caption": "You know every note of this. Have you ever watched where they land? 🎮🎹 #supermario #piano #gamemusic",
    "video_path": "piano/super-mario-bros-theme.mp4",
    "video_sha256": "b09e06f2f628263576a52b427b9a7d43fc7a2874d7112677c777fe733d427f35"
@@ -80,7 +80,7 @@
    "status": "sent",
    "due_at": "2026-12-27T22:30:00.000Z",
    "sent_at": "2026-12-27T22:31:48.220Z",
-   "external_url": "https://tiktok.com/@notesandwaves/video/7724114841165778190",
+   "external_url": "https://www.tiktok.com/@notesandwaves/video/7724114841165778190?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "caption": "This is the theme that makes walking to the bakery feel like an adventure. 🎹 #ghibli #hisaishi #piano #kikisdeliveryservice",
    "video_path": "piano/town-with-an-ocean-view.mp4",
    "video_sha256": "cc72b8c1449bd4c2c7685e4ec00eed7e95a99f52d146e4d7404916ac3be1e037"
@@ -92,7 +92,7 @@
    "status": "sent",
    "due_at": "2026-12-28T17:30:00.000Z",
    "sent_at": "2026-12-28T17:33:59.613Z",
-   "external_url": "https://tiktok.com/@notesandwaves/video/7724408950644395278",
+   "external_url": "https://www.tiktok.com/@notesandwaves/video/7724408950644395278?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "caption": "C – G – Am – F. Four chords, one loop, and a few hundred hits. A short lesson in 8 slides. 🎹 #songwriting #musictheory",
    "video_path": "slideshow/slideshow-four-chords.mp4",
    "video_sha256": "628706f276e2a12b1d41d7cca9882c4c205d68440073a877e298b10c1a26bd0f"
@@ -104,7 +104,7 @@
    "status": "sent",
    "due_at": "2026-12-29T15:45:00.000Z",
    "sent_at": "2026-12-29T15:46:49.995Z",
-   "external_url": "https://tiktok.com/@notesandwaves/video/7724752426678471949",
+   "external_url": "https://www.tiktok.com/@notesandwaves/video/7724752426678471949?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "caption": "The left hand turns an arpeggio into a carousel. Here is the whole theme. 🎹 #howlsmovingcastle #hisaishi #piano #ghibli",
    "video_path": "piano/merry-go-round-of-life.mp4",
    "video_sha256": "a14011e3b6ff23e0b7465806075f039799202d08157f9e62fbc137b8ad950f80"
@@ -120,6 +120,18 @@
    "caption": "The 'devil's interval' was never actually banned by the church. Here's what the tritone really is — in 8 slides. 🎹 #musictheory #musichistory #tritone",
    "video_path": "slideshow/slideshow-devils-interval.mp4",
    "video_sha256": "501dcf55831c9d6551f72b0f1d6d3f662e43ed6f91265eba0999aedebab5af2c"
+  },
+  {
+   "slug": "nocturne-op9-no2-excerpt-1-64s",
+   "song": "Nocturne Op. 9 No. 2 (excerpt)",
+   "artist": "Frederic Chopin",
+   "status": "scheduled",
+   "due_at": "2026-12-31T20:45:00.000Z",
+   "sent_at": null,
+   "external_url": null,
+   "caption": "30 seconds of Nocturne Op. 9 No. 2 (excerpt) where the left hand does the talking. 🎹 #piano #musictheory #classicalmusic",
+   "video_path": "variants/nocturne-op9-no2-excerpt-1-64s.mp4",
+   "video_sha256": "cc4fd7b4e7e72c0bacb10921389bbc22f67d7dc12653552f6df5b113104931b6"
   }
  ],
  "candidates": [
@@ -158,6 +170,18 @@
    "status": "posted",
    "video_path": "piano/nocturne-op9-no2.mp4",
    "sha256": "07e3af5cc97b7b6ffdd62d8e22b097434fe82240b6e7d038534a33d10e4e84ae"
+  },
+  {
+   "slug": "nocturne-op9-no2-excerpt-1-64s",
+   "song": "Nocturne Op. 9 No. 2 (excerpt)",
+   "artist": "Frederic Chopin",
+   "category": "classical",
+   "format": "excerpt",
+   "duration_s": 64.0,
+   "rights": "public_domain",
+   "status": "posted",
+   "video_path": "variants/nocturne-op9-no2-excerpt-1-64s.mp4",
+   "sha256": "cc4fd7b4e7e72c0bacb10921389bbc22f67d7dc12653552f6df5b113104931b6"
   },
   {
    "slug": "original-study-1",

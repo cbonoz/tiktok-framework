@@ -16,6 +16,7 @@ Generated from the posting ledger. Check this before making/scheduling a new vid
 | sent | 2026-12-28T17:30:00.000Z | `slideshow-four-chords` | The Four-Chord Loop (songwriting lesson) | C – G – Am – F. Four chords, one loop, and a few hundred hits. A sh... |
 | sent | 2026-12-29T15:45:00.000Z | `merry-go-round-of-life` | Merry-Go-Round of Life | The left hand turns an arpeggio into a carousel. Here is the whole ... |
 | scheduled | 2026-12-30T19:15:00.000Z | `slideshow-devils-interval` | The Devil's Interval (music theory lesson) | The 'devil's interval' was never actually banned by the church. Her... |
+| scheduled | 2026-12-31T20:45:00.000Z | `nocturne-op9-no2-excerpt-1-64s` | Nocturne Op. 9 No. 2 (excerpt) | 30 seconds of Nocturne Op. 9 No. 2 (excerpt) where the left hand do... |
 
 ## Unused renders (available to post)
 
@@ -27,6 +28,7 @@ Generated from the posting ledger. Check this before making/scheduling a new vid
 - `jurassic-park-theme` — Theme from Jurassic Park — posted
 - `merry-go-round-of-life` — Merry-Go-Round of Life — posted
 - `nocturne-op9-no2` — Nocturne Op. 9 No. 2 — posted
+- `nocturne-op9-no2-excerpt-1-64s` — Nocturne Op. 9 No. 2 (excerpt) — posted
 - `original-study-1` — Study No. 1 (original waltz) — posted
 - `seven-nation-army` — Seven Nation Army (bass breakdown) — posted
 - `slideshow-devils-interval` — The Devil's Interval (music theory lesson) — posted
