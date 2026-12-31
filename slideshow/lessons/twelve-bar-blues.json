@@ -1,0 +1,75 @@
+{
+ "slug": "twelve-bar-blues",
+ "title": "The Twelve-Bar Blues",
+ "topic": "BLUES · LESSON 03",
+ "tag": "a lesson in 8 slides",
+ "audio": "progression",
+ "seconds_per_slide": 8,
+ "slides": [
+  {
+   "kind": "cover",
+   "eyebrow": "BLUES · LESSON 03",
+   "title": "The Twelve-Bar",
+   "accent": "Blues",
+   "sub": "Twelve bars, three chords, and the shape that became rock, jazz and soul."
+  },
+  {
+   "kind": "point",
+   "kicker": "STEP 01 · THE FORM",
+   "big": "12 bars",
+   "headline": "Three four-bar phrases",
+   "body": "Twelve bars of 4/4, counted as three lines of four. Short enough to hold in your head after one listen — which is why it spread."
+  },
+  {
+   "kind": "point",
+   "kicker": "STEP 02 · THE CHORDS",
+   "big": "I–IV–V",
+   "headline": "Three chords, one key",
+   "body": "In C: <em>C</em>, <em>F</em>, <em>G</em>. Bars 1–4: I. Bars 5–6: IV. Bars 7–8: I. Bars 9–12: V–IV–I, then a turnaround to the top. Some players put IV in bar 2 — the <em>quick change</em>."
+  },
+  {
+   "kind": "point",
+   "kicker": "STEP 03 · THE SOUND",
+   "big": "I7 · IV7 · V7",
+   "headline": "Every chord is a dominant seventh",
+   "body": "Blues turns all three chords into dominant sevenths — even the tonic. Each one carries a tritone inside it, so nothing ever quite relaxes."
+  },
+  {
+   "kind": "point",
+   "kicker": "STEP 04 · THE BLUE NOTES",
+   "big": "&#9837;3 · &#9837;5 · &#9837;7",
+   "headline": "The notes between the keys",
+   "body": "The lowered third, fifth and seventh of the major scale. Slide into them or bend them — the flat third and flat seventh do most of the crying."
+  },
+  {
+   "kind": "point",
+   "kicker": "STEP 05 · THE LYRIC",
+   "big": "AAB",
+   "headline": "Say it, say it again, then answer",
+   "body": "Three lines, four bars each. A line, its repeat (often with a twist), then a punchline that rhymes with the first. Call, echo, answer."
+  },
+  {
+   "kind": "point",
+   "kicker": "STEP 06 · THE HISTORY",
+   "big": "1912",
+   "headline": "Handy writes the form down",
+   "body": "W. C. Handy published <em>Memphis Blues</em> in 1912 and <em>St. Louis Blues</em> in 1914 — the songs that fixed the twelve-bar shape on paper for everyone after."
+  },
+  {
+   "kind": "outro",
+   "kicker": "THE TAKEAWAY",
+   "title": "Twelve bars,\nthree chords,\nendless songs.",
+   "bullets": [
+    "I–IV–V in twelve bars of 4/4, third line turns around V–IV–I",
+    "Dominant seventh on every chord: I7, IV7, V7",
+    "Blue notes: &#9837;3, &#9837;5, &#9837;7",
+    "Lyric form AAB — and the quick change puts IV in bar 2",
+    "W. C. Handy, Memphis Blues (1912); St. Louis Blues (1914)"
+   ],
+   "source": "Sources: Grove Dictionary of Jazz, &ldquo;Blues progression&rdquo; (Kernfeld, 2007); Benward &amp; Saker, Music: In Theory and Practice (2003); Gridley, Jazz Styles (2000); W. C. Handy, Memphis Blues (1912)."
+  }
+ ],
+ "music_prompt": "Slow, smoky solo upright-piano blues in a twelve-bar form, lazy shuffle feel, rolling left-hand boogie bass line, sparse right-hand answers, a little barroom grit and close-miked warmth, relaxed mid-slow tempo, earthy and unhurried, no drums, no vocals, no lyrics, instrumental.",
+ "music_seconds": 66,
+ "audio_file": "audio/twelve-bar-blues.mp3"
+}

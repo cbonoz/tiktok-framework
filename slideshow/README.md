@@ -9,6 +9,7 @@ any topic works.
 |---|---|---|
 | The Devil's Interval (`lessons/devils-interval.json`) | [`slideshow-devils-interval.mp4`](slideshow-devils-interval.mp4) | 64 s · 1080x1920 · 30 fps · music `audio/devils-interval.mp3` |
 | The Four-Chord Loop (`lessons/four-chords.json`) | [`slideshow-four-chords.mp4`](slideshow-four-chords.mp4) | 64 s · 1080x1920 · 30 fps · music `audio/four-chords.mp3` |
+| The Twelve-Bar Blues (`lessons/twelve-bar-blues.json`) | [`slideshow-twelve-bar-blues.mp4`](slideshow-twelve-bar-blues.mp4) | 64 s · 1080x1920 · 30 fps · music `audio/twelve-bar-blues.mp3` |
 
 ## Build
 
@@ -98,6 +99,6 @@ when you want a new take; delete the file to fall back to the synth bed.
 
 ## Ideas
 
-- Why A = 440 Hz (ISO 16, 1975) · The 12-bar blues · relative minors · the
+- Why A = 440 Hz (ISO 16, 1975) · relative minors · the
   circle of fifths in 8 cards · how a song is mixed (a lesson in 8 cards) ·
   why the 1990s snare sounds like that · the Dorian mode.
