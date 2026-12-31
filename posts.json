@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-30T17:17:09+00:00",
+ "updated_at": "2026-12-31T02:23:18+00:00",
  "posts": [
   {
    "slug": "jurassic-park-theme",
@@ -113,25 +113,25 @@
    "slug": "slideshow-devils-interval",
    "song": "The Devil's Interval (music theory lesson)",
    "artist": "Music Theory",
-   "status": "scheduled",
+   "status": "sent",
    "due_at": "2026-12-30T19:15:00.000Z",
-   "sent_at": null,
-   "external_url": null,
+   "sent_at": "2026-12-30T19:16:09.547Z",
+   "external_url": "https://tiktok.com/@notesandwaves/video/7725177800440810765",
    "caption": "The 'devil's interval' was never actually banned by the church. Here's what the tritone really is — in 8 slides. 🎹 #musictheory #musichistory #tritone",
    "video_path": "slideshow/slideshow-devils-interval.mp4",
    "video_sha256": "501dcf55831c9d6551f72b0f1d6d3f662e43ed6f91265eba0999aedebab5af2c"
   },
   {
-   "slug": "nocturne-op9-no2-excerpt-1-64s",
-   "song": "Nocturne Op. 9 No. 2 (excerpt)",
-   "artist": "Frederic Chopin",
+   "slug": "slideshow-twelve-bar-blues",
+   "song": "The Twelve-Bar Blues (music theory lesson)",
+   "artist": "Music Theory",
    "status": "scheduled",
    "due_at": "2026-12-31T20:45:00.000Z",
    "sent_at": null,
    "external_url": null,
-   "caption": "30 seconds of Nocturne Op. 9 No. 2 (excerpt) where the left hand does the talking. 🎹 #piano #musictheory #classicalmusic",
-   "video_path": "variants/nocturne-op9-no2-excerpt-1-64s.mp4",
-   "video_sha256": "cc4fd7b4e7e72c0bacb10921389bbc22f67d7dc12653552f6df5b113104931b6"
+   "caption": "Twelve bars, three chords, one shape that became rock, jazz and soul. A short lesson on the 12-bar blues. 🎹 #blues #musictheory #musichistory",
+   "video_path": "slideshow/slideshow-twelve-bar-blues.mp4",
+   "video_sha256": "5d1fd748f6a0dfda05daf674a3d2f7db5ba0664f9c5f7f4880e2515defb3c971"
   }
  ],
  "candidates": [
@@ -170,18 +170,6 @@
    "status": "posted",
    "video_path": "piano/nocturne-op9-no2.mp4",
    "sha256": "07e3af5cc97b7b6ffdd62d8e22b097434fe82240b6e7d038534a33d10e4e84ae"
-  },
-  {
-   "slug": "nocturne-op9-no2-excerpt-1-64s",
-   "song": "Nocturne Op. 9 No. 2 (excerpt)",
-   "artist": "Frederic Chopin",
-   "category": "classical",
-   "format": "excerpt",
-   "duration_s": 64.0,
-   "rights": "public_domain",
-   "status": "posted",
-   "video_path": "variants/nocturne-op9-no2-excerpt-1-64s.mp4",
-   "sha256": "cc4fd7b4e7e72c0bacb10921389bbc22f67d7dc12653552f6df5b113104931b6"
   },
   {
    "slug": "original-study-1",
@@ -230,6 +218,18 @@
    "status": "posted",
    "video_path": "slideshow/slideshow-four-chords.mp4",
    "sha256": "628706f276e2a12b1d41d7cca9882c4c205d68440073a877e298b10c1a26bd0f"
+  },
+  {
+   "slug": "slideshow-twelve-bar-blues",
+   "song": "The Twelve-Bar Blues (music theory lesson)",
+   "artist": "Music Theory",
+   "category": "theory",
+   "format": "slideshow",
+   "duration_s": 64.0,
+   "rights": "original_writing",
+   "status": "posted",
+   "video_path": "slideshow/slideshow-twelve-bar-blues.mp4",
+   "sha256": "5d1fd748f6a0dfda05daf674a3d2f7db5ba0664f9c5f7f4880e2515defb3c971"
   },
   {
    "slug": "super-mario-bros-theme",
@@ -326,6 +326,18 @@
    "status": "retired",
    "video_path": "piano/merry-go-round-of-life-bottom-up.mp4",
    "sha256": "429423a708a673df5c8e4b9169b19b3fdda576e1f7f57b815a68067db9167ebb"
+  },
+  {
+   "slug": "nocturne-op9-no2-excerpt-1-64s",
+   "song": "Nocturne Op. 9 No. 2 (excerpt)",
+   "artist": "Frederic Chopin",
+   "category": "classical",
+   "format": "excerpt",
+   "duration_s": 64.0,
+   "rights": "public_domain",
+   "status": "retired",
+   "video_path": "variants/nocturne-op9-no2-excerpt-1-64s.mp4",
+   "sha256": "cc4fd7b4e7e72c0bacb10921389bbc22f67d7dc12653552f6df5b113104931b6"
   }
  ]
 }
