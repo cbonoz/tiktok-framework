@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31T02:23:18+00:00",
+ "updated_at": "2027-01-01T17:15:52+00:00",
  "posts": [
   {
    "slug": "jurassic-park-theme",
@@ -125,13 +125,25 @@
    "slug": "slideshow-twelve-bar-blues",
    "song": "The Twelve-Bar Blues (music theory lesson)",
    "artist": "Music Theory",
-   "status": "scheduled",
+   "status": "sent",
    "due_at": "2026-12-31T20:45:00.000Z",
-   "sent_at": null,
-   "external_url": null,
+   "sent_at": "2026-12-31T20:45:51.778Z",
+   "external_url": "https://tiktok.com/@notesandwaves/video/7725571968753323278",
    "caption": "Twelve bars, three chords, one shape that became rock, jazz and soul. A short lesson on the 12-bar blues. 🎹 #blues #musictheory #musichistory",
    "video_path": "slideshow/slideshow-twelve-bar-blues.mp4",
    "video_sha256": "5d1fd748f6a0dfda05daf674a3d2f7db5ba0664f9c5f7f4880e2515defb3c971"
+  },
+  {
+   "slug": "super-mario-bros-theme-excerpt-1-64s",
+   "song": "Super Mario Bros. Theme (excerpt)",
+   "artist": "Koji Kondo",
+   "status": "scheduled",
+   "due_at": "2027-01-02T20:15:00.000Z",
+   "sent_at": null,
+   "external_url": null,
+   "caption": "30 seconds of Super Mario Bros. Theme (excerpt) where the left hand does the talking. 🎹 #piano #musictheory #classicalmusic",
+   "video_path": "variants/super-mario-bros-theme-excerpt-1-64s.mp4",
+   "video_sha256": "7186cfd2198840dcfafe5ca5f9dfc35616ce4f39f753458912a0e8135f539717"
   }
  ],
  "candidates": [
@@ -242,6 +254,18 @@
    "status": "posted",
    "video_path": "piano/super-mario-bros-theme.mp4",
    "sha256": "b09e06f2f628263576a52b427b9a7d43fc7a2874d7112677c777fe733d427f35"
+  },
+  {
+   "slug": "super-mario-bros-theme-excerpt-1-64s",
+   "song": "Super Mario Bros. Theme (excerpt)",
+   "artist": "Koji Kondo",
+   "category": "game",
+   "format": "excerpt",
+   "duration_s": 64.0,
+   "rights": "copyrighted",
+   "status": "posted",
+   "video_path": "variants/super-mario-bros-theme-excerpt-1-64s.mp4",
+   "sha256": "7186cfd2198840dcfafe5ca5f9dfc35616ce4f39f753458912a0e8135f539717"
   },
   {
    "slug": "town-with-an-ocean-view",

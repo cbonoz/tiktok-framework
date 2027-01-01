@@ -16,7 +16,8 @@ Generated from the posting ledger. Check this before making/scheduling a new vid
 | sent | 2026-12-28T17:30:00.000Z | `slideshow-four-chords` | The Four-Chord Loop (songwriting lesson) | C – G – Am – F. Four chords, one loop, and a few hundred hits. A sh... |
 | sent | 2026-12-29T15:45:00.000Z | `merry-go-round-of-life` | Merry-Go-Round of Life | The left hand turns an arpeggio into a carousel. Here is the whole ... |
 | sent | 2026-12-30T19:15:00.000Z | `slideshow-devils-interval` | The Devil's Interval (music theory lesson) | The 'devil's interval' was never actually banned by the church. Her... |
-| scheduled | 2026-12-31T20:45:00.000Z | `slideshow-twelve-bar-blues` | The Twelve-Bar Blues (music theory lesson) | Twelve bars, three chords, one shape that became rock, jazz and sou... |
+| sent | 2026-12-31T20:45:00.000Z | `slideshow-twelve-bar-blues` | The Twelve-Bar Blues (music theory lesson) | Twelve bars, three chords, one shape that became rock, jazz and sou... |
+| scheduled | 2027-01-02T20:15:00.000Z | `super-mario-bros-theme-excerpt-1-64s` | Super Mario Bros. Theme (excerpt) | 30 seconds of Super Mario Bros. Theme (excerpt) where the left hand... |
 
 ## Unused renders (available to post)
 
@@ -34,6 +35,7 @@ Generated from the posting ledger. Check this before making/scheduling a new vid
 - `slideshow-four-chords` — The Four-Chord Loop (songwriting lesson) — posted
 - `slideshow-twelve-bar-blues` — The Twelve-Bar Blues (music theory lesson) — posted
 - `super-mario-bros-theme` — Super Mario Bros. Theme — posted
+- `super-mario-bros-theme-excerpt-1-64s` — Super Mario Bros. Theme (excerpt) — posted
 - `town-with-an-ocean-view` — A Town With an Ocean View — posted
 - `translation-bella-ciao` — Bella Ciao (Italian → English) — posted
 - `clair-de-lune` — Clair de Lune — retired
