@@ -104,15 +104,17 @@ class Flakes:
     """Falling snow / rain.  x, y, size, fall speed and drift are per-particle."""
 
     def __init__(self, rng, n=230, speed=(40, 120), size=(0.9, 3.4), drift=-18,
-                 color=(248, 250, 253), far_color=(206, 214, 226), spread=None):
+                 color=(248, 250, 253), far_color=(206, 214, 226), spread=None, bbox=None):
         self.color = color
         self.far_color = far_color
         self.spread = spread
+        self.bbox = bbox or (0, 0, W, H)
+        bx0, by0, bx1, by1 = self.bbox
         self.p = []
         for _ in range(n):
             z = rng.random() ** 1.5                     # 0 far .. 1 near
             self.p.append(dict(
-                x=rng.uniform(0, W), y=rng.uniform(0, H),
+                x=rng.uniform(bx0, bx1), y=rng.uniform(by0, by1),
                 v=rng.uniform(*speed) * (0.45 + 0.75 * z),
                 s=(size[0] + (size[1] - size[0]) * z) * rng.uniform(0.8, 1.2),
                 vx=rng.uniform(drift * 0.4, drift * 1.4) * (0.4 + 0.8 * z),
@@ -122,9 +124,11 @@ class Flakes:
 
     def draw(self, img, t):
         d = ImageDraw.Draw(img)
+        bx0, by0, bx1, by1 = self.bbox
+        bw, bh = (bx1 - bx0), (by1 - by0)
         for p in self.p:
-            y = (p["y"] + p["v"] * t) % (H + 30) - 15
-            x = (p["x"] + p["vx"] * t + math.sin(t * 0.55 + p["ph"]) * p["amp"]) % (W + 30) - 15
+            y = by0 + ((p["y"] - by0 + p["v"] * t) % bh)
+            x = bx0 + ((p["x"] - bx0 + p["vx"] * t + math.sin(t * 0.55 + p["ph"]) * p["amp"]) % bw)
             if self.spread is not None and y > self.spread:
                 continue
             r = p["s"]
@@ -643,6 +647,12 @@ SCENES = {
 }
 
 # kept here so the build gate can validate concept JSON without importing PIL
+try:  # second-wave, object-first scenes
+    from scenes_extra import EXTRA_SCENES
+    SCENES.update(EXTRA_SCENES)
+except ImportError:  # pragma: no cover
+    pass
+
 SCENE_KEYS = tuple(SCENES.keys())
 
 
@@ -679,25 +689,31 @@ def _fit_font(draw, text, start=66, minimum=34):
     return _font(minimum)
 
 
-def add_text(img, text):
-    """Draw the lowercase line: warm cream with a soft dark lift behind it."""
-    d = ImageDraw.Draw(img)
-    f = _fit_font(d, text)
-    box = d.textbbox((0, 0), text, font=f)
+def make_text_overlay(text):
+    """RGBA overlay: soft dark scrim + the lowercase line (sharp at native size)."""
+    probe = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    f = _fit_font(probe, text)
+    box = probe.textbbox((0, 0), text, font=f)
     w, h = box[2] - box[0], box[3] - box[1]
     x = (W - w) // 2 - box[0]
     y = int(H * TEXT_Y) - h // 2 - box[1]
-    # very soft dark scrim so the line reads on any scene without a visible box
     mask = Image.new("L", (W, H), 0)
     ImageDraw.Draw(mask).rounded_rectangle(
         [x - 46, y - 26, x + w + 46, y + h + 30], radius=70, fill=255)
     mask = mask.filter(ImageFilter.GaussianBlur(70))
-    dark = Image.new("RGB", (W, H), (10, 12, 16))
-    img.paste(Image.blend(img, dark, 0.34), (0, 0), mask)
-    d = ImageDraw.Draw(img)
+    ov = Image.new("RGBA", (W, H), (10, 12, 16, 0))
+    ov.putalpha(mask.point(lambda v: int(v * 0.34)))
+    d = ImageDraw.Draw(ov)
     for dx, dy in ((-2, 3), (2, 3), (0, 4), (0, 6)):
-        d.text((x + dx, y + dy), text, font=f, fill=TEXT_SHADOW)
-    d.text((x, y), text, font=f, fill=TEXT_COLOR)
+        d.text((x + dx, y + dy), text, font=f, fill=TEXT_SHADOW + (255,))
+    d.text((x, y), text, font=f, fill=TEXT_COLOR + (255,))
+    return ov, x, y, w, h
+
+
+def add_text(img, text):
+    """Draw the lowercase line: warm cream with a soft dark lift behind it."""
+    ov, x, y, w, h = make_text_overlay(text)
+    img.paste(ov, (0, 0), ov)
     return x, y, w, h
 
 

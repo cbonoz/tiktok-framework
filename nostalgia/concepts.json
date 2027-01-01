@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "Single-use concept registry for the nostalgia format. A concept is a line + a scene + a mood + a calendar anchor. Once rendered it is marked used and must never be rendered or posted again — on any channel. Add new rows at the bottom; never reuse a line or an id. Run `python3 nostalgia/scripts/build_nostalgia.py --validate` before committing.",
+ "note": "Single-use concept registry for the nostalgia format. A concept is a line + a scene + a mood + a calendar anchor. Once rendered it is marked used and must never be rendered or posted again — on any channel. Add new rows at the bottom; never reuse a line or an id. Run `python3 nostalgia/scripts/build_nostalgia.py --validate` before committing. Second wave (Jan 1 2027): replaced generic month-swap ideas with specific places/objects; duration is 10-24 s (default 14 s).",
  "concepts": [
   {
    "id": "january-here-again",
@@ -8,10 +8,11 @@
    "scene": "snow_pines",
    "mood": "winter",
    "anchor": "01-03",
-   "status": "used",
+   "status": "retired",
    "channel": "notesandwaves",
    "used_slug": "nostalgia-january-here-again",
-   "used_at": "2027-01-01T23:36:38+00:00"
+   "used_at": "2027-01-01T23:36:38+00:00",
+   "retired_reason": "client rejected — generic backdrop; replaced Jan 1 2027"
   },
   {
    "id": "april-street-rain",
@@ -19,7 +20,7 @@
    "scene": "rain_window",
    "mood": "cold",
    "anchor": "04-10",
-   "status": "available",
+   "status": "retired",
    "channel": null,
    "used_slug": null,
    "used_at": null
@@ -30,7 +31,7 @@
    "scene": "summer_dusk",
    "mood": "summer",
    "anchor": "06-15",
-   "status": "available",
+   "status": "retired",
    "channel": null,
    "used_slug": null,
    "used_at": null
@@ -41,7 +42,7 @@
    "scene": "summer_dusk",
    "mood": "summer",
    "anchor": "07-30",
-   "status": "available",
+   "status": "retired",
    "channel": null,
    "used_slug": null,
    "used_at": null
@@ -52,7 +53,7 @@
    "scene": "waves_dusk",
    "mood": "summer",
    "anchor": "08-12",
-   "status": "available",
+   "status": "retired",
    "channel": null,
    "used_slug": null,
    "used_at": null
@@ -63,7 +64,7 @@
    "scene": "fog_road",
    "mood": "summer",
    "anchor": "08-26",
-   "status": "available",
+   "status": "retired",
    "channel": null,
    "used_slug": null,
    "used_at": null
@@ -74,7 +75,7 @@
    "scene": "autumn_road",
    "mood": "autumn",
    "anchor": "09-02",
-   "status": "available",
+   "status": "retired",
    "channel": null,
    "used_slug": null,
    "used_at": null
@@ -85,7 +86,7 @@
    "scene": "autumn_road",
    "mood": "autumn",
    "anchor": "10-12",
-   "status": "available",
+   "status": "retired",
    "channel": null,
    "used_slug": null,
    "used_at": null
@@ -96,7 +97,7 @@
    "scene": "fog_road",
    "mood": "cold",
    "anchor": "10-03",
-   "status": "available",
+   "status": "retired",
    "channel": null,
    "used_slug": null,
    "used_at": null
@@ -107,10 +108,11 @@
    "scene": "streetlight_snow",
    "mood": "cold",
    "anchor": "11-04",
-   "status": "used",
+   "status": "retired",
    "channel": "notesandwaves",
    "used_slug": "nostalgia-dark-at-445",
-   "used_at": "2027-01-01T23:37:02+00:00"
+   "used_at": "2027-01-01T23:37:02+00:00",
+   "retired_reason": "client rejected — generic backdrop; replaced Jan 1 2027"
   },
   {
    "id": "kitchen-light-november",
@@ -118,10 +120,11 @@
    "scene": "kitchen_window",
    "mood": "winter",
    "anchor": "11-17",
-   "status": "used",
+   "status": "retired",
    "channel": "notesandwaves",
    "used_slug": "nostalgia-kitchen-light-november",
-   "used_at": "2027-01-01T23:37:19+00:00"
+   "used_at": "2027-01-01T23:37:19+00:00",
+   "retired_reason": "client rejected — generic backdrop; replaced Jan 1 2027"
   },
   {
    "id": "december-before-you",
@@ -129,7 +132,7 @@
    "scene": "snow_field",
    "mood": "winter",
    "anchor": "12-08",
-   "status": "available",
+   "status": "retired",
    "channel": null,
    "used_slug": null,
    "used_at": null
@@ -140,7 +143,7 @@
    "scene": "christmas_lights",
    "mood": "winter",
    "anchor": "12-18",
-   "status": "available",
+   "status": "retired",
    "channel": null,
    "used_slug": null,
    "used_at": null
@@ -151,7 +154,7 @@
    "scene": "fog_road",
    "mood": "cold",
    "anchor": "12-31",
-   "status": "available",
+   "status": "retired",
    "channel": null,
    "used_slug": null,
    "used_at": null
@@ -162,7 +165,7 @@
    "scene": "snow_field",
    "mood": "winter",
    "anchor": "03-14",
-   "status": "available",
+   "status": "retired",
    "channel": null,
    "used_slug": null,
    "used_at": null
@@ -173,6 +176,174 @@
    "scene": "snow_field",
    "mood": "summer",
    "anchor": "05-01",
+   "status": "retired",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "cd-player-track-7",
+   "line": "the cd player still says track 7",
+   "scene": "car_dash",
+   "mood": "cold",
+   "anchor": "01-08",
+   "seconds": 14,
+   "status": "used",
+   "channel": "notesandwaves",
+   "used_slug": "nostalgia-cd-player-track-7",
+   "used_at": "2027-01-01T23:51:47+00:00"
+  },
+  {
+   "id": "radiator-knocked-twice",
+   "line": "the radiator knocked twice",
+   "scene": "radiator_window",
+   "mood": "winter",
+   "anchor": "01-21",
+   "seconds": 14,
+   "status": "used",
+   "channel": "notesandwaves",
+   "used_slug": "nostalgia-radiator-knocked-twice",
+   "used_at": "2027-01-01T23:51:57+00:00"
+  },
+  {
+   "id": "kitchen-radio",
+   "line": "a small radio in every kitchen",
+   "scene": "kitchen_window",
+   "mood": "winter",
+   "anchor": "01-27",
+   "seconds": 14,
+   "status": "used",
+   "channel": "notesandwaves",
+   "used_slug": "nostalgia-kitchen-radio",
+   "used_at": "2027-01-01T23:52:21+00:00"
+  },
+  {
+   "id": "porch-light-someone-else",
+   "line": "the porch light was on for someone else",
+   "scene": "porch_light",
+   "mood": "winter",
+   "anchor": "02-10",
+   "seconds": 14,
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "last-snow-lunch",
+   "line": "the last snow was gone by lunch",
+   "scene": "snow_pines",
+   "mood": "winter",
+   "anchor": "03-01",
+   "seconds": 14,
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "which-stair-to-step-over",
+   "line": "we knew which stair to step over",
+   "scene": "staircase",
+   "mood": "cold",
+   "anchor": "03-05",
+   "seconds": 14,
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "machine-still-blinking",
+   "line": "the answering machine was still blinking",
+   "scene": "answering_machine",
+   "mood": "cold",
+   "anchor": "04-01",
+   "seconds": 14,
+   "status": "used",
+   "channel": "notesandwaves",
+   "used_slug": "nostalgia-machine-still-blinking",
+   "used_at": "2027-01-01T23:52:09+00:00"
+  },
+  {
+   "id": "bus-window-rain",
+   "line": "we watched the bus from the same window",
+   "scene": "rain_window",
+   "mood": "autumn",
+   "anchor": "04-20",
+   "seconds": 14,
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "dads-same-hammer",
+   "line": "everyone's dad owned the same hammer",
+   "scene": "garage_pegboard",
+   "mood": "autumn",
+   "anchor": "06-20",
+   "seconds": 14,
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "warm-sidewalk-midnight",
+   "line": "the sidewalk was still warm at midnight",
+   "scene": "summer_dusk",
+   "mood": "summer",
+   "anchor": "07-19",
+   "seconds": 14,
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "stayed-until-lights",
+   "line": "we stayed until the lights came on",
+   "scene": "pool_lights",
+   "mood": "summer",
+   "anchor": "08-02",
+   "seconds": 14,
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "streetlight-buzz",
+   "line": "the streetlight buzzed before it came on",
+   "scene": "streetlight_snow",
+   "mood": "cold",
+   "anchor": "11-08",
+   "seconds": 14,
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "leaves-till-thanksgiving",
+   "line": "the leaves stayed on the road till thanksgiving",
+   "scene": "autumn_road",
+   "mood": "autumn",
+   "anchor": "11-24",
+   "seconds": 14,
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "first-snow-quiet-street",
+   "line": "the first snow made the whole street quiet",
+   "scene": "snow_field",
+   "mood": "winter",
+   "anchor": "12-04",
+   "seconds": 14,
    "status": "available",
    "channel": null,
    "used_slug": null,

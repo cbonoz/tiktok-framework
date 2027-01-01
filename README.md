@@ -24,7 +24,7 @@ resolution or re-cut without editing a timeline.
 | `translation/` | Google-Translate-style lyric translation cut (Canvas 2D, 30fps) | Frère Jacques (French → English, public domain) | [`translation/demo-frere-jacques.mp4`](translation/demo-frere-jacques.mp4) |
 | `slideshow/` | 8-slide editorial lesson deck → MP4 (Chrome + ffmpeg, 30fps) | The Devil's Interval — a music-theory lesson | [`slideshow/slideshow-devils-interval.mp4`](slideshow/slideshow-devils-interval.mp4) |
 | `slideshow/` | Same format | The Four-Chord Loop — songwriting lesson | [`slideshow/slideshow-four-chords.mp4`](slideshow/slideshow-four-chords.mp4) |
-| `nostalgia/` | One scene + one lowercase line + ambient piano, 64 s (PIL + ffmpeg, 30 fps) | "and january is here again" | [`nostalgia/nostalgia-january-here-again.mp4`](nostalgia/nostalgia-january-here-again.mp4) |
+| `nostalgia/` | One scene + one lowercase line + ambient piano, 14 s (PIL + ffmpeg, 30 fps) | "the cd player still says track 7" | [`nostalgia/nostalgia-cd-player-track-7.mp4`](nostalgia/nostalgia-cd-player-track-7.mp4) |
 
 Each folder is self-contained with its own `README.md`, note chart, audio
 builder, scene, and headless-Chrome + FFmpeg render pipeline.
@@ -78,7 +78,7 @@ slideshow/                9:16 editorial lesson cards -> MP4 (lesson / theory fo
   scripts/gen_music.py    ElevenLabs Music -> audio/<slug>.mp3 (prompt from lesson JSON)
   audio/<slug>.mp3        generated background track (kept locally, one per lesson)
 nostalgia/               single-scene "one line" videos (64 s, 30 fps)
-  concepts.json           single-use idea ledger (line + scene + mood + anchor)
+  concepts.json           single-use idea ledger (line + scene + mood + anchor; 10–24 s)
   scripts/build_nostalgia.py  concept -> 1080x1920 MP4 (claims the idea)
   scripts/scenes.py       10 procedural scenes + lowercase text overlay
   scripts/audio.py        numpy ambient piano beds
@@ -299,7 +299,7 @@ Mix **formats**, not just songs, so consecutive posts don't look alike:
 | Translation | `translation/` split-screen (original + English line) | global-song / lyric-curiosity format |
 | Slideshow lesson | `slideshow/` lesson JSON → 8 editorial cards → MP4 | teaching — theory / history, saves |
 | Original study | `compose_study.mjs` | experimental, **not in auto-rotation** |
-| Nostalgia | `nostalgia/` concept JSON → 64 s scene + line + piano | mood / memory — single-use ideas |
+| Nostalgia | `nostalgia/` concept JSON → 14 s scene + line + piano | mood / memory — single-use ideas |
 
 The scheduler reads each candidate's `format` tag (derived from the filename:
 `<base>-quiz`, `<base>-explain`, `<base>-keys`, `*-excerpt-*`, `original-*`,
@@ -307,10 +307,11 @@ The scheduler reads each candidate's `format` tag (derived from the filename:
 `nostalgia-*` → `nostalgia`, `seven-nation-army` → `guitar-3d`, else `visualizer`) and prefers a format different from the last post before applying
 category/artist variety.
 
-**Minimum length: 60 seconds.** The scheduler only considers candidates with
-`duration_s >= 60`; `schedule_post.py` refuses any video under 60 s unless
-`--allow-short` is passed; excerpt maker only produces 60 s+ cuts (sources need
-≥66 s). The original 47.8 s Super Mario cut was retired, then **regenerated
+**Minimum length: 60 seconds** for music renders; **nostalgia is the exception**
+(10–24 s, floor 8 s in `auto_post.py` / `schedule_post.py`, `format == 'nostalgia'`).
+The scheduler only considers other candidates with `duration_s >= 60`;
+excerpt maker only produces 60 s+ cuts (sources need ≥66 s) and never cuts a
+nostalgia clip. The original 47.8 s Super Mario cut was retired, then **regenerated
 as the extended 95.6 s two-pass version** with current audio/encode settings
 and re-enabled in rotation; the 30 s jurassic excerpt stays retired.
 

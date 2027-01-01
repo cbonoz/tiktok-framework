@@ -23,7 +23,9 @@ Rules enforced here:
 """
 import argparse
 import json
+import math
 import os
+import random
 import re
 import subprocess
 import sys
@@ -31,19 +33,22 @@ import tempfile
 import time
 from datetime import date, datetime, timezone
 
+from PIL import Image
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)                      # nostalgia/
 REPO = os.path.dirname(ROOT)                      # tiktok-framework/
 sys.path.insert(0, HERE)
 
 from audio import MOODS, write_music            # noqa: E402
-from scenes import SCENE_KEYS, add_text, make_scene  # noqa: E402
+from scenes import SCENE_KEYS, add_text, make_scene, make_text_overlay  # noqa: E402
 
 CONCEPTS = os.path.join(ROOT, "concepts.json")
 OUTDIR = ROOT
 FPS = 30
 W, H = 1080, 1920
-DEFAULT_SECONDS = 64
+DEFAULT_SECONDS = 14
+MIN_SECONDS, MAX_SECONDS = 10, 24
 FFMPEG = "/opt/homebrew/bin/ffmpeg"
 CHANNEL = "notesandwaves"
 SCRIPT = os.path.basename(__file__)
@@ -113,8 +118,9 @@ def validate_concepts(data=None):
                 errs.append(f"{where}: used concept needs used_at")
             if not c.get("channel"):
                 errs.append(f"{where}: used concept needs channel")
-        if c.get("seconds", DEFAULT_SECONDS) < 60:
-            errs.append(f"{where}: seconds must be >= 60 (channel minimum)")
+        secs = c.get("seconds", DEFAULT_SECONDS)
+        if not isinstance(secs, (int, float)) or not (MIN_SECONDS <= secs <= MAX_SECONDS):
+            errs.append(f"{where}: seconds must be {MIN_SECONDS}-{MAX_SECONDS} (nostalgia is a short format)")
     # a used slug must not collide with a different concept
     slugs = [c.get("used_slug") for c in cs if c.get("status") == "used"]
     if len(slugs) != len(set(slugs)):
@@ -168,10 +174,8 @@ def mark_used(cid, slug, path=CONCEPTS):
 
 # ------------------------------------------------------------------ render
 def build_base(concept):
-    rng = __import__("random").Random(f"{concept['id']}|{concept.get('seed', 0)}")
-    scene = make_scene(concept["scene"], rng)
-    add_text(scene.base, concept["line"])
-    return scene
+    rng = random.Random(f"{concept['id']}|{concept.get('seed', 0)}")
+    return make_scene(concept["scene"], rng)
 
 
 def render(concept, outdir=OUTDIR, still=False, still_t=8.0):
@@ -184,6 +188,7 @@ def render(concept, outdir=OUTDIR, still=False, still_t=8.0):
         os.makedirs(os.path.join(outdir, f"preview-{slug}"), exist_ok=True)
         img = scene.base.copy()
         scene.draw(img, still_t)
+        add_text(img, concept["line"])
         dst = os.path.join(outdir, f"preview-{slug}", f"frame-{int(still_t):02d}s.png")
         img.save(dst, quality=95)
         return dst
@@ -201,8 +206,8 @@ def render(concept, outdir=OUTDIR, still=False, still_t=8.0):
         FFMPEG, "-y", "-hide_banner", "-loglevel", "error",
         "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
         "-i", wav,
-        "-vf", f"fade=t=in:st=0:d=1.6,fade=t=out:st={seconds - 2.6}:d=2.6,format=yuv420p",
-        "-af", (f"afade=t=in:st=0:d=1.2,afade=t=out:st={seconds - 3.0}:d=3.0,"
+        "-vf", f"fade=t=in:st=0:d=1.0,fade=t=out:st={seconds - 1.8}:d=1.8,format=yuv420p",
+        "-af", (f"afade=t=in:st=0:d=0.8,afade=t=out:st={seconds - 2.0}:d=2.0,"
                 "loudnorm=I=-16:TP=-1.5:LRA=11"),
         "-c:v", "libx264", "-preset", "medium", "-crf", "19",
         "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
@@ -210,11 +215,24 @@ def render(concept, outdir=OUTDIR, still=False, still_t=8.0):
     ]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     t0 = time.time()
+    # slow push + drift: crop a moving window from a slightly oversized plate,
+    # keeping the text overlay pinned (sharp) above it.
+    K = 1.10
+    big = scene.base.resize((int(W * K), int(H * K)), Image.LANCZOS)
+    overlay, *_ = make_text_overlay(concept["line"])
+    rng = random.Random(f"cam|{cid}")
+    ph1, ph2 = rng.uniform(0, 6.28), rng.uniform(0, 6.28)
     try:
         for i in range(nframes):
             t = i / FPS
-            img = scene.base.copy()
+            zoom = 1.028 + 0.052 * (t / max(seconds, 1))
+            cw, ch = int(W * K / zoom), int(H * K / zoom)
+            mx, my = big.width - cw, big.height - ch
+            ox = int(mx * (0.5 + 0.44 * math.sin(t * 0.24 + ph1)))
+            oy = int(my * (0.5 + 0.44 * math.sin(t * 0.19 + ph2)))
+            img = big.crop((ox, oy, ox + cw, oy + ch)).resize((W, H), Image.BILINEAR)
             scene.draw(img, t)
+            img.paste(overlay, (0, 0), overlay)
             proc.stdin.write(img.tobytes())
         proc.stdin.close()
         rc = proc.wait()
@@ -265,9 +283,11 @@ def main():
             for e in errs:
                 print(" -", e)
             sys.exit(1)
-        n = len(load_concepts()["concepts"])
-        used = sum(1 for c in load_concepts()["concepts"] if c.get("status") == "used")
-        print(f"OK — {n} concepts, {used} used, {n - used} available")
+        cs = load_concepts()["concepts"]
+        used = sum(1 for c in cs if c.get("status") == "used")
+        retired = sum(1 for c in cs if c.get("status") == "retired")
+        avail = sum(1 for c in cs if c.get("status", "available") == "available")
+        print(f"OK — {len(cs)} concepts, {used} used, {retired} retired, {avail} available")
         return
 
     if a.next:

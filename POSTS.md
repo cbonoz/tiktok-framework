@@ -23,9 +23,10 @@ Generated from the posting ledger. Check this before making/scheduling a new vid
 
 | Slug | Song | Length | Rights | File |
 |---|---|---|---|---|
-| `nostalgia-dark-at-445` | it's 4:45 and already dark | 64.0s | original_writing | `nostalgia/nostalgia-dark-at-445.mp4` |
-| `nostalgia-january-here-again` | and january is here again | 64.0s | original_writing | `nostalgia/nostalgia-january-here-again.mp4` |
-| `nostalgia-kitchen-light-november` | the kitchen light at five in november | 64.0s | original_writing | `nostalgia/nostalgia-kitchen-light-november.mp4` |
+| `nostalgia-cd-player-track-7` | the cd player still says track 7 | 14.0s | original_writing | `nostalgia/nostalgia-cd-player-track-7.mp4` |
+| `nostalgia-kitchen-radio` | a small radio in every kitchen | 14.0s | original_writing | `nostalgia/nostalgia-kitchen-radio.mp4` |
+| `nostalgia-machine-still-blinking` | the answering machine was still blinking | 14.0s | original_writing | `nostalgia/nostalgia-machine-still-blinking.mp4` |
+| `nostalgia-radiator-knocked-twice` | the radiator knocked twice | 14.0s | original_writing | `nostalgia/nostalgia-radiator-knocked-twice.mp4` |
 
 ## Posted renders (do not reuse)
 
@@ -50,6 +51,10 @@ Generated from the posting ledger. Check this before making/scheduling a new vid
 
 ## Single-use ideas (do not reuse on any channel)
 
-- `january-here-again` — and january is here again — used (notesandwaves, 2027-01-01T23:36:38+00:00)
-- `dark-at-445` — it's 4:45 and already dark — used (notesandwaves, 2027-01-01T23:37:02+00:00)
-- `kitchen-light-november` — the kitchen light at five in november — used (notesandwaves, 2027-01-01T23:37:19+00:00)
+- `january-here-again` — and january is here again — retired (notesandwaves, 2027-01-01T23:36:38+00:00)
+- `dark-at-445` — it's 4:45 and already dark — retired (notesandwaves, 2027-01-01T23:37:02+00:00)
+- `kitchen-light-november` — the kitchen light at five in november — retired (notesandwaves, 2027-01-01T23:37:19+00:00)
+- `cd-player-track-7` — the cd player still says track 7 — used (notesandwaves, 2027-01-01T23:51:47+00:00)
+- `radiator-knocked-twice` — the radiator knocked twice — used (notesandwaves, 2027-01-01T23:51:57+00:00)
+- `machine-still-blinking` — the answering machine was still blinking — used (notesandwaves, 2027-01-01T23:52:09+00:00)
+- `kitchen-radio` — a small radio in every kitchen — used (notesandwaves, 2027-01-01T23:52:21+00:00)

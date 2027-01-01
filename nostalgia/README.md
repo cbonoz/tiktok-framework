@@ -1,9 +1,14 @@
 # nostalgia/ — one place, one line, one song
 
-A 64-second "you remember this" video: a single painted scene that moves very
-slowly, one lowercase line of text at the centre, and an original ambient piano
-loop.  No cuts, no talking, no call to action.  Built for the moment after a
-year ends, or a season closes.
+A **14-second** "you remember this" video: a single painted scene that drifts
+and pushes in very slowly, one lowercase line of text at the centre, and an
+original ambient piano loop.  No cuts, no talking, no call to action.  Built
+for one specific place — a car radio, a porch light, a radiator, a stair —
+rather than a calendar caption.
+
+Durations are 10–24 s (default 14 s).  This is the one format exempt from the
+60 s floor the music renders follow; `auto_post.py` / `schedule_post.py` allow
+nostalgia candidates from 8 s.
 
 Like the rest of `tiktok-framework`, everything is generated from code —
 no stock footage, no samples, no API.
@@ -18,7 +23,8 @@ no stock footage, no samples, no API.
   "line": "and january is here again",
   "scene": "snow_pines",
   "mood": "winter",
-  "anchor": "01-03",
+  "anchor": "01-08",
+  "seconds": 14,
   "status": "available",
   "channel": null,
   "used_slug": null,
@@ -31,6 +37,7 @@ no stock footage, no samples, no API.
 - `scene` → one of the procedural scenes in `scripts/scenes.py`
 - `mood` → one of the ambient beds in `scripts/audio.py` (`winter`, `autumn`, `summer`, `cold`)
 - `anchor` → the calendar day the post belongs to (`MM-DD`); `--next` picks by soonest anchor
+- `seconds` → 10–24 (default 14) — a nostalgia clip is short on purpose
 - `status` → `available` | `used` | `retired`
 
 **One concept = one video = one post.**  When `build_nostalgia.py` renders a
@@ -99,10 +106,27 @@ cannot leak into the calendar.
 | `kitchen_window` | one warm window in a dark house in the snow | |
 | `christmas_lights` | roofline strung with warm bulbs, twinkling | |
 | `fog_road` | fog drifting across a road at first light | |
+| `car_dash` | inside a car at night: rain on the glass, green radio says TRACK 7 | |
+| `porch_light` | a porch light, door and snow-covered steps | |
+| `radiator_window` | radiator under a snowy window, mug on the sill, bed corner | |
+| `staircase` | looking up a staircase; one worn step, light from a landing window | |
+| `garage_pegboard` | a pegboard of tools over a workbench, hammer in the middle | |
+| `pool_lights` | an outdoor pool at dusk, lane rope, underwater lights | |
+| `answering_machine` | a landline table in the hall, a red "2" blinking | |
 
-All scenes are drawn at 2x and downsampled once; per-frame work is only
-particles / glows over the painted base.  The text is drawn with a soft dark
-scrim so it stays legible on every scene.
+All scenes are drawn at 2x and downsampled once; per-frame work is particles,
+glows and a slow camera push over the painted plate.  The text overlay is
+composited at native sharpness every frame (never zoomed), with a soft dark
+scrim so it reads on every scene.
+
+**Writing the line** (the difference between a mood post and a lazy one):
+- Name a thing, not a month. "the cd player still says track 7" not "and
+  January is here again".
+- Lowercase, 5–11 words, one concrete object + one small action or unwanted
+  persistence ("still", "was", "had").
+- It should feel like something a specific person remembers, not a greeting
+  card. No explanation, no hashtags in the line, no second sentence.
+- Retired ideas are retired: do not reword one to get it past the validator.
 
 ## Adding a concept
 
@@ -116,6 +140,7 @@ hashtags, no "you" telling the viewer how to feel — just the place and time.
 
 ## Quality bar
 
-- Duration ≥ 60 s (the channel's scheduler minimum). Default 64 s.
+- Duration 10–24 s (default 14 s) — the exception to the 60 s floor for music renders.
 - 1080x1920, 30 fps, CRF 19, AAC 192 kbps 48 kHz, −16 LUFS.
 - Every concept once; every render one post; never an excerpt of a nostalgia clip.
+- Scene must be a place, not a wallpaper: one recognisable object that the line names or implies.
