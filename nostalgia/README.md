@@ -1,0 +1,121 @@
+# nostalgia/ — one place, one line, one song
+
+A 64-second "you remember this" video: a single painted scene that moves very
+slowly, one lowercase line of text at the centre, and an original ambient piano
+loop.  No cuts, no talking, no call to action.  Built for the moment after a
+year ends, or a season closes.
+
+Like the rest of `tiktok-framework`, everything is generated from code —
+no stock footage, no samples, no API.
+
+## The concept registry is the whole idea
+
+`concepts.json` is a **single-use idea ledger**.  Each concept is one row:
+
+```json
+{
+  "id": "january-here-again",
+  "line": "and january is here again",
+  "scene": "snow_pines",
+  "mood": "winter",
+  "anchor": "01-03",
+  "status": "available",
+  "channel": null,
+  "used_slug": null,
+  "used_at": null
+}
+```
+
+- `id` → the output slug: `nostalgia-<id>.mp4`
+- `line` → the only on-screen text (lowercase, ≤ 62 chars)
+- `scene` → one of the procedural scenes in `scripts/scenes.py`
+- `mood` → one of the ambient beds in `scripts/audio.py` (`winter`, `autumn`, `summer`, `cold`)
+- `anchor` → the calendar day the post belongs to (`MM-DD`); `--next` picks by soonest anchor
+- `status` → `available` | `used` | `retired`
+
+**One concept = one video = one post.**  When `build_nostalgia.py` renders a
+concept it immediately marks it `used` with the channel, slug and timestamp.
+There is no way to render a used concept again, and the validator rejects any
+new row whose normalised line duplicates an existing one.  The idea ledger is
+shared by every channel — if it was used here, it is spent everywhere.
+
+The notesandwaves posting ledger mirrors the same facts (`ideas` table, plus a
+`Single-use ideas` section in `POSTS.md` / `posts.json`), and
+`scripts/check_post.py <line|id|slug>` exits 1 on a used idea.  Nostalgia
+excerpts are blocked in `make_excerpt.py`; you never cut a second video out of a
+single-use one.
+
+## Files
+
+```
+nostalgia/
+  README.md
+  concepts.json             single-use concept ledger (the source of truth)
+  scripts/
+    build_nostalgia.py      CLI + renderer + claim/validate logic
+    scenes.py               10 procedural scenes + lowercase text overlay
+    audio.py                numpy ambient piano beds (four moods)
+  nostalgia-<id>.mp4        rendered videos (become candidates on posts_db.py scan)
+  preview-nostalgia-<id>/   QA stills (gitignored)
+```
+
+## Commands
+
+```bash
+cd ~/.hermes/workspaces/tiktok-framework
+
+python3 nostalgia/scripts/build_nostalgia.py --validate        # schema + duplicate-line gate
+python3 nostalgia/scripts/build_nostalgia.py --list            # what's available / used
+python3 nostalgia/scripts/build_nostalgia.py --next            # render next by calendar anchor
+python3 nostalgia/scripts/build_nostalgia.py --concept <id>    # render a specific concept
+python3 nostalgia/scripts/build_nostalgia.py --concept <id> --still --at 8   # QA PNG, no claim
+```
+
+Needs a Python with **Pillow + numpy** (on this Mac: `/usr/bin/python3`).  A
+full 64 s render is 1080x1920, 30 fps, H.264 + AAC, about 10 MB; expect 15–20 s.  After rendering:
+
+```bash
+cd ~/.hermes/workspaces/notesandwaves
+python3 posts_db.py scan          # registers nostalgia-<id> as a candidate (format=nostalgia)
+python3 posts_db.py candidates
+```
+
+The daily `auto_post.py` rotation treats `format=nostalgia` like any other
+candidate and prefers it when the last post was a different format.  It refuses
+to schedule a nostalgia render that has no `ideas` row, so an unclaimed render
+cannot leak into the calendar.
+
+## Scenes
+
+| key | picture | notes |
+|---|---|---|
+| `snow_pines` | looking up through snow-loaded pine boughs at an overcast sky | the reference shot; snow falls past the text |
+| `snow_field` | snowfield, fence posts, far tree line | |
+| `streetlight_snow` | a single sodium lamp over an empty road at night | snow catches the light |
+| `rain_window` | rain running down a window, blurred street lights behind | |
+| `autumn_road` | tree-lined road at dusk, leaves crossing the frame | |
+| `summer_dusk` | blue dusk, tree line, drifting fireflies | |
+| `waves_dusk` | sea at dusk with a slow shimmer | |
+| `kitchen_window` | one warm window in a dark house in the snow | |
+| `christmas_lights` | roofline strung with warm bulbs, twinkling | |
+| `fog_road` | fog drifting across a road at first light | |
+
+All scenes are drawn at 2x and downsampled once; per-frame work is only
+particles / glows over the painted base.  The text is drawn with a soft dark
+scrim so it stays legible on every scene.
+
+## Adding a concept
+
+1. Append a row to `concepts.json` with a **new** `id` and a **new** line (never
+   reword an existing one — the validator checks the normalised line).
+2. Run `--validate`.
+3. Render with `--next` / `--concept`; `scan` in notesandwaves; done.
+
+Rules of thumb for a line: lower-case fragment, 4–10 words, no explanation, no
+hashtags, no "you" telling the viewer how to feel — just the place and time.
+
+## Quality bar
+
+- Duration ≥ 60 s (the channel's scheduler minimum). Default 64 s.
+- 1080x1920, 30 fps, CRF 19, AAC 192 kbps 48 kHz, −16 LUFS.
+- Every concept once; every render one post; never an excerpt of a nostalgia clip.

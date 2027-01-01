@@ -24,6 +24,7 @@ resolution or re-cut without editing a timeline.
 | `translation/` | Google-Translate-style lyric translation cut (Canvas 2D, 30fps) | Frère Jacques (French → English, public domain) | [`translation/demo-frere-jacques.mp4`](translation/demo-frere-jacques.mp4) |
 | `slideshow/` | 8-slide editorial lesson deck → MP4 (Chrome + ffmpeg, 30fps) | The Devil's Interval — a music-theory lesson | [`slideshow/slideshow-devils-interval.mp4`](slideshow/slideshow-devils-interval.mp4) |
 | `slideshow/` | Same format | The Four-Chord Loop — songwriting lesson | [`slideshow/slideshow-four-chords.mp4`](slideshow/slideshow-four-chords.mp4) |
+| `nostalgia/` | One scene + one lowercase line + ambient piano, 64 s (PIL + ffmpeg, 30 fps) | "and january is here again" | [`nostalgia/nostalgia-january-here-again.mp4`](nostalgia/nostalgia-january-here-again.mp4) |
 
 Each folder is self-contained with its own `README.md`, note chart, audio
 builder, scene, and headless-Chrome + FFmpeg render pipeline.
@@ -76,6 +77,12 @@ slideshow/                9:16 editorial lesson cards -> MP4 (lesson / theory fo
   scripts/build_slideshow.py  lesson JSON -> Chrome PNGs -> ffmpeg MP4 (+ ElevenLabs music or synth bed)
   scripts/gen_music.py    ElevenLabs Music -> audio/<slug>.mp3 (prompt from lesson JSON)
   audio/<slug>.mp3        generated background track (kept locally, one per lesson)
+nostalgia/               single-scene "one line" videos (64 s, 30 fps)
+  concepts.json           single-use idea ledger (line + scene + mood + anchor)
+  scripts/build_nostalgia.py  concept -> 1080x1920 MP4 (claims the idea)
+  scripts/scenes.py       10 procedural scenes + lowercase text overlay
+  scripts/audio.py        numpy ambient piano beds
+  README.md               concept schema, dedupe rules, commands
 docs/demo.gif             preview clip
 POSTS.md, posts.json      posting ledger (see below)
 scripts/check_post.py     ledger lookup helper
@@ -292,11 +299,12 @@ Mix **formats**, not just songs, so consecutive posts don't look alike:
 | Translation | `translation/` split-screen (original + English line) | global-song / lyric-curiosity format |
 | Slideshow lesson | `slideshow/` lesson JSON → 8 editorial cards → MP4 | teaching — theory / history, saves |
 | Original study | `compose_study.mjs` | experimental, **not in auto-rotation** |
+| Nostalgia | `nostalgia/` concept JSON → 64 s scene + line + piano | mood / memory — single-use ideas |
 
 The scheduler reads each candidate's `format` tag (derived from the filename:
 `<base>-quiz`, `<base>-explain`, `<base>-keys`, `*-excerpt-*`, `original-*`,
 `translation-*` → `translation`, `slideshow-*` → `slideshow`,
-`seven-nation-army` → `guitar-3d`, else `visualizer`) and prefers a format different from the last post before applying
+`nostalgia-*` → `nostalgia`, `seven-nation-army` → `guitar-3d`, else `visualizer`) and prefers a format different from the last post before applying
 category/artist variety.
 
 **Minimum length: 60 seconds.** The scheduler only considers candidates with
@@ -327,7 +335,9 @@ never posted twice.
 - [`POSTS.md`](POSTS.md) — human-readable: posted/scheduled table, unused
   renders (with rights flag), posted renders.
 - [`posts.json`](posts.json) — machine-readable copy (slug, song, artist,
-  category, status, due/sent time, caption, video path, sha256).
+  category, status, due/sent time, caption, video path, sha256), plus the
+  `ideas` array: single-use concept ideas already spent (never reuse one on
+  any channel — `scripts/check_post.py <line|id>` exits 1 on a used idea).
 - `python3 scripts/check_post.py <slug|song|keyword>` — exits `1` if the
   song/slug is already posted or scheduled; otherwise says whether an unused
   render exists.

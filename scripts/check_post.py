@@ -16,6 +16,14 @@ if hits:
     for p in hits:
         print(" ", p["status"], p.get("due_at") or p.get("sent_at"), p["slug"], "-", (p.get("caption") or "")[:70])
     sys.exit(1)
+ideas = data.get("ideas", [])
+ihits = [i for i in ideas if q in (i.get("concept_key") or "").lower()
+         or q in (i.get("line") or "").lower() or q == (i.get("slug") or "").lower()]
+if ihits:
+    print("IDEA ALREADY USED (single-use — do not reuse on any channel):")
+    for i in ihits:
+        print(" ", i.get("status"), i.get("used_at"), i.get("concept_key"), "-", (i.get("line") or "")[:70], "|", i.get("slug") or "")
+    sys.exit(1)
 avail = [c for c in data["candidates"]
          if c["status"] == "unused" and (q in c["slug"].lower() or q in (c["song"] or "").lower())]
 if avail:

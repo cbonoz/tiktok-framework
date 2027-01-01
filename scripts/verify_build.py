@@ -171,6 +171,57 @@ def check_slideshow_smoke():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def nostalgia_py():
+    """A Python that can import PIL + numpy (the render needs them)."""
+    for cand in (sys.executable, "/usr/bin/python3", "/opt/homebrew/bin/python3"):
+        try:
+            r = subprocess.run([cand, "-c", "import PIL, numpy"], capture_output=True, timeout=30)
+            if r.returncode == 0:
+                return cand
+        except Exception:
+            continue
+    return sys.executable
+
+
+def check_nostalgia():
+    script = os.path.join(ROOT, "nostalgia", "scripts", "build_nostalgia.py")
+    if not os.path.exists(script):
+        fail("nostalgia build script missing")
+        return
+    r = subprocess.run([nostalgia_py(), script, "--validate"], capture_output=True, text=True)
+    if r.returncode != 0:
+        fail("nostalgia concepts: " + ((r.stdout or r.stderr).strip()[:300]))
+        return
+    ok("nostalgia concepts (%s)" % (r.stdout.strip().replace("OK — ", "")))
+
+
+def check_nostalgia_smoke():
+    script = os.path.join(ROOT, "nostalgia", "scripts", "build_nostalgia.py")
+    concepts_file = os.path.join(ROOT, "nostalgia", "concepts.json")
+    if not (os.path.exists(script) and os.path.exists(concepts_file)):
+        fail("nostalgia smoke: files missing")
+        return
+    try:
+        cs = json.load(open(concepts_file, encoding="utf-8"))["concepts"]
+        pick = next((c for c in cs if c.get("status", "available") == "available"), cs[0])
+    except Exception as e:
+        fail("nostalgia smoke: %s" % e)
+        return
+    tmp = tempfile.mkdtemp(prefix="verify-nostalgia-")
+    try:
+        r = subprocess.run([nostalgia_py(), script, "--concept", pick["id"], "--still",
+                            "--at", "4", "--out", tmp], capture_output=True, text=True, timeout=180)
+        png = os.path.join(tmp, "preview-nostalgia-%s" % pick["id"], "frame-04s.png")
+        if r.returncode == 0 and os.path.exists(png):
+            ok("nostalgia still render (%s, %s)" % (pick["id"], pick["scene"]))
+        else:
+            fail("nostalgia still render (%s): %s" % (pick["id"], (r.stderr or r.stdout).strip()[-200:]))
+    except Exception as e:
+        fail("nostalgia smoke error: %s" % str(e)[:200])
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def check_check_post():
     p = os.path.join(ROOT, "scripts", "check_post.py")
     if not os.path.exists(p):
@@ -189,6 +240,8 @@ def main():
     check_json()
     check_lessons()
     check_slideshow_smoke()
+    check_nostalgia()
+    check_nostalgia_smoke()
     check_check_post()
     print("\n%d passed, %d failed" % (len(passes), len(failures)))
     sys.exit(1 if failures else 0)

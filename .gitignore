@@ -32,3 +32,8 @@ translation/demo/concat.txt
 # slideshow working folders
 slideshow/preview-*/
 slideshow/frames-*/
+
+# nostalgia working folders
+nostalgia/preview-*/
+nostalgia/.locks/
+nostalgia/scripts/__pycache__/

@@ -1,0 +1,182 @@
+{
+ "version": 1,
+ "note": "Single-use concept registry for the nostalgia format. A concept is a line + a scene + a mood + a calendar anchor. Once rendered it is marked used and must never be rendered or posted again — on any channel. Add new rows at the bottom; never reuse a line or an id. Run `python3 nostalgia/scripts/build_nostalgia.py --validate` before committing.",
+ "concepts": [
+  {
+   "id": "january-here-again",
+   "line": "and january is here again",
+   "scene": "snow_pines",
+   "mood": "winter",
+   "anchor": "01-03",
+   "status": "used",
+   "channel": "notesandwaves",
+   "used_slug": "nostalgia-january-here-again",
+   "used_at": "2027-01-01T23:36:38+00:00"
+  },
+  {
+   "id": "april-street-rain",
+   "line": "it's april and the whole street smells like rain",
+   "scene": "rain_window",
+   "mood": "cold",
+   "anchor": "04-10",
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "june-screen-door",
+   "line": "the screen door and the whole of june",
+   "scene": "summer_dusk",
+   "mood": "summer",
+   "anchor": "06-15",
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "last-light-july",
+   "line": "the last light of july",
+   "scene": "summer_dusk",
+   "mood": "summer",
+   "anchor": "07-30",
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "august-come-back",
+   "line": "every august i mean to come back",
+   "scene": "waves_dusk",
+   "mood": "summer",
+   "anchor": "08-12",
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "last-week-august",
+   "line": "the last week of august",
+   "scene": "fog_road",
+   "mood": "summer",
+   "anchor": "08-26",
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "first-day-school",
+   "line": "nothing smells like the first day of school",
+   "scene": "autumn_road",
+   "mood": "autumn",
+   "anchor": "09-02",
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "october-road",
+   "line": "the road home in october",
+   "scene": "autumn_road",
+   "mood": "autumn",
+   "anchor": "10-12",
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "first-cold-morning",
+   "line": "the first cold morning",
+   "scene": "fog_road",
+   "mood": "cold",
+   "anchor": "10-03",
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "dark-at-445",
+   "line": "it's 4:45 and already dark",
+   "scene": "streetlight_snow",
+   "mood": "cold",
+   "anchor": "11-04",
+   "status": "used",
+   "channel": "notesandwaves",
+   "used_slug": "nostalgia-dark-at-445",
+   "used_at": "2027-01-01T23:37:02+00:00"
+  },
+  {
+   "id": "kitchen-light-november",
+   "line": "the kitchen light at five in november",
+   "scene": "kitchen_window",
+   "mood": "winter",
+   "anchor": "11-17",
+   "status": "used",
+   "channel": "notesandwaves",
+   "used_slug": "nostalgia-kitchen-light-november",
+   "used_at": "2027-01-01T23:37:19+00:00"
+  },
+  {
+   "id": "december-before-you",
+   "line": "this was december before you were born",
+   "scene": "snow_field",
+   "mood": "winter",
+   "anchor": "12-08",
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "same-lights-december",
+   "line": "the same lights on the same house every december",
+   "scene": "christmas_lights",
+   "mood": "winter",
+   "anchor": "12-18",
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "and-then-2019",
+   "line": "and then it was 2019",
+   "scene": "fog_road",
+   "mood": "cold",
+   "anchor": "12-31",
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "snow-still-march",
+   "line": "the snow that was still there in march",
+   "scene": "snow_field",
+   "mood": "winter",
+   "anchor": "03-14",
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "spring-fence",
+   "line": "the whole fence turned green overnight",
+   "scene": "snow_field",
+   "mood": "summer",
+   "anchor": "05-01",
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  }
+ ]
+}

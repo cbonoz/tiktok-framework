@@ -23,6 +23,9 @@ Generated from the posting ledger. Check this before making/scheduling a new vid
 
 | Slug | Song | Length | Rights | File |
 |---|---|---|---|---|
+| `nostalgia-dark-at-445` | it's 4:45 and already dark | 64.0s | original_writing | `nostalgia/nostalgia-dark-at-445.mp4` |
+| `nostalgia-january-here-again` | and january is here again | 64.0s | original_writing | `nostalgia/nostalgia-january-here-again.mp4` |
+| `nostalgia-kitchen-light-november` | the kitchen light at five in november | 64.0s | original_writing | `nostalgia/nostalgia-kitchen-light-november.mp4` |
 
 ## Posted renders (do not reuse)
 
@@ -44,3 +47,9 @@ Generated from the posting ledger. Check this before making/scheduling a new vid
 - `jurassic-park-theme-excerpt-1-30s` — Theme from Jurassic Park (excerpt) — retired
 - `merry-go-round-of-life-bottom-up` — Merry-Go-Round of Life (bottom-up render) — retired
 - `nocturne-op9-no2-excerpt-1-64s` — Nocturne Op. 9 No. 2 (excerpt) — retired
+
+## Single-use ideas (do not reuse on any channel)
+
+- `january-here-again` — and january is here again — used (notesandwaves, 2027-01-01T23:36:38+00:00)
+- `dark-at-445` — it's 4:45 and already dark — used (notesandwaves, 2027-01-01T23:37:02+00:00)
+- `kitchen-light-november` — the kitchen light at five in november — used (notesandwaves, 2027-01-01T23:37:19+00:00)
