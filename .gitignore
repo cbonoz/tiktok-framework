@@ -37,3 +37,6 @@ slideshow/frames-*/
 nostalgia/preview-*/
 nostalgia/.locks/
 nostalgia/scripts/__pycache__/
+
+# cached footage sources (re-downloadable from footage.json)
+nostalgia/footage_cache/

@@ -235,14 +235,14 @@
   {
    "id": "last-snow-lunch",
    "line": "the last snow was gone by lunch",
-   "scene": "snow_pines",
    "mood": "winter",
    "anchor": "03-01",
    "seconds": 14,
    "status": "available",
    "channel": null,
    "used_slug": null,
-   "used_at": null
+   "used_at": null,
+   "footage": "snow-hockenheim"
   },
   {
    "id": "which-stair-to-step-over",
@@ -387,7 +387,6 @@
   {
    "id": "wish-march",
    "line": "i hope march is kind to us",
-   "scene": "snow_field",
    "mood": "cold",
    "texture": "wind",
    "anchor": "03-01",
@@ -397,12 +396,12 @@
    "status": "available",
    "channel": null,
    "used_slug": null,
-   "used_at": null
+   "used_at": null,
+   "footage": "mountains-rasuwa"
   },
   {
    "id": "wish-april",
    "line": "i hope april is kind to us",
-   "scene": "rain_window",
    "mood": "cold",
    "texture": "rain",
    "anchor": "04-01",
@@ -412,12 +411,12 @@
    "status": "available",
    "channel": null,
    "used_slug": null,
-   "used_at": null
+   "used_at": null,
+   "footage": "rain-drops-japan"
   },
   {
    "id": "wish-may",
    "line": "i hope may is kind to us",
-   "scene": "summer_dusk",
    "mood": "summer",
    "texture": "wind",
    "anchor": "05-01",
@@ -427,12 +426,12 @@
    "status": "available",
    "channel": null,
    "used_slug": null,
-   "used_at": null
+   "used_at": null,
+   "footage": "river-coloma"
   },
   {
    "id": "wish-june",
    "line": "i hope june is kind to us",
-   "scene": "pool_lights",
    "mood": "summer",
    "texture": "cicadas",
    "anchor": "06-01",
@@ -442,12 +441,12 @@
    "status": "available",
    "channel": null,
    "used_slug": null,
-   "used_at": null
+   "used_at": null,
+   "footage": "karkloof-falls"
   },
   {
    "id": "wish-july",
    "line": "i hope july is kind to us",
-   "scene": "waves_dusk",
    "mood": "summer",
    "texture": "cicadas",
    "anchor": "07-01",
@@ -457,12 +456,12 @@
    "status": "available",
    "channel": null,
    "used_slug": null,
-   "used_at": null
+   "used_at": null,
+   "footage": "sunset-toba"
   },
   {
    "id": "wish-august",
    "line": "i hope august is kind to us",
-   "scene": "summer_dusk",
    "mood": "summer",
    "texture": "cicadas",
    "anchor": "08-01",
@@ -472,7 +471,8 @@
    "status": "available",
    "channel": null,
    "used_slug": null,
-   "used_at": null
+   "used_at": null,
+   "footage": "ocean-laekjavik"
   },
   {
    "id": "wish-september",
@@ -522,7 +522,6 @@
   {
    "id": "wish-december",
    "line": "i hope december is kind to us",
-   "scene": "christmas_lights",
    "mood": "winter",
    "texture": "snow",
    "anchor": "12-01",
@@ -532,7 +531,8 @@
    "status": "available",
    "channel": null,
    "used_slug": null,
-   "used_at": null
+   "used_at": null,
+   "footage": "kegon-falls-winter"
   },
   {
    "id": "last-slow-week-summer",
@@ -593,6 +593,36 @@
    "channel": null,
    "used_slug": null,
    "used_at": null
+  },
+  {
+   "id": "mountains-kept-snow",
+   "line": "the mountains kept the snow all week",
+   "footage": "mountains-rasuwa",
+   "mood": "winter",
+   "texture": "wind",
+   "anchor": "01-09",
+   "seconds": 14,
+   "series": "footage",
+   "arc": "winter-2027",
+   "status": "used",
+   "channel": "notesandwaves",
+   "used_slug": "nostalgia-mountains-kept-snow",
+   "used_at": "2027-01-02T00:35:48+00:00"
+  },
+  {
+   "id": "lake-kept-light",
+   "line": "the lake kept the last of the light",
+   "footage": "sunset-toba",
+   "mood": "cold",
+   "texture": "wind",
+   "anchor": "01-15",
+   "seconds": 14,
+   "series": "footage",
+   "arc": "winter-2027",
+   "status": "used",
+   "channel": "notesandwaves",
+   "used_slug": "nostalgia-lake-kept-light",
+   "used_at": "2027-01-02T00:36:46+00:00"
   }
  ]
 }

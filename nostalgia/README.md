@@ -66,6 +66,9 @@ nostalgia/
     film.py                 warm filmic grade: curves, soft saturation, bloom, grain
     audio.py                felt-piano + pad + reverb + tape wow + textures
     series.py               series planner (monthly_wish, last_days, prompt lanes)
+    footage.py              fetch / cache / inspect real nature footage (Wikimedia Commons)
+  footage.json              curated CC0 / CC BY nature clips (license + author + page)
+  footage_cache/            downloaded sources + manifest.json (gitignored, ~46 MB)
   nostalgia-<id>.mp4        rendered videos (become candidates on posts_db.py scan)
   preview-nostalgia-<id>/   QA stills (gitignored)
 ```
@@ -118,6 +121,7 @@ cannot leak into the calendar.
 | `kitchen_window` | one warm window in a dark house in the snow | |
 | `christmas_lights` | roofline strung with warm bulbs, twinkling | |
 | `fog_road` | fog drifting across a road at first light | |
+| *footage* | real Commons clip (see footage.json) | `"footage": "<id>"` instead of `"scene"` |
 | `car_dash` | inside a car at night: rain on the glass, green radio says TRACK 7 | |
 | `porch_light` | a porch light, door and snow-covered steps | |
 | `radiator_window` | radiator under a snowy window, mug on the sill, bed corner | |
@@ -153,6 +157,42 @@ scrim so it reads on every scene.
   (8 chords/mood), convolution reverb, gentle tape wow and ~6.2 kHz roll-off
   for the "slowed" feel.  Optional `texture` field layers a quiet seasonal bed:
   `rain`, `wind`, `cicadas`, `snow`, `road`, `tape` (mixed at 0.16 of music RMS).
+
+## Real footage (CC0 / CC BY)
+
+A concept can use a real nature clip instead of a painted scene:
+
+```json
+{
+  "id": "mountains-kept-snow",
+  "line": "the mountains kept the snow all week",
+  "footage": "mountains-rasuwa",
+  "mood": "winter", "texture": "wind", "anchor": "01-09", "seconds": 14
+}
+```
+
+- `footage.json` is the curated registry: 8 clips from Wikimedia Commons, all
+  **CC0 / Public domain / CC BY** (no BY-SA), recorded with title, author,
+  license, page URL, source URL and tags.  Mostly vertical 1080x1920 sources.
+- `scripts/footage.py --fetch all|id…` downloads each file once into
+  `footage_cache/` (gitignored), with a hard **15 MB per-file cap**; the
+  manifest records sha256, bytes, duration, resolution and fps.  `--list`
+  shows what is cached, `--size` the disk use.  Nothing is fetched again once
+  cached; renders refuse to download more than the cap.
+- Rendering (`render_footage` in build_nostalgia.py) is one ffmpeg pass:
+  loop/trim → slow to fill 14 s when the source is short (auto speed, min
+  0.25x) → scale/crop 1080x1920 → film grade (`curves` fade + highlight
+  compression, saturation 0.82, slight blur, color balance, grain, vignette)
+  → fade → overlay the text PNG → ambient bed → H.264 CRF 21 / maxrate 5M.
+  Output ~7–10 MB for 14 s, ~22 s render.
+- **Attribution:** for CC BY clips `auto_post.py` appends
+  `Footage: <author> (<license>).` to the caption when it schedules the post.
+  CC0 clips need none.  The clip's credit and page URL are also in the mp4
+  comment metadata.
+- Sourcing rule: Commons metadata API only for candidates; check the contact
+  sheet / frame before keeping a clip; delete rejects from the cache and
+  registry.  Prefer vertical 1080x1920 over horizontal 1080p (horizontal needs
+  a 1.78x crop-upscale).
 
 ## Series planner
 

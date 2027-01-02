@@ -43,9 +43,11 @@ sys.path.insert(0, HERE)
 
 from audio import MOODS, TEXTURES, write_music   # noqa: E402
 from film import FilmLook                         # noqa: E402
+import footage as FT                               # noqa: E402
 from scenes import SCENE_KEYS, add_text, make_scene, make_text_overlay  # noqa: E402
 
 CONCEPTS = os.path.join(ROOT, "concepts.json")
+FOOTAGE_JSON = os.path.join(ROOT, "footage.json")
 OUTDIR = ROOT
 FPS = 30
 W, H = 1080, 1920
@@ -59,6 +61,14 @@ SCRIPT = os.path.basename(__file__)
 # ------------------------------------------------------------------ registry
 def norm(s):
     return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
+
+
+def _footage_ids():
+    try:
+        with open(FOOTAGE_JSON, encoding="utf-8") as f:
+            return {c["id"] for c in json.load(f).get("clips", [])}
+    except Exception:
+        return set()
 
 
 def load_concepts(path=CONCEPTS):
@@ -102,7 +112,11 @@ def validate_concepts(data=None):
             errs.append(f"{where}: duplicate idea — same line as {lines[n]}")
         else:
             lines[n] = cid
-        if c.get("scene") not in SCENE_KEYS:
+        if c.get("footage"):
+            fid = c["footage"] if isinstance(c["footage"], str) else (c["footage"] or {}).get("id")
+            if fid not in _footage_ids():
+                errs.append(f"{where}: unknown footage id {fid!r}")
+        elif c.get("scene") not in SCENE_KEYS:
             errs.append(f"{where}: unknown scene {c.get('scene')!r}")
         mood = c.get("mood", "winter")
         if mood not in MOODS:
@@ -180,7 +194,115 @@ def build_base(concept):
     return make_scene(concept["scene"], rng)
 
 
+def _footage_pick(concept):
+    f = concept.get("footage")
+    if isinstance(f, str):
+        return f, {}
+    return (f or {}).get("id"), dict(f or {})
+
+
+def render_footage(concept, outdir=OUTDIR, still=False, still_t=8.0, force=False):
+    """Render a concept whose plate is real CC footage instead of a painted scene."""
+    cid = concept["id"]
+    slug = f"nostalgia-{cid}"
+    seconds = int(concept.get("seconds", DEFAULT_SECONDS))
+    fid, opts = _footage_pick(concept)
+    clips = {c["id"]: c for c in FT.load_footage().get("clips", [])}
+    if fid not in clips:
+        raise SystemExit(f"unknown footage id: {fid}")
+    clip = clips[fid]
+    path = FT.clip_path(clip)
+    if not os.path.exists(path):
+        print("footage not cached — fetching", fid)
+        FT.cmd_fetch([fid], float(FT.load_footage().get("max_download_mb", 15)))
+    info = FT.probe(path)
+    dur = float(info.get("duration") or 0)
+    if dur <= 0:
+        raise SystemExit(f"cannot probe footage {path}: {info}")
+    speed = float(opts.get("speed") or 0)
+    start = float(opts["start"]) if "start" in opts else -1.0
+    if not speed:
+        speed = 1.0 if dur >= seconds + 0.4 else max(0.25, round((dur - 0.25) / seconds, 3))
+    need = seconds * speed
+    if start < 0:
+        start = round(min(dur - need - 0.2, dur * 0.25), 2) if dur > need + 0.6 else 0.0
+    start = max(0.0, start)
+
+    if still:
+        os.makedirs(os.path.join(outdir, f"preview-{slug}"), exist_ok=True)
+        ss = start + max(0.0, min(need - 0.1, still_t * speed))
+        dst = os.path.join(outdir, f"preview-{slug}", f"frame-{int(still_t):02d}s.png")
+        vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},"
+              "curves=master='0/0.055 0.5/0.51 1/0.95',"
+              "eq=saturation=0.82:contrast=0.97:brightness=0.015:gamma=1.02,"
+              "gblur=sigma=0.35,colorbalance=rs=-0.02:bs=0.03:rh=0.03:bh=-0.02")
+        r = subprocess.run([FFMPEG, "-y", "-hide_banner", "-loglevel", "error", "-ss", f"{ss:.2f}",
+                            "-i", path, "-frames:v", "1", "-vf", vf, dst], capture_output=True, text=True)
+        if r.returncode != 0:
+            raise SystemExit("ffmpeg still failed: " + (r.stderr or "")[-300:])
+        img = Image.open(dst).convert("RGB")
+        add_text(img, concept["line"])
+        img.save(dst)
+        return dst
+
+    out = os.path.join(outdir, f"{slug}.mp4")
+    if os.path.exists(out):
+        if not force:
+            raise SystemExit(f"refusing to overwrite existing render: {out}")
+        os.remove(out)
+
+    work = tempfile.mkdtemp(prefix=f"nostalgia-{cid}-")
+    wav = os.path.join(work, "bed.wav")
+    write_music(wav, concept.get("mood", "winter"), seconds,
+                seed=zlib.crc32(cid.encode()) & 0x7fffffff,
+                texture=concept.get("texture"), reverb=0.44)
+    ov_path = os.path.join(work, "text.png")
+    ov, *_ = make_text_overlay(concept["line"])
+    ov.save(ov_path)
+
+    vf = (
+        f"[0:v]trim=start={start:.3f}:duration={need:.3f},setpts=(PTS-STARTPTS)/{speed:.4f},fps=30,"
+        f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},"
+        "curves=master='0/0.055 0.5/0.51 1/0.95',"
+        "eq=saturation=0.82:contrast=0.97:brightness=0.015:gamma=1.02,"
+        "gblur=sigma=0.35,colorbalance=rs=-0.02:bs=0.03:rh=0.03:bh=-0.02,"
+        "noise=alls=4:allf=t+u,vignette=angle=PI/4.6,"
+        f"fade=t=in:st=0:d=1.0,fade=t=out:st={seconds - 1.8:.1f}:d=1.8[v0];"
+        "[1:v]format=rgba[txt];[v0][txt]overlay=0:0:format=auto,format=yuv420p[v]"
+    )
+    meta = (f"Footage: {clip.get('title', '')} by {clip.get('author', '')} "
+            f"({clip.get('license', '')}) {clip.get('page', '')}")
+    cmd = [FFMPEG, "-y", "-hide_banner", "-loglevel", "error",
+           "-stream_loop", "-1", "-i", path,
+           "-loop", "1", "-framerate", "30", "-i", ov_path,
+           "-i", wav,
+           "-filter_complex", vf, "-map", "[v]", "-map", "2:a",
+           "-af", (f"afade=t=in:st=0:d=0.8,afade=t=out:st={seconds - 2.0:.1f}:d=2.0,"
+                   "loudnorm=I=-16:TP=-1.5:LRA=11"),
+           "-c:v", "libx264", "-preset", "medium", "-crf", "21",
+           "-maxrate", "5M", "-bufsize", "10M",
+           "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+           "-t", str(seconds), "-shortest", "-movflags", "+faststart",
+           "-metadata", "comment=" + meta, out]
+    t0 = time.time()
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        for fn in os.listdir(work):
+            os.unlink(os.path.join(work, fn))
+        os.rmdir(work)
+    except OSError:
+        pass
+    if r.returncode != 0:
+        raise SystemExit("ffmpeg footage failed: " + (r.stderr or "")[-400:])
+    print(f"rendered {out}  {seconds}s  {W}x{H}@{FPS}  {os.path.getsize(out) / 1e6:.1f} MB  "
+          f"in {time.time() - t0:.0f}s  [footage {fid} {info.get('width')}x{info.get('height')} "
+          f"speed={speed} start={start}]")
+    return out
+
+
 def render(concept, outdir=OUTDIR, still=False, still_t=8.0, force=False):
+    if concept.get("footage"):
+        return render_footage(concept, outdir=outdir, still=still, still_t=still_t, force=force)
     cid = concept["id"]
     slug = f"nostalgia-{cid}"
     seconds = int(concept.get("seconds", DEFAULT_SECONDS))

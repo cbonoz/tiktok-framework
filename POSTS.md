@@ -25,7 +25,9 @@ Generated from the posting ledger. Check this before making/scheduling a new vid
 |---|---|---|---|---|
 | `nostalgia-cd-player-track-7` | the cd player still says track 7 | 14.0s | original_writing | `nostalgia/nostalgia-cd-player-track-7.mp4` |
 | `nostalgia-kitchen-radio` | a small radio in every kitchen | 14.0s | original_writing | `nostalgia/nostalgia-kitchen-radio.mp4` |
+| `nostalgia-lake-kept-light` | the lake kept the last of the light | 14.0s | original_writing | `nostalgia/nostalgia-lake-kept-light.mp4` |
 | `nostalgia-machine-still-blinking` | the answering machine was still blinking | 14.0s | original_writing | `nostalgia/nostalgia-machine-still-blinking.mp4` |
+| `nostalgia-mountains-kept-snow` | the mountains kept the snow all week | 14.0s | original_writing | `nostalgia/nostalgia-mountains-kept-snow.mp4` |
 | `nostalgia-radiator-knocked-twice` | the radiator knocked twice | 14.0s | original_writing | `nostalgia/nostalgia-radiator-knocked-twice.mp4` |
 | `nostalgia-wish-january` | i hope january is kind to us | 14.0s | original_writing | `nostalgia/nostalgia-wish-january.mp4` |
 
@@ -60,3 +62,5 @@ Generated from the posting ledger. Check this before making/scheduling a new vid
 - `machine-still-blinking` — the answering machine was still blinking — used (notesandwaves, 2027-01-01T23:52:09+00:00)
 - `kitchen-radio` — a small radio in every kitchen — used (notesandwaves, 2027-01-01T23:52:21+00:00)
 - `wish-january` — i hope january is kind to us — used (notesandwaves, 2027-01-01T23:59:09+00:00)
+- `mountains-kept-snow` — the mountains kept the snow all week — used (notesandwaves, 2027-01-02T00:35:48+00:00)
+- `lake-kept-light` — the lake kept the last of the light — used (notesandwaves, 2027-01-02T00:36:46+00:00)

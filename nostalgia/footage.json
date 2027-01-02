@@ -1,0 +1,143 @@
+{
+ "version": 1,
+ "note": "CC0 / CC BY nature footage from Wikimedia Commons (vertical where possible). Source files are cached in nostalgia/footage_cache/ which is gitignored; this manifest records license + author + page for credits. Attribution must appear in the video description for CC BY clips.",
+ "clips": [
+  {
+   "id": "snow-hockenheim",
+   "title": "20160223Hockenheim3.ogv",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File%3A20160223Hockenheim3.ogv",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/20160223Hockenheim3.ogv",
+   "license": "CC0",
+   "author": "AnRo0002",
+   "bytes": 2394392,
+   "tags": [
+    "snow",
+    "winter",
+    "falling"
+   ],
+   "width": null,
+   "height": null
+  },
+  {
+   "id": "kegon-falls-winter",
+   "title": "Kegon Falls in winter, 2025-1-28.webm",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Kegon_Falls_in_winter,_2025-1-28.webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Kegon_Falls_in_winter%2C_2025-1-28.webm",
+   "license": "CC0",
+   "author": "ILoveHirasawaYui",
+   "bytes": 12200000,
+   "tags": [
+    "waterfall",
+    "winter",
+    "snow"
+   ],
+   "width": 1080,
+   "height": 1920
+  },
+  {
+   "id": "mountains-rasuwa",
+   "title": "Snow-capped Himalayan mountains Rasuwa.webm",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Snow-capped_Himalayan_mountains_Rasuwa.webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Snow-capped_Himalayan_mountains_Rasuwa.webm",
+   "license": "CC BY 4.0",
+   "author": "Pustam.EGR",
+   "bytes": 10100000,
+   "tags": [
+    "mountains",
+    "snow",
+    "winter"
+   ],
+   "width": 1080,
+   "height": 1920
+  },
+  {
+   "id": "sunset-toba",
+   "title": "Sunset in Lake Toba.webm",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Sunset_in_Lake_Toba.webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Sunset_in_Lake_Toba.webm",
+   "license": "CC BY 4.0",
+   "author": "Nafisathallah",
+   "bytes": 7700000,
+   "tags": [
+    "sunset",
+    "lake",
+    "dusk"
+   ],
+   "width": 1080,
+   "height": 1920
+  },
+  {
+   "id": "rain-drops-japan",
+   "title": "Rain drops - Japan -2016 July 20.webm",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File%3ARain_drops_-_Japan_-2016_July_20.webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Rain_drops_-_Japan_-2016_July_20.webm",
+   "license": "CC BY 4.0",
+   "author": "Nesnad",
+   "bytes": 6547811,
+   "tags": [
+    "rain",
+    "water",
+    "macro"
+   ],
+   "width": null,
+   "height": null
+  },
+  {
+   "id": "ocean-laekjavik",
+   "title": "Ocean waves at Lækjavik beach, Iceland.webm",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File%3AOcean_waves_at_L%C3%A6kjavik_beach,_Iceland.webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Ocean_waves_at_L%C3%A6kjavik_beach%2C_Iceland.webm",
+   "license": "CC BY 3.0",
+   "author": "Alexander Grebenkov",
+   "bytes": 2206099,
+   "tags": [
+    "sea",
+    "waves",
+    "winter"
+   ],
+   "width": null,
+   "height": null
+  },
+  {
+   "id": "river-coloma",
+   "title": "American River at Coloma - Sarah Stierch - Aug 2019.ogv",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File%3AAmerican_River_at_Coloma_-_Sarah_Stierch_-_Aug_2019.ogv",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/American_River_at_Coloma_-_Sarah_Stierch_-_Aug_2019.ogv",
+   "license": "CC BY 4.0",
+   "author": "Missvain",
+   "bytes": 3381497,
+   "tags": [
+    "river",
+    "summer",
+    "forest"
+   ],
+   "width": null,
+   "height": null
+  },
+  {
+   "id": "karkloof-falls",
+   "title": "Karkloof Falls (53460015297).webm",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File%3AKarkloof_Falls_(53460015297).webm",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Karkloof_Falls_%2853460015297%29.webm",
+   "license": "CC BY 2.0",
+   "author": "flowcomm (Flickr)",
+   "bytes": 3462506,
+   "width": 1920,
+   "height": 1080,
+   "tags": [
+    "waterfall",
+    "summer",
+    "green"
+   ]
+  }
+ ],
+ "max_download_mb": 15
+}

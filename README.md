@@ -84,6 +84,8 @@ nostalgia/               single-scene "one line" videos (64 s, 30 fps)
   scripts/audio.py        felt piano + pad + reverb + tape wow + textures
   scripts/film.py         warm filmic grade / bloom / grain
   scripts/series.py       series planner (monthly wishes, last days)
+  scripts/footage.py      fetch/cache CC0/CC BY nature clips (footage.json; cache gitignored)
+  footage.json            curated real-footage registry (license + author + page)
   README.md               concept schema, dedupe rules, commands
 docs/demo.gif             preview clip
 POSTS.md, posts.json      posting ledger (see below)
