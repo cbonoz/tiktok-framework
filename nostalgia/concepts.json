@@ -227,10 +227,11 @@
    "mood": "winter",
    "anchor": "02-10",
    "seconds": 14,
-   "status": "available",
+   "status": "retired",
    "channel": null,
    "used_slug": null,
-   "used_at": null
+   "used_at": null,
+   "retired_reason": "quote logic v2: not relatable / personified"
   },
   {
    "id": "last-snow-lunch",
@@ -238,11 +239,12 @@
    "mood": "winter",
    "anchor": "03-01",
    "seconds": 14,
-   "status": "available",
+   "status": "retired",
    "channel": null,
    "used_slug": null,
    "used_at": null,
-   "footage": "snow-hockenheim"
+   "footage": "snow-hockenheim",
+   "retired_reason": "quote logic v2: not relatable / personified"
   },
   {
    "id": "which-stair-to-step-over",
@@ -276,10 +278,11 @@
    "mood": "autumn",
    "anchor": "04-20",
    "seconds": 14,
-   "status": "available",
+   "status": "retired",
    "channel": null,
    "used_slug": null,
-   "used_at": null
+   "used_at": null,
+   "retired_reason": "quote logic v2: not relatable / personified"
   },
   {
    "id": "dads-same-hammer",
@@ -288,14 +291,15 @@
    "mood": "autumn",
    "anchor": "06-20",
    "seconds": 14,
-   "status": "available",
+   "status": "retired",
    "channel": null,
    "used_slug": null,
-   "used_at": null
+   "used_at": null,
+   "retired_reason": "quote logic v2: not relatable / personified"
   },
   {
    "id": "warm-sidewalk-midnight",
-   "line": "the sidewalk was still warm at midnight",
+   "line": "the sidewalk was still warm under your feet at midnight",
    "scene": "summer_dusk",
    "mood": "summer",
    "anchor": "07-19",
@@ -319,7 +323,7 @@
   },
   {
    "id": "streetlight-buzz",
-   "line": "the streetlight buzzed before it came on",
+   "line": "you knew the streetlight was on when it buzzed",
    "scene": "streetlight_snow",
    "mood": "cold",
    "anchor": "11-08",
@@ -336,10 +340,11 @@
    "mood": "autumn",
    "anchor": "11-24",
    "seconds": 14,
-   "status": "available",
+   "status": "retired",
    "channel": null,
    "used_slug": null,
-   "used_at": null
+   "used_at": null,
+   "retired_reason": "quote logic v2: not relatable / personified"
   },
   {
    "id": "first-snow-quiet-street",
@@ -348,10 +353,11 @@
    "mood": "winter",
    "anchor": "12-04",
    "seconds": 14,
-   "status": "available",
+   "status": "retired",
    "channel": null,
    "used_slug": null,
-   "used_at": null
+   "used_at": null,
+   "retired_reason": "quote logic v2: not relatable / personified"
   },
   {
    "id": "wish-january",
@@ -536,7 +542,7 @@
   },
   {
    "id": "last-slow-week-summer",
-   "line": "the last slow week of summer",
+   "line": "the last slow week before school started",
    "scene": "waves_dusk",
    "mood": "summer",
    "texture": "cicadas",
@@ -559,10 +565,11 @@
    "seconds": 14,
    "series": "last_days",
    "arc": "last-days-2027",
-   "status": "available",
+   "status": "retired",
    "channel": null,
    "used_slug": null,
-   "used_at": null
+   "used_at": null,
+   "retired_reason": "quote logic v2: not relatable / personified"
   },
   {
    "id": "last-quiet-week-before-winter",
@@ -574,10 +581,11 @@
    "seconds": 14,
    "series": "last_days",
    "arc": "last-days-2027",
-   "status": "available",
+   "status": "retired",
    "channel": null,
    "used_slug": null,
-   "used_at": null
+   "used_at": null,
+   "retired_reason": "quote logic v2: not relatable / personified"
   },
   {
    "id": "december-ran-out-first",
@@ -589,10 +597,11 @@
    "seconds": 14,
    "series": "last_days",
    "arc": "last-days-2027",
-   "status": "available",
+   "status": "retired",
    "channel": null,
    "used_slug": null,
-   "used_at": null
+   "used_at": null,
+   "retired_reason": "quote logic v2: not relatable / personified"
   },
   {
    "id": "mountains-kept-snow",
@@ -604,10 +613,11 @@
    "seconds": 14,
    "series": "footage",
    "arc": "winter-2027",
-   "status": "used",
+   "status": "retired",
    "channel": "notesandwaves",
    "used_slug": "nostalgia-mountains-kept-snow",
-   "used_at": "2027-01-02T00:35:48+00:00"
+   "used_at": "2027-01-02T00:35:48+00:00",
+   "retired_reason": "quote logic v2: not relatable / personified"
   },
   {
    "id": "lake-kept-light",
@@ -619,10 +629,158 @@
    "seconds": 14,
    "series": "footage",
    "arc": "winter-2027",
-   "status": "used",
+   "status": "retired",
    "channel": "notesandwaves",
    "used_slug": "nostalgia-lake-kept-light",
-   "used_at": "2027-01-02T00:36:46+00:00"
+   "used_at": "2027-01-02T00:36:46+00:00",
+   "retired_reason": "quote logic v2: not relatable / personified"
+  },
+  {
+   "id": "porch-light-home",
+   "line": "the porch light was still on when you got home",
+   "scene": "porch_light",
+   "mood": "winter",
+   "texture": null,
+   "anchor": "02-10",
+   "seconds": 14,
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "garage-sawdust",
+   "line": "the garage always smelled like sawdust and gas",
+   "scene": "garage_pegboard",
+   "mood": "autumn",
+   "texture": "wind",
+   "anchor": "06-20",
+   "seconds": 14,
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "bus-windows-fogged",
+   "line": "the school bus windows always fogged up before you got home",
+   "scene": "rain_window",
+   "mood": "autumn",
+   "texture": "rain",
+   "anchor": "04-20",
+   "seconds": 14,
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "snow-went-soft",
+   "line": "you knew it was over when the snow turned to slush",
+   "footage": "snow-hockenheim",
+   "mood": "winter",
+   "texture": "wind",
+   "anchor": "03-01",
+   "seconds": 14,
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "leaves-under-bike",
+   "line": "you could hear the leaves under your bike tires",
+   "scene": "autumn_road",
+   "mood": "autumn",
+   "texture": "wind",
+   "anchor": "11-24",
+   "seconds": 14,
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "knew-it-had-snowed",
+   "line": "you knew it had snowed before you even opened the curtains",
+   "scene": "snow_field",
+   "mood": "winter",
+   "texture": "snow",
+   "anchor": "12-04",
+   "seconds": 14,
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "felt-autumn-that-night",
+   "line": "you could feel autumn in the air that night",
+   "scene": "autumn_road",
+   "mood": "autumn",
+   "texture": "wind",
+   "anchor": "09-12",
+   "seconds": 14,
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "evenings-went-quiet",
+   "line": "you knew winter was close when the evenings went quiet",
+   "scene": "fog_road",
+   "mood": "cold",
+   "texture": "wind",
+   "anchor": "11-16",
+   "seconds": 14,
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "december-to-last",
+   "line": "you always wanted the last week of december to last",
+   "scene": "snow_field",
+   "mood": "winter",
+   "texture": "snow",
+   "anchor": "12-30",
+   "seconds": 14,
+   "status": "available",
+   "channel": null,
+   "used_slug": null,
+   "used_at": null
+  },
+  {
+   "id": "mountains-turned-white",
+   "line": "you knew it was winter when the mountains turned white",
+   "footage": "mountains-rasuwa",
+   "mood": "winter",
+   "texture": "wind",
+   "anchor": "01-09",
+   "seconds": 14,
+   "series": "footage",
+   "arc": "winter-2027",
+   "status": "used",
+   "channel": "notesandwaves",
+   "used_slug": "nostalgia-mountains-turned-white",
+   "used_at": "2027-01-02T01:39:09+00:00"
+  },
+  {
+   "id": "lake-smell-drive-home",
+   "line": "the car smelled like the lake all the way home",
+   "footage": "sunset-toba",
+   "mood": "cold",
+   "texture": "wind",
+   "anchor": "01-15",
+   "seconds": 14,
+   "series": "footage",
+   "arc": "winter-2027",
+   "status": "used",
+   "channel": "notesandwaves",
+   "used_slug": "nostalgia-lake-smell-drive-home",
+   "used_at": "2027-01-02T01:39:34+00:00"
   }
  ]
 }

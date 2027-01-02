@@ -66,6 +66,7 @@ nostalgia/
     film.py                 warm filmic grade: curves, soft saturation, bloom, grain
     audio.py                felt-piano + pad + reverb + tape wow + textures
     series.py               series planner (monthly_wish, last_days, prompt lanes)
+    quotes.py               quote logic: rubric, line lint, draft ideas
     footage.py              fetch / cache / inspect real nature footage (Wikimedia Commons)
   footage.json              curated CC0 / CC BY nature clips (license + author + page)
   footage_cache/            downloaded sources + manifest.json (gitignored, ~46 MB)
@@ -135,77 +136,34 @@ glows and a slow camera push over the painted plate.  The text overlay is
 composited at native sharpness every frame (never zoomed), with a soft dark
 scrim so it reads on every scene.
 
-**Writing the line** (the difference between a mood post and a lazy one):
-- Name a thing, not a month. "the cd player still says track 7" not "and
-  January is here again".
-- Lowercase, 5–11 words, one concrete object + one small action or unwanted
-  persistence ("still", "was", "had").
-- It should feel like something a specific person remembers, not a greeting
-  card. No explanation, no hashtags in the line, no second sentence.
-- Retired ideas are retired: do not reword one to get it past the validator.
+**Quote logic v2** — a nostalgia line is a memory the viewer already owns,
+not a small poem about the scenery:
 
-## Look and sound (v3)
+> SHARED ANCHOR + HUMAN MOVE + SMALL ACHE, in plain words.
 
-- **Plate finish** (`scenes._plate_look`): every painted plate gets soft focus
-  toward the edges, low-frequency mottling and fine grain, so flat fills stop
-  reading as vector shapes.
-- **Filmic grade** (`film.py`): faded blacks, warm highlights / cool shadows,
-  −9% saturation, static highlight bloom on the plate, and coarse animated
-  grain per frame.  Text is overlaid after the grade so it stays clean cream.
-- **Audio** (`audio.py`): felt-piano strings (additive with inharmonic partials,
-  beating detune, soft hammer tick) over a low pad, two-beat chord progression
-  (8 chords/mood), convolution reverb, gentle tape wow and ~6.2 kHz roll-off
-  for the "slowed" feel.  Optional `texture` field layers a quiet seasonal bed:
-  `rain`, `wind`, `cicadas`, `snow`, `road`, `tape` (mixed at 0.16 of music RMS).
+1. **Shared anchor** — porch light, school bus window, kitchen radio, the cd
+   player in the car, the streetlight buzzing on, garage smell, radiator knock.
+2. **Human move** — addressed to "you / we / everyone", or it names what you
+   sensed or knew. The picture already shows the place; the line names the
+   memory. Not an observation *about* the picture.
+3. **Small ache** — safe, free, bored, growing up, almost over. Point at it,
+   never explain it.
+4. **Plain words** — 4–12 lowercase words, no final punctuation, no hashtags.
 
-## Real footage (CC0 / CC BY)
+Banned: landscape personification ("the lake kept the last of the light",
+"the mountains kept the snow all week"), describing the image, trying-too-hard
+twists ("december ran out before we did"), private poetry.
 
-A concept can use a real nature clip instead of a painted scene:
+Good: "the cd player still says track 7" · "you knew the streetlight was on
+when it buzzed" · "the school bus windows always fogged up before you got
+home" · "you knew it had snowed before you even opened the curtains" ·
+"i hope january is kind to us".
 
-```json
-{
-  "id": "mountains-kept-snow",
-  "line": "the mountains kept the snow all week",
-  "footage": "mountains-rasuwa",
-  "mood": "winter", "texture": "wind", "anchor": "01-09", "seconds": 14
-}
-```
-
-- `footage.json` is the curated registry: 8 clips from Wikimedia Commons, all
-  **CC0 / Public domain / CC BY** (no BY-SA), recorded with title, author,
-  license, page URL, source URL and tags.  Mostly vertical 1080x1920 sources.
-- `scripts/footage.py --fetch all|id…` downloads each file once into
-  `footage_cache/` (gitignored), with a hard **15 MB per-file cap**; the
-  manifest records sha256, bytes, duration, resolution and fps.  `--list`
-  shows what is cached, `--size` the disk use.  Nothing is fetched again once
-  cached; renders refuse to download more than the cap.
-- Rendering (`render_footage` in build_nostalgia.py) is one ffmpeg pass:
-  loop/trim → slow to fill 14 s when the source is short (auto speed, min
-  0.25x) → scale/crop 1080x1920 → film grade (`curves` fade + highlight
-  compression, saturation 0.82, slight blur, color balance, grain, vignette)
-  → fade → overlay the text PNG → ambient bed → H.264 CRF 21 / maxrate 5M.
-  Output ~7–10 MB for 14 s, ~22 s render.
-- **Attribution:** for CC BY clips `auto_post.py` appends
-  `Footage: <author> (<license>).` to the caption when it schedules the post.
-  CC0 clips need none.  The clip's credit and page URL are also in the mp4
-  comment metadata.
-- Sourcing rule: Commons metadata API only for candidates; check the contact
-  sheet / frame before keeping a clip; delete rejects from the cache and
-  registry.  Prefer vertical 1080x1920 over horizontal 1080p (horizontal needs
-  a 1.78x crop-upscale).
-
-## Series planner
-
-`series.py` turns reference-account lanes into unique concept rows:
-
-- `monthly_wish` — 12 × "i hope <month> is kind to us", anchored to the 1st
-  (Jan 2), each with its own scene/mood/texture.
-- `last_days` — the last days of a season (4 rows, Aug–Dec).
-- `--list` also shows lanes that need a new scene or a specific memory before
-  they are worth adding: before_memory, core_memory, era, mini_arc, soundscape.
-
-Generated rows carry `series` and `arc` fields and are deduped against the
-whole registry exactly like hand-written ones.
+`scripts/quotes.py` encodes the rule: `--rubric` prints it, `--review` lints
+all available lines, `--check "<line>"` lints a draft, `--ideas --season
+winter` drafts candidate lines from memory stems.  `build_nostalgia.py
+--validate` now prints any lint warnings to stderr; `--review` must show
+0 flagged before adding lines.
 
 ## Adding a concept
 

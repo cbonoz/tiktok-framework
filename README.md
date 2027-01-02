@@ -85,6 +85,7 @@ nostalgia/               single-scene "one line" videos (64 s, 30 fps)
   scripts/film.py         warm filmic grade / bloom / grain
   scripts/series.py       series planner (monthly wishes, last days)
   scripts/footage.py      fetch/cache CC0/CC BY nature clips (footage.json; cache gitignored)
+  scripts/quotes.py       quote logic v2: rubric + line lint + draft ideas
   footage.json            curated real-footage registry (license + author + page)
   README.md               concept schema, dedupe rules, commands
 docs/demo.gif             preview clip

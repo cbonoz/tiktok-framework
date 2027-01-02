@@ -421,6 +421,16 @@ def main():
         retired = sum(1 for c in cs if c.get("status") == "retired")
         avail = sum(1 for c in cs if c.get("status", "available") == "available")
         print(f"OK — {len(cs)} concepts, {used} used, {retired} retired, {avail} available")
+        try:
+            import quotes as Q
+            for c in cs:
+                if c.get("status", "available") == "available":
+                    probs = Q.lint(c.get("line", ""))
+                    if probs:
+                        print(f"WARN quote {c['id']}: {c.get('line')!r} — {'; '.join(probs)}",
+                              file=sys.stderr)
+        except Exception:
+            pass
         return
 
     if a.revise:
