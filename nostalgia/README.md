@@ -59,9 +59,13 @@ nostalgia/
   README.md
   concepts.json             single-use concept ledger (the source of truth)
   scripts/
-    build_nostalgia.py      CLI + renderer + claim/validate logic
-    scenes.py               10 procedural scenes + lowercase text overlay
-    audio.py                numpy ambient piano beds (four moods)
+    build_nostalgia.py      CLI + renderer + claim/validate logic (--revise for unpublished renders)
+    scenes.py               10 procedural scenes + lowercase text overlay + plate finish
+    scenes_extra.py         7 place-first scenes (car_dash, porch_light, radiator_window,
+                            staircase, garage_pegboard, pool_lights, answering_machine)
+    film.py                 warm filmic grade: curves, soft saturation, bloom, grain
+    audio.py                felt-piano + pad + reverb + tape wow + textures
+    series.py               series planner (monthly_wish, last_days, prompt lanes)
   nostalgia-<id>.mp4        rendered videos (become candidates on posts_db.py scan)
   preview-nostalgia-<id>/   QA stills (gitignored)
 ```
@@ -76,10 +80,18 @@ python3 nostalgia/scripts/build_nostalgia.py --list            # what's availabl
 python3 nostalgia/scripts/build_nostalgia.py --next            # render next by calendar anchor
 python3 nostalgia/scripts/build_nostalgia.py --concept <id>    # render a specific concept
 python3 nostalgia/scripts/build_nostalgia.py --concept <id> --still --at 8   # QA PNG, no claim
+python3 nostalgia/scripts/build_nostalgia.py --revise <id>    # re-render a used but UNPOSTED idea in place
+python3 nostalgia/scripts/series.py --list                    # series generators + open lanes
+python3 nostalgia/scripts/series.py --plan monthly_wish       # dry-run a series
+python3 nostalgia/scripts/series.py --add monthly_wish        # add unique rows to concepts.json
 ```
 
+`--revise` only works while the slug is not in `posts.json` as posted/scheduled;
+once it has been published, the only way forward is a new idea.
+
 Needs a Python with **Pillow + numpy** (on this Mac: `/usr/bin/python3`).  A
-full 64 s render is 1080x1920, 30 fps, H.264 + AAC, about 10 MB; expect 15–20 s.  After rendering:
+14 s render is 1080x1920, 30 fps, H.264 + AAC (CRF 22, maxrate 5M), about
+2–4 MB; expect ~20 s.  After rendering:
 
 ```bash
 cd ~/.hermes/workspaces/notesandwaves
@@ -128,6 +140,33 @@ scrim so it reads on every scene.
   card. No explanation, no hashtags in the line, no second sentence.
 - Retired ideas are retired: do not reword one to get it past the validator.
 
+## Look and sound (v3)
+
+- **Plate finish** (`scenes._plate_look`): every painted plate gets soft focus
+  toward the edges, low-frequency mottling and fine grain, so flat fills stop
+  reading as vector shapes.
+- **Filmic grade** (`film.py`): faded blacks, warm highlights / cool shadows,
+  −9% saturation, static highlight bloom on the plate, and coarse animated
+  grain per frame.  Text is overlaid after the grade so it stays clean cream.
+- **Audio** (`audio.py`): felt-piano strings (additive with inharmonic partials,
+  beating detune, soft hammer tick) over a low pad, two-beat chord progression
+  (8 chords/mood), convolution reverb, gentle tape wow and ~6.2 kHz roll-off
+  for the "slowed" feel.  Optional `texture` field layers a quiet seasonal bed:
+  `rain`, `wind`, `cicadas`, `snow`, `road`, `tape` (mixed at 0.16 of music RMS).
+
+## Series planner
+
+`series.py` turns reference-account lanes into unique concept rows:
+
+- `monthly_wish` — 12 × "i hope <month> is kind to us", anchored to the 1st
+  (Jan 2), each with its own scene/mood/texture.
+- `last_days` — the last days of a season (4 rows, Aug–Dec).
+- `--list` also shows lanes that need a new scene or a specific memory before
+  they are worth adding: before_memory, core_memory, era, mini_arc, soundscape.
+
+Generated rows carry `series` and `arc` fields and are deduped against the
+whole registry exactly like hand-written ones.
+
 ## Adding a concept
 
 1. Append a row to `concepts.json` with a **new** `id` and a **new** line (never
@@ -141,6 +180,6 @@ hashtags, no "you" telling the viewer how to feel — just the place and time.
 ## Quality bar
 
 - Duration 10–24 s (default 14 s) — the exception to the 60 s floor for music renders.
-- 1080x1920, 30 fps, CRF 19, AAC 192 kbps 48 kHz, −16 LUFS.
+- 1080x1920, 30 fps, CRF 22 / maxrate 5M, AAC 192 kbps 48 kHz, −16 LUFS.
 - Every concept once; every render one post; never an excerpt of a nostalgia clip.
 - Scene must be a place, not a wallpaper: one recognisable object that the line names or implies.

@@ -27,6 +27,7 @@ Generated from the posting ledger. Check this before making/scheduling a new vid
 | `nostalgia-kitchen-radio` | a small radio in every kitchen | 14.0s | original_writing | `nostalgia/nostalgia-kitchen-radio.mp4` |
 | `nostalgia-machine-still-blinking` | the answering machine was still blinking | 14.0s | original_writing | `nostalgia/nostalgia-machine-still-blinking.mp4` |
 | `nostalgia-radiator-knocked-twice` | the radiator knocked twice | 14.0s | original_writing | `nostalgia/nostalgia-radiator-knocked-twice.mp4` |
+| `nostalgia-wish-january` | i hope january is kind to us | 14.0s | original_writing | `nostalgia/nostalgia-wish-january.mp4` |
 
 ## Posted renders (do not reuse)
 
@@ -58,3 +59,4 @@ Generated from the posting ledger. Check this before making/scheduling a new vid
 - `radiator-knocked-twice` — the radiator knocked twice — used (notesandwaves, 2027-01-01T23:51:57+00:00)
 - `machine-still-blinking` — the answering machine was still blinking — used (notesandwaves, 2027-01-01T23:52:09+00:00)
 - `kitchen-radio` — a small radio in every kitchen — used (notesandwaves, 2027-01-01T23:52:21+00:00)
+- `wish-january` — i hope january is kind to us — used (notesandwaves, 2027-01-01T23:59:09+00:00)

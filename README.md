@@ -81,7 +81,9 @@ nostalgia/               single-scene "one line" videos (64 s, 30 fps)
   concepts.json           single-use idea ledger (line + scene + mood + anchor; 10–24 s)
   scripts/build_nostalgia.py  concept -> 1080x1920 MP4 (claims the idea)
   scripts/scenes.py       10 procedural scenes + lowercase text overlay
-  scripts/audio.py        numpy ambient piano beds
+  scripts/audio.py        felt piano + pad + reverb + tape wow + textures
+  scripts/film.py         warm filmic grade / bloom / grain
+  scripts/series.py       series planner (monthly wishes, last days)
   README.md               concept schema, dedupe rules, commands
 docs/demo.gif             preview clip
 POSTS.md, posts.json      posting ledger (see below)

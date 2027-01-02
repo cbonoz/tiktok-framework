@@ -31,6 +31,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import zlib
 from datetime import date, datetime, timezone
 
 from PIL import Image
@@ -40,7 +41,8 @@ ROOT = os.path.dirname(HERE)                      # nostalgia/
 REPO = os.path.dirname(ROOT)                      # tiktok-framework/
 sys.path.insert(0, HERE)
 
-from audio import MOODS, write_music            # noqa: E402
+from audio import MOODS, TEXTURES, write_music   # noqa: E402
+from film import FilmLook                         # noqa: E402
 from scenes import SCENE_KEYS, add_text, make_scene, make_text_overlay  # noqa: E402
 
 CONCEPTS = os.path.join(ROOT, "concepts.json")
@@ -178,16 +180,19 @@ def build_base(concept):
     return make_scene(concept["scene"], rng)
 
 
-def render(concept, outdir=OUTDIR, still=False, still_t=8.0):
+def render(concept, outdir=OUTDIR, still=False, still_t=8.0, force=False):
     cid = concept["id"]
     slug = f"nostalgia-{cid}"
     seconds = int(concept.get("seconds", DEFAULT_SECONDS))
     scene = build_base(concept)
+    look = FilmLook(seed=zlib.crc32(cid.encode()) & 0x7fffffff, w=W, h=H)
+    scene.base = look.bloom_plate(scene.base)
 
     if still:
         os.makedirs(os.path.join(outdir, f"preview-{slug}"), exist_ok=True)
         img = scene.base.copy()
         scene.draw(img, still_t)
+        img = look.apply(img, 0)
         add_text(img, concept["line"])
         dst = os.path.join(outdir, f"preview-{slug}", f"frame-{int(still_t):02d}s.png")
         img.save(dst, quality=95)
@@ -195,11 +200,15 @@ def render(concept, outdir=OUTDIR, still=False, still_t=8.0):
 
     out = os.path.join(outdir, f"{slug}.mp4")
     if os.path.exists(out):
-        raise SystemExit(f"refusing to overwrite existing render: {out}")
+        if not force:
+            raise SystemExit(f"refusing to overwrite existing render: {out}")
+        os.remove(out)
 
     work = tempfile.mkdtemp(prefix=f"nostalgia-{cid}-")
     wav = os.path.join(work, "bed.wav")
-    write_music(wav, concept.get("mood", "winter"), seconds, seed=abs(hash(cid)) % (2 ** 31))
+    write_music(wav, concept.get("mood", "winter"), seconds,
+                seed=zlib.crc32(cid.encode()) & 0x7fffffff,
+                texture=concept.get("texture"), reverb=0.44)
 
     nframes = int(seconds * FPS)
     cmd = [
@@ -209,7 +218,7 @@ def render(concept, outdir=OUTDIR, still=False, still_t=8.0):
         "-vf", f"fade=t=in:st=0:d=1.0,fade=t=out:st={seconds - 1.8}:d=1.8,format=yuv420p",
         "-af", (f"afade=t=in:st=0:d=0.8,afade=t=out:st={seconds - 2.0}:d=2.0,"
                 "loudnorm=I=-16:TP=-1.5:LRA=11"),
-        "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-maxrate", "5M", "-bufsize", "10M",
         "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
         "-shortest", "-movflags", "+faststart", out,
     ]
@@ -232,6 +241,7 @@ def render(concept, outdir=OUTDIR, still=False, still_t=8.0):
             oy = int(my * (0.5 + 0.44 * math.sin(t * 0.19 + ph2)))
             img = big.crop((ox, oy, ox + cw, oy + ch)).resize((W, H), Image.BILINEAR)
             scene.draw(img, t)
+            img = look.apply(img, i)
             img.paste(overlay, (0, 0), overlay)
             proc.stdin.write(img.tobytes())
         proc.stdin.close()
@@ -268,6 +278,7 @@ def main():
     g.add_argument("--validate", action="store_true")
     g.add_argument("--next", action="store_true", help="render the next available concept by calendar")
     g.add_argument("--concept", metavar="ID", help="render (or preview) a specific concept id")
+    g.add_argument("--revise", metavar="ID", help="re-render an UNPUBLISHED used concept (same slug, better render)")
     ap.add_argument("--still", action="store_true", help="preview: one PNG at --at seconds; no claim")
     ap.add_argument("--at", type=float, default=8.0, help="still frame time in seconds (default 8)")
     ap.add_argument("--out", default=OUTDIR, help="output directory (default: nostalgia/)")
@@ -288,6 +299,42 @@ def main():
         retired = sum(1 for c in cs if c.get("status") == "retired")
         avail = sum(1 for c in cs if c.get("status", "available") == "available")
         print(f"OK — {len(cs)} concepts, {used} used, {retired} retired, {avail} available")
+        return
+
+    if a.revise:
+        c = concept_by_id(a.revise)
+        slug = f"nostalgia-{c['id']}"
+        if c.get("status") != "used":
+            raise SystemExit(f"{slug} is {c.get('status')}; --revise is for unused-in-post used renders (use --concept to make it)")
+        try:
+            pj = json.load(open(os.path.join(REPO, "posts.json"), encoding="utf-8"))
+            posted = {x.get("slug") for x in pj.get("posts", []) if x.get("status") in ("posted", "scheduled", "sent")}
+        except Exception:
+            posted = set()
+        if slug in posted:
+            raise SystemExit("refusing: that slug is already posted/scheduled — revising would publish twice; add a new concept")
+        lockdir = os.path.join(ROOT, ".locks")
+        os.makedirs(lockdir, exist_ok=True)
+        lock = os.path.join(lockdir, f"{c['id']}.lock")
+        try:
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(fd, str(os.getpid()).encode())
+            os.close(fd)
+        except FileExistsError:
+            raise SystemExit(f"another build holds the lock for {c['id']}")
+        try:
+            out = render(c, outdir=a.out, force=True)
+            data = load_concepts()
+            for x in data["concepts"]:
+                if x["id"] == c["id"]:
+                    x["revised_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            save_concepts(data)
+        finally:
+            try:
+                os.unlink(lock)
+            except OSError:
+                pass
+        print("revised:", c["id"], "->", os.path.relpath(out, REPO))
         return
 
     if a.next:

@@ -656,6 +656,23 @@ except ImportError:  # pragma: no cover
 SCENE_KEYS = tuple(SCENES.keys())
 
 
+def _plate_look(base, rng):
+    """Static photographic finish for a painted plate: soft edge focus,
+    low-frequency mottling and fine grain (so flat fills stop looking vector)."""
+    w, h = base.size
+    blur = base.filter(ImageFilter.GaussianBlur(5))
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    r = np.sqrt(((xx - w / 2) / (w / 2)) ** 2 * 0.85 + ((yy - h / 2) / (h / 2)) ** 2)
+    m = np.clip((r - 0.52) / 0.62, 0, 1)
+    m = m * m * (3 - 2 * m)
+    img = Image.composite(blur, base, Image.fromarray((m * 95).astype(np.uint8)))
+    arr = np.asarray(img).astype(np.float32)
+    small = rng.normal(0, 1, (max(2, h // 22), max(2, w // 22))).astype(np.float32)
+    comb = np.asarray(Image.fromarray(small).resize((w, h), Image.BICUBIC))
+    arr += comb[..., None] * 2.6 + rng.normal(0, 3.0, (h, w, 1)).astype(np.float32)
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
+
+
 def make_scene(key, rng):
     if key not in SCENES:
         raise SystemExit(f"unknown scene {key!r}; have {', '.join(SCENES)}")
